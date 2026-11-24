@@ -1,21 +1,45 @@
-"use client";
+﻿"use client";
 
 import FlightScheduleCard from "@/components/ui/flightSchedule/FlightScheduleCard";
+import { useState, useEffect, useCallback } from "react";
+import { flightSchedulesApi } from "@/lib/api";
+import { toast } from "sonner";
 import type { Schedule } from "@/components/ui/flightSchedule/FlightScheduleCard";
 import { useCopilotStore } from "../../../../store/copilotStore";
 import { useI18n } from "@/lib/i18n";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import { DEMO_FLIGHT_SCHEDULES } from "@/lib/demo/demo-data";
 
-function ScheduleList({
-  schedules,
-  loading,
-}: {
-  schedules: Schedule[];
-  loading: boolean;
-}) {
+function ScheduleList({ onSelect }: { onSelect?: () => void }) {
+  const [schedules, setSchedules] = useState<Schedule[]>([]);
+  const [loading, setLoading] = useState(true);
   const { t } = useI18n();
+  const { isDemo } = useDemoMode();
 
   const { copilotData, updateCopilotData } = useCopilotStore();
   const selectedId = copilotData.flightScheduleId;
+
+  const fetchSchedules = useCallback(async () => {
+    if (isDemo) {
+      setSchedules(DEMO_FLIGHT_SCHEDULES);
+      setLoading(false);
+      return;
+    }
+    try {
+      setLoading(true);
+      const res = await flightSchedulesApi.getAll();
+      setSchedules(res.data);
+    } catch {
+      toast.error(t("Failed to load flight schedules."));
+      setSchedules([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [isDemo, t]);
+
+  useEffect(() => {
+    fetchSchedules();
+  }, [fetchSchedules]);
 
   const handleSelect = (schedule: Schedule) => {
     if (!schedule.id) return;
@@ -28,18 +52,19 @@ function ScheduleList({
         flightSchedule: schedule,
       });
     }
+    onSelect?.();
   };
 
   return (
     <div>
       {loading ? (
         <div className="flex justify-center items-center h-32">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-fg"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-gray-900"></div>
         </div>
       ) : schedules.length === 0 ? (
-        <div className="text-center text-fg-muted text-sm">
+        <div className="text-center text-gray-500 text-sm">
           {t(
-            "No flight schedules available yet — use the form above to create one.",
+            "No flight schedules available yet ΓÇö use the form above to create one.",
           )}
         </div>
       ) : (
@@ -54,7 +79,7 @@ function ScheduleList({
                 className={`relative cursor-pointer border hover:bg-primary/5  hover:border-primary/50  transition-all rounded-lg ${
                   isSelected
                     ? " border-primary bg-primary/5"
-                    : " border-line bg-surface"
+                    : " border-gray-200 bg-white"
                 }`}
               >
                 <div

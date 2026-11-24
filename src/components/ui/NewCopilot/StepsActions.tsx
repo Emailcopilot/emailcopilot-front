@@ -2,6 +2,8 @@ import { ArrowLeft, ArrowRight, Rocket } from "lucide-react";
 import { useState } from "react";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useI18n } from "@/lib/i18n";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import { toast } from "sonner";
 
 function StepsActions({
   canContinue,
@@ -18,6 +20,7 @@ function StepsActions({
     useCopilotStore();
   const [relaunching, setRelaunching] = useState(false);
   const { t } = useI18n();
+  const { isDemo } = useDemoMode();
   const showRelaunch = mode === "edit" && editingLive;
   // Mobile only: the stepper there is a thin bar, so give steps 2–5 a way
   // back next to the CTA. Desktop keeps the clickable stepper at the top.
@@ -27,6 +30,10 @@ function StepsActions({
   // the step change at the end of that save into a re-launch.
   const handleRelaunch = async () => {
     if (!canContinue || isLoading || relaunching) return;
+    if (isDemo) {
+      toast.info(t("Demo mode is read only. Create your own item to start."));
+      return;
+    }
     setRelaunching(true);
     setRelaunchPending(true);
     try {

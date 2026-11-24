@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, Mail } from "lucide-react";
 
@@ -6,6 +6,9 @@ import Image from "next/image";
 import { useState } from "react";
 import { useEmailAccountStore } from "@/store/emailAccountStore";
 import { useI18n } from "@/lib/i18n";
+import { toast } from "sonner";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+
 type ProviderId = "gmail" | "outlook" | "other";
 
 const PROVIDERS: {
@@ -44,7 +47,6 @@ const PROVIDERS: {
     cta: "Enter SMTP / IMAP details",
   },
 ];
-
 interface ProvidersOptionProps {
   setShowOtherProviderPopUp: (show: boolean) => void;
   setSelectedProfileName: (name: string) => void;
@@ -66,6 +68,7 @@ function ProvidersOption({
 }: ProvidersOptionProps) {
   const { t } = useI18n();
   const { oauthConnecting, oauthConnect } = useEmailAccountStore();
+  const { isDemo } = useDemoMode();
   // Gmail is preselected so there is always one clear next step.
   // Selection is kept here so the tiles also work where the parent doesn't track it.
   const [current, setCurrent] = useState<ProviderId | null>(
@@ -76,6 +79,11 @@ function ProvidersOption({
         : "gmail",
   );
   const selected = PROVIDERS.find((p) => p.id === current);
+  const guardDemo = () => {
+    if (!isDemo) return false;
+    toast.info(t("Demo mode is read only. Create your own item to start."));
+    return true;
+  };
   return (
     <div>
       <div className="space-y-6">
@@ -102,6 +110,7 @@ function ProvidersOption({
                 role="radio"
                 aria-checked={active}
                 onClick={() => {
+                  if (guardDemo()) return;
                   setCurrent(p.id);
                   setSelectedProfileName(p.id);
                 }}
@@ -142,6 +151,7 @@ function ProvidersOption({
             type="button"
             disabled={oauthConnecting}
             onClick={() => {
+              if (guardDemo()) return;
               if (selected.id === "other") {
                 setShowOtherProviderPopUp(true);
               } else {
