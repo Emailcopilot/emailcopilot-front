@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { emailAccountsApi } from "@/lib/api";
 import { EmailAccount } from "@/lib/types";
 import { translate as t } from "@/lib/i18n";
+import { clearDemoPending } from "@/lib/demo/demo-storage";
 
 type EmailAccountPayload = Record<string, unknown>;
 

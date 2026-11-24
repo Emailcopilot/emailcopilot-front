@@ -11,6 +11,7 @@ import {
   ChevronRight,
   LucideIcon,
 } from "lucide-react";
+import { useDemoMode } from "@/lib/demo/demo-mode";
 
 interface QuickStartItem {
   label: string;
@@ -44,6 +45,8 @@ const quickStartItems: QuickStartItem[] = [
 
 export default function QuickStart() {
   const { t } = useI18n();
+  const { isDemo, exitDemo } = useDemoMode();
+
   return (
     <div className="bg-surface border border-line-subtle rounded-lg p-5  w-full col-span-1 lg:col-span-2 xl:col-span-1 ">
       <h2 className="text-lg font-bold text-fg mb-3">{t("Quick start")}</h2>
@@ -53,6 +56,11 @@ export default function QuickStart() {
           <li key={label}>
             <Link
               href={href}
+              onClick={(event) => {
+                if (!isDemo) return;
+                event.preventDefault();
+                exitDemo(href);
+              }}
               className="flex items-center justify-between py-2 group"
             >
               <span className="flex items-center gap-3">

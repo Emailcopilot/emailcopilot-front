@@ -3,6 +3,7 @@
 import { RedirectToSignIn, useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
 import api from "./api";
+import { isDemoMutationBlocked } from "./demo/demo-storage";
 
 export function ApiProvider({ children }: { children: React.ReactNode }) {
     const { getToken, isLoaded, isSignedIn, sessionId } = useAuth();
@@ -16,6 +17,18 @@ export function ApiProvider({ children }: { children: React.ReactNode }) {
 
         const id = api.interceptors.request.use(
             async (config) => {
+                const method = (config.method ?? "get").toLowerCase();
+                if (
+                    isDemoMutationBlocked() &&
+                    !["get", "head", "options"].includes(method)
+                ) {
+                    return Promise.reject(
+                        new Error(
+                            "Demo mode is read only. Create your own item to start.",
+                        ),
+                    );
+                }
+
                 const token = await getToken();
                 if (!token) {
                     throw new Error("Your session has expired. Please sign in again.");

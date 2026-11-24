@@ -19,11 +19,14 @@ import { useBilling, billingKeys } from "@/lib/useBilling";
 import { useQueryClient } from "@tanstack/react-query";
 import { sortCopilotsArchivedLast } from "@/lib/sort-copilots";
 import { useI18n } from "@/lib/i18n";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import { DEMO_COPILOTS } from "@/lib/demo/demo-data";
 
 export default function CopilotsPage() {
   const router = useRouter();
   const { t } = useI18n();
   const queryClient = useQueryClient();
+  const { isDemo, exitDemo } = useDemoMode();
   const { limits, plans, refetchLimits } = useBilling();
   const quota = copilotQuota(limits);
   const [limitDialogOpen, setLimitDialogOpen] = useState(false);
@@ -43,8 +46,14 @@ export default function CopilotsPage() {
   const perPage = useRowsPerPage(20);
 
   useEffect(() => {
+    if (isDemo) {
+      setCopilots(DEMO_COPILOTS);
+      setLoading(false);
+      return;
+    }
+
     fetchCopilots();
-  }, []);
+  }, [isDemo]);
 
   // Deep link from the wizard's own guard (/dashboard/copilots?limit=copilots).
   useEffect(() => {
@@ -76,6 +85,11 @@ export default function CopilotsPage() {
   const tiers = higherTiers(plans, planId);
 
   async function handleCreate() {
+    if (isDemo) {
+      exitDemo("/dashboard/copilots/new");
+      return;
+    }
+
     if (limits && !limits.hasActivePlan) {
       router.push("/dashboard/billing?required=plan");
       return;
@@ -224,6 +238,7 @@ export default function CopilotsPage() {
             <CopilotCardsList
               copilots={paginatedData}
               onRefresh={fetchCopilots}
+              readOnly={isDemo}
             />
           </div>
         ) : (
@@ -239,6 +254,7 @@ export default function CopilotsPage() {
               <CopilotTable
                 copilots={paginatedData}
                 onRefresh={fetchCopilots}
+                readOnly={isDemo}
                 selectedIds={selectedIds}
                 onSelectionChange={(ids) => {
                   setSelectedIds(ids);

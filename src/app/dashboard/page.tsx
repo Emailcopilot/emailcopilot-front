@@ -23,6 +23,8 @@ import { useSendFailures } from "@/lib/useSendFailures";
 import SendFailuresBanner from "@/components/ui/overview/SendFailuresBanner";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { decodeJwtPayload, getDisplayUsername } from "@/lib/userDisplay";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import { DEMO_COPILOTS, DEMO_LEADS } from "@/lib/demo/demo-data";
 
 /**
  * The API has no per-day stats yet (GET /leads returns 20 leads and sentAt is
@@ -36,6 +38,7 @@ export default function OverviewPage() {
   const { copilots, getAllCopilots } = useCopilotStore();
   const { user, isLoaded } = useUser();
   const { getToken } = useAuth();
+  const { isDemo, exitDemo } = useDemoMode();
 
   const router = useRouter();
   const { t, locale } = useI18n();
@@ -67,12 +70,18 @@ export default function OverviewPage() {
   }, [getToken, isLoaded, user]);
 
   useEffect(() => {
+    if (isDemo) return;
     getAllLeads();
     getAllCopilots();
-    console.log("Leads fetched from the overview page :", leads);
-  }, []);
+  }, [getAllCopilots, getAllLeads, isDemo]);
 
-  const leadChartItems = useMemo(() => buildLeadChartItems(leads, 60), [leads]);
+  const displayLeads = isDemo ? DEMO_LEADS : leads;
+  const displayCopilots = isDemo ? DEMO_COPILOTS : copilots;
+
+  const leadChartItems = useMemo(
+    () => buildLeadChartItems(displayLeads, 60),
+    [displayLeads],
+  );
 
   const sentStats = useMemo(
     () =>
@@ -147,7 +156,7 @@ export default function OverviewPage() {
     },
     {
       label: "Copilots",
-      value: copilots?.length ?? 0,
+      value: displayCopilots?.length ?? 0,
       change: 0,
       comparisonLabel,
       icon: Bot,
@@ -164,7 +173,13 @@ export default function OverviewPage() {
         }
         description={`Here's what's happening with your outreach today`}
         actionLabel="Create New Copilot"
-        onAction={() => router.push("/dashboard/copilots/new")}
+        onAction={() => {
+          if (isDemo) {
+            exitDemo("/dashboard/copilots/new");
+            return;
+          }
+          router.push("/dashboard/copilots/new");
+        }}
       />
 
       <SendFailuresBanner withFailures={withFailures} totalFailed={totalFailed} />
@@ -184,14 +199,14 @@ export default function OverviewPage() {
         ))}
       </div>
       <Chart
-        leads={leads}
+        leads={displayLeads}
         range={period}
         onRangeChange={(newRange) => setPeriod(newRange)}
         comingSoon={!DAILY_STATS_LIVE}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-        <CopilotsCard />
-        <DepartureCard />
+        <CopilotsCard copilots={isDemo ? DEMO_COPILOTS : undefined} />
+        <DepartureCard leads={isDemo ? DEMO_LEADS : undefined} />
         <QuickStart />
       </div>
       <CopilotFooter />
