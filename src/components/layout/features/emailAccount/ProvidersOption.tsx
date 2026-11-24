@@ -100,7 +100,12 @@ function ProvidersOption({
         </div>
 
         {/* Provider tiles: pick one, then read what it means and continue below */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("Email provider")}>
+        <div
+          data-tour="tour-step2-oauth"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+          role="radiogroup"
+          aria-label={t("Email provider")}
+        >
           {PROVIDERS.map((p) => {
             const active = current === p.id;
             return (

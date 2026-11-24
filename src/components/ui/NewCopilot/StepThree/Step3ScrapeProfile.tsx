@@ -401,7 +401,10 @@ export default function Step3ScrapeProfile() {
 
       <div className="space-y-8">
         {/* Industry */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
+        <div
+          data-tour="tour-step3-industry"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start"
+        >
           <div>
             <h3 className="text-sm relative font-bold text-fg">
               {t("Industry")}
@@ -436,7 +439,10 @@ export default function Step3ScrapeProfile() {
         </div>
 
         {/* Country */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
+        <div
+          data-tour="tour-step3-country"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start"
+        >
           <div>
             <h3 className="text-sm font-bold text-fg">{t("Country")}</h3>
             <p className="text-xs text-fg-muted mt-1">
@@ -462,7 +468,10 @@ export default function Step3ScrapeProfile() {
         </div>
 
         {/* Cities */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
+        <div
+          data-tour="tour-step3-city"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start"
+        >
           <div>
             <div className=" w-full flex justify-between items-center gap-2">
               <h3 className="text-sm font-bold text-fg">{t("City")}</h3>
@@ -546,7 +555,7 @@ export default function Step3ScrapeProfile() {
             {t("No saved target audiences yet.")}
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div data-tour="tour-step3-saved" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {filteredProfiles.map((profile) => (
               <div
                 key={profile.id}

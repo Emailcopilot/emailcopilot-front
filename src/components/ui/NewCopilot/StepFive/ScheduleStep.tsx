@@ -22,6 +22,7 @@ import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
 import { useUser } from "@clerk/nextjs";
 import { useDemoMode } from "@/lib/demo/demo-mode";
+import { useTour } from "@/components/tour";
 
 const DAYS = [
   { value: 1, label: "Mon" },
@@ -87,6 +88,7 @@ export default function ScheduleStep() {
   const [scheduleSearch, setScheduleSearch] = useState("");
   const [saveAsDefault, setSaveAsDefault] = useState(true);
   const { isDemo } = useDemoMode();
+  const { prepareAction } = useTour();
   // Open by default when nothing is linked yet (edit mode hydrates later).
   const [listOpen, setListOpen] = useState(!copilotData.flightScheduleId);
   useEffect(() => {
@@ -100,6 +102,12 @@ export default function ScheduleStep() {
   const filteredSchedules = savedSchedules.filter((s) =>
     (s.name ?? "").toLowerCase().includes(scheduleSearch.trim().toLowerCase()),
   );
+
+  useEffect(() => {
+    if (prepareAction === "schedule-list-open") {
+      setListOpen(true);
+    }
+  }, [prepareAction]);
 
   // A brand-new (unlinked) schedule starts on the visitor's own zone instead
   // of the hardcoded default, so the picker opens where the user actually is.
@@ -288,7 +296,10 @@ export default function ScheduleStep() {
       </div>
 
       <div className="flex flex-col gap-8 w-full max-w-4xl">
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
+        <div
+          data-tour="tour-step5-name"
+          className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8"
+        >
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold text-fg mb-1">
               {t("Schedule Name (if creating new)")}
@@ -309,7 +320,10 @@ export default function ScheduleStep() {
         </div>
 
         {/* Daily send limit */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
+        <div
+          data-tour="tour-step5-limit"
+          className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8"
+        >
           <div className=" col-span-1 lg:col-span-2 ">
             <h3 className="text-sm font-bold text-fg mb-1">
               {t("Daily send limit")}
@@ -421,7 +435,10 @@ export default function ScheduleStep() {
         </div>
 
         {/* Active days */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
+        <div
+          data-tour="tour-step5-days"
+          className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8"
+        >
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold text-fg mb-1">
               {t("Active days")}
@@ -453,7 +470,10 @@ export default function ScheduleStep() {
         </div>
 
         {/* Sending hours */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
+        <div
+          data-tour="tour-step5-hours"
+          className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8"
+        >
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold text-fg mb-1 flex items-center pr-2">
               {t("Sending hours")}
@@ -463,7 +483,6 @@ export default function ScheduleStep() {
             </h3>
             <p className="text-xs text-fg-muted">
               {t("Set the daily time window when your copilot can send emails.")}
-            </p>
             </p>
           </div>
           <div className="col-span-1 lg:col-span-4 flex items-start gap-4 flex-1 pt-1">
@@ -637,18 +656,19 @@ export default function ScheduleStep() {
         </div>
       )}
 
-      {/* Saved schedules — collapsed by default, same as steps 3 and 4 */}
-      <SavedListSection
-        title="Saved flight schedules"
-        count={savedSchedules.length}
-        selectedLabel={savedSchedules.find((s) => s.id === selectedId)?.name}
-        search={scheduleSearch}
-        onSearchChange={setScheduleSearch}
-        searchPlaceholder="Search by name…"
-        noMatches={savedSchedules.length > 0 && filteredSchedules.length === 0}
-      >
-        <ScheduleList schedules={filteredSchedules} loading={schedulesLoading} />
-      </SavedListSection>
+      <div data-tour="tour-step5-saved">
+        <SavedListSection
+          title="Saved flight schedules"
+          count={savedSchedules.length}
+          selectedLabel={savedSchedules.find((s) => s.id === selectedId)?.name}
+          search={scheduleSearch}
+          onSearchChange={setScheduleSearch}
+          searchPlaceholder="Search by name…"
+          noMatches={savedSchedules.length > 0 && filteredSchedules.length === 0}
+        >
+          <ScheduleList schedules={filteredSchedules} loading={schedulesLoading} />
+        </SavedListSection>
+      </div>
 
       <StepsActions
         onPress={handleSave}
