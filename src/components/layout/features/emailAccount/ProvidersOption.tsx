@@ -1,11 +1,49 @@
 "use client";
 
-import { CheckCircle, ChevronRight, Zap, Inbox, Loader2 } from "lucide-react";
+import { Loader2, Mail } from "lucide-react";
 
 import Image from "next/image";
-import { useCopilotStore } from "@/store/copilotStore";
 import { useEmailAccountStore } from "@/store/emailAccountStore";
 import { useI18n } from "@/lib/i18n";
+type ProviderId = "gmail" | "outlook" | "other";
+
+const PROVIDERS: {
+  id: ProviderId;
+  name: string;
+  subtitle: string;
+  icon?: string;
+  chooseIf: string;
+  next: string;
+  cta: string;
+}[] = [
+  {
+    id: "gmail",
+    name: "Gmail",
+    subtitle: "Gmail or Google Workspace",
+    icon: "/gmail.svg",
+    chooseIf: "You use Gmail or Google Workspace for your email.",
+    next: "Sign in with Google and grant access. No manual server settings required.",
+    cta: "Continue with Google",
+  },
+  {
+    id: "outlook",
+    name: "Outlook",
+    subtitle: "Outlook or Microsoft 365",
+    icon: "/outlook.svg",
+    chooseIf: "You use Outlook, Hotmail or Microsoft 365 for your email.",
+    next: "Sign in with Microsoft and grant access. No manual server settings required.",
+    cta: "Continue with Microsoft",
+  },
+  {
+    id: "other",
+    name: "Other provider",
+    subtitle: "Use SMTP / IMAP to connect any email provider.",
+    chooseIf: "Your email isn't on Gmail, Google Workspace, Outlook or Microsoft 365 (for example you@yourcompany.com hosted elsewhere).",
+    next: "Enter your SMTP / IMAP settings and app password, then test your connection.",
+    cta: "Enter SMTP / IMAP details",
+  },
+];
+
 interface ProvidersOptionProps {
   setShowOtherProviderPopUp: (show: boolean) => void;
   setSelectedProfileName: (name: string) => void;
@@ -21,7 +59,12 @@ function ProvidersOption({
 }: ProvidersOptionProps) {
   const { t } = useI18n();
   const { oauthConnecting, oauthConnect } = useEmailAccountStore();
-  const { updateCopilotData, copilotData } = useCopilotStore();
+  // Gmail is preselected so there is always one clear next step.
+  const current: ProviderId =
+    selectedProfileName === "outlook" || selectedProfileName === "other"
+      ? selectedProfileName
+      : "gmail";
+  const selected = PROVIDERS.find((p) => p.id === current)!;
   return (
     <div>
       <div className="space-y-6">
@@ -35,140 +78,65 @@ function ProvidersOption({
           </p>
         </div>
 
-        {/* Recommended section */}
-        <div>
-          <h3 className="text-xs font-semibold text-fg mb-3">
-            {t("Recommended")}
-          </h3>
-
-          <div className="space-y-3">
-            {/* Connect with Gmail - highlighted */}
-            <button
-              type="button"
-              disabled={oauthConnecting}
-              className={`w-full flex items-center cursor-pointer justify-between gap-4 p-4 rounded-xl border ${
-                selectedProfileName === "gmail"
-                  ? "border-primary bg-primary-light"
-                  : "border-line hover:border-primary hover:bg-primary-light"
-              } transition-colors text-left`}
-              onClick={() => {
-                setSelectedProfileName("gmail");
-                oauthConnect("gmail", returnTo);
-              }}
-            >
-              <div className="flex items-center gap-4">
-                <Image src="/gmail.svg" alt="Gmail" width={40} height={40} />
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span className="font-semibold text-sm text-fg">
-                      {t("Connect with Gmail")}
-                    </span>
-                    <span className="flex items-center gap-1 text-[8px] font-medium text-success bg-success/5 px-2 py-0.5 rounded-full">
-                      <CheckCircle size={8} /> {t("Recommended")}
-                    </span>
-                    <span className="flex items-center gap-1 text-[8px] font-medium text-primary bg-primary/5  px-2 py-0.5 rounded-full">
-                      <Zap size={8} /> {t("Easy setup")}
-                    </span>
-                  </div>
-                  <p className="text-xs text-fg-muted mt-1">
-                    {t("Connect your Gmail account with OAuth in a few clicks.")}
-                  </p>
-                </div>
-              </div>
-              {oauthConnecting && selectedProfileName === "gmail" ? (
-                <Loader2 size={20} className="animate-spin" />
-              ) : (
-                <ChevronRight size={18} className="text-fg-subtle shrink-0" />
-              )}
-            </button>
-
-            {/* Connect with Outlook */}
-            <button
-              type="button"
-              disabled={oauthConnecting}
-              className={`w-full flex items-center cursor-pointer justify-between gap-4 p-4 rounded-xl border ${
-                selectedProfileName === "outlook"
-                  ? "border-primary bg-primary-light"
-                  : "border-line hover:border-primary hover:bg-primary-light"
-              } transition-colors text-left`}
-              onClick={() => {
-                setSelectedProfileName("outlook");
-                oauthConnect("outlook", returnTo);
-              }}
-            >
-              <div className="flex items-center gap-4">
-                <Image
-                  src="/outlook.svg"
-                  alt="Outlook"
-                  width={40}
-                  height={40}
-                />
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span className="font-semibold text-sm text-fg">
-                      {t("Connect with Outlook")}
-                    </span>
-                    <span className="flex items-center gap-1 text-[8px] font-medium text-success bg-success/5 px-2 py-0.5 rounded-full">
-                      <CheckCircle size={8} /> {t("Recommended")}
-                    </span>
-                    <span className="flex items-center gap-1 text-[8px] font-medium text-primary bg-primary/5  px-2 py-0.5 rounded-full">
-                      <Zap size={8} /> {t("Easy setup")}
-                    </span>
-                  </div>
-                  <p className="text-xs text-fg-muted mt-1">
-                    {t("Connect your Outlook account with OAuth in a few clicks.")}
-                  </p>
-                </div>
-              </div>
-              {oauthConnecting && selectedProfileName === "outlook" ? (
-                <Loader2 size={20} className="animate-spin" />
-              ) : (
-                <ChevronRight size={18} className="text-fg-subtle shrink-0" />
-              )}
-            </button>
-          </div>
+        {/* Provider tiles: pick one, then read what it means and continue below */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("Email provider")}>
+          {PROVIDERS.map((p) => {
+            const active = current === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setSelectedProfileName(p.id)}
+                className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-colors sm:flex-col sm:items-center sm:gap-2 sm:text-center ${
+                  active
+                    ? "border-primary bg-primary-light ring-1 ring-primary"
+                    : "border-line hover:border-primary hover:bg-primary-light"
+                }`}
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface">
+                  {p.id === "other" ? (
+                    <Mail size={18} className="text-primary" />
+                  ) : (
+                    <Image src={p.icon!} alt={p.name} width={24} height={24} />
+                  )}
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-fg">{t(p.name)}</span>
+                  <span className="mt-0.5 block text-xs text-fg-muted">{t(p.subtitle)}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Divider */}
-        <div className="relative py-1">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-line" />
-          </div>
-          <div className="relative flex justify-center">
-            <span className="bg-surface px-3 text-xs font-semibold text-fg">
-              {t("Other options")}
-            </span>
-          </div>
+        {/* What this choice means + the one action for it */}
+        <div className="rounded-xl border border-line bg-subtle p-4 sm:p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+            {t("Choose this if")}
+          </p>
+          <p className="mt-1 text-sm text-fg-2">{t(selected.chooseIf)}</p>
+          <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-primary">
+            {t("What happens next")}
+          </p>
+          <p className="mt-1 text-sm text-fg-2">{t(selected.next)}</p>
+          <button
+            type="button"
+            disabled={oauthConnecting}
+            onClick={() => {
+              if (selected.id === "other") {
+                setShowOtherProviderPopUp(true);
+              } else {
+                oauthConnect(selected.id, returnTo);
+              }
+            }}
+            className="btn-cta mt-4 inline-flex items-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {oauthConnecting && selected.id !== "other" && <Loader2 size={16} className="animate-spin" />}
+            {t(selected.cta)}
+          </button>
         </div>
-
-        {/* Connect other provider */}
-        <button
-          type="button"
-          onClick={() => {
-            setShowOtherProviderPopUp(true);
-            setSelectedProfileName("other");
-          }}
-          className={`w-full flex items-center cursor-pointer justify-between gap-4 p-4 rounded-xl border ${
-            selectedProfileName === "other"
-              ? "border-primary bg-primary-light"
-              : "border-line hover:border-primary hover:bg-primary-light"
-          } transition-colors text-left`}
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-lg bg-subtle flex items-center justify-center border border-line shrink-0">
-              <Inbox size={18} className="text-fg-muted" />
-            </div>
-            <div>
-              <span className="font-semibold text-sm text-fg">
-                {t("Connect other email provider")}
-              </span>
-              <p className="text-xs text-fg-muted mt-1">
-                {t("Use SMTP / IMAP to connect any email provider.")}
-              </p>
-            </div>
-          </div>
-          <ChevronRight size={18} className="text-fg-subtle shrink-0" />
-        </button>
       </div>
     </div>
   );
