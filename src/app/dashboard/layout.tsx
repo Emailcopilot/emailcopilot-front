@@ -12,7 +12,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     {/* Apply a saved dark theme before the dashboard paints. */}
     <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
     <DashboardProviders>
-      <div className="flex flex-col md:flex-row h-screen overflow-hidden">
+      <div className="flex flex-col md:flex-row h-dvh overflow-hidden">
         {/* Desktop Sidebar - Hidden on mobile */}
         <div className="hidden md:block">
           <Sidebar />
