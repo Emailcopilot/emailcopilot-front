@@ -285,6 +285,8 @@ const nl: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Koppel je Outlook-account met OAuth in een paar klikken.",
   "Connect your email account": "Koppel je e-mailaccount",
+  "Previous messages": "Eerdere berichten",
+  "Give this schedule a name so you can reuse it for other copilots.": "Geef dit schema een naam, zodat je het opnieuw kunt gebruiken voor andere copilots.",
   "Use an existing email account": "Gebruik een bestaand e-mailaccount",
   "Pick an account you already connected, or connect a new one below.": "Kies een account dat je al hebt gekoppeld, of koppel hieronder een nieuw account.",
   "Or connect a new email account": "Of koppel een nieuw e-mailaccount",
@@ -1284,6 +1286,8 @@ const de: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Verbinde dein Outlook-Konto per OAuth mit wenigen Klicks.",
   "Connect your email account": "Verbinde dein E-Mail-Konto",
+  "Previous messages": "Frühere Nachrichten",
+  "Give this schedule a name so you can reuse it for other copilots.": "Gib diesem Zeitplan einen Namen, damit du ihn für andere Copilots wiederverwenden kannst.",
   "Use an existing email account": "Vorhandenes E-Mail-Konto verwenden",
   "Pick an account you already connected, or connect a new one below.": "Wähle ein bereits verbundenes Konto oder verbinde unten ein neues.",
   "Or connect a new email account": "Oder ein neues E-Mail-Konto verbinden",
@@ -2296,6 +2300,8 @@ const fr: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Connectez votre compte Outlook via OAuth en quelques clics.",
   "Connect your email account": "Connectez votre compte e-mail",
+  "Previous messages": "Messages précédents",
+  "Give this schedule a name so you can reuse it for other copilots.": "Donnez un nom à ce planning pour le réutiliser avec d'autres copilots.",
   "Use an existing email account": "Utiliser un compte e-mail existant",
   "Pick an account you already connected, or connect a new one below.": "Choisissez un compte déjà connecté, ou connectez-en un nouveau ci-dessous.",
   "Or connect a new email account": "Ou connectez un nouveau compte e-mail",
@@ -3307,6 +3313,8 @@ const es: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Conecta tu cuenta de Outlook con OAuth en pocos clics.",
   "Connect your email account": "Conecta tu cuenta de correo",
+  "Previous messages": "Mensajes anteriores",
+  "Give this schedule a name so you can reuse it for other copilots.": "Ponle un nombre a esta programación para reutilizarla en otros copilots.",
   "Use an existing email account": "Usar una cuenta de correo existente",
   "Pick an account you already connected, or connect a new one below.": "Elige una cuenta que ya conectaste o conecta una nueva abajo.",
   "Or connect a new email account": "O conecta una nueva cuenta de correo",
