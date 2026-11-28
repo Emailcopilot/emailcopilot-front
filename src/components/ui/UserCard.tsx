@@ -34,7 +34,21 @@ export default function UserCard({
   const currentLanguage =
     LOCALES.find((l) => l.code === locale)?.label ?? "English";
   const { openUserProfile, signOut } = useClerk();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, isDark } = useTheme();
+  // Clerk's profile window: dark colors when the dashboard is dark (no extra package needed).
+  const clerkDarkAppearance = {
+    variables: {
+      colorBackground: "#121a26",
+      colorText: "#f1f5f9",
+      colorTextSecondary: "#94a0b2",
+      colorInputBackground: "#1c2533",
+      colorInputText: "#f1f5f9",
+      colorPrimary: "#3b82f6",
+      colorNeutral: "#f1f5f9",
+      colorDanger: "#fda4af",
+      colorSuccess: "#6ee7b7",
+    },
+  };
   const themeOptions: { value: ThemeChoice; label: string; icon: typeof Sun }[] = [
     { value: "light", label: t("Light"), icon: Sun },
     { value: "dark", label: t("Dark"), icon: Moon },
@@ -127,7 +141,7 @@ export default function UserCard({
         {showUserMenu && (
           <div className="absolute bottom-full left-0 right-0 mb-2 bg-surface rounded-lg shadow-lg border border-line p-2 z-50 space-y-2">
             <button
-              onClick={() => openUserProfile()}
+              onClick={() => openUserProfile(isDark ? { appearance: clerkDarkAppearance } : undefined)}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
               style={{ color: "var(--color-primary)" }}
             >
