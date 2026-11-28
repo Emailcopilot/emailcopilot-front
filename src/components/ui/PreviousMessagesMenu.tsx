@@ -89,7 +89,7 @@ export default function PreviousMessagesMenu({ templates, onSelect }: PreviousMe
                 className="block w-full px-4 py-2.5 text-left hover:bg-primary-light transition-colors"
               >
                 <span className="block text-xs font-semibold text-fg truncate">{tpl.name}</span>
-                <span className="mt-0.5 block text-sm text-fg-2 line-clamp-2">{preview(tpl.body!)}</span>
+                <span className="mt-0.5 text-sm text-fg-2 line-clamp-2">{preview(tpl.body!)}</span>
               </button>
             ))}
           </div>
