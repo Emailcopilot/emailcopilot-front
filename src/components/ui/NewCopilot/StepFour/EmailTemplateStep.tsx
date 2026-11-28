@@ -26,6 +26,7 @@ import { useCopilotStore } from "@/store/copilotStore";
 import { apiErrorMessage, toEditorContent } from "@/lib/helpers";
 import { toast } from "sonner";
 import SubjectLineInput from "@/components/ui/SubjectLineInput";
+import PreviousMessagesMenu from "@/components/ui/PreviousMessagesMenu";
 import { useI18n } from "@/lib/i18n";
 
 const initialEmailBody = `
@@ -630,14 +631,24 @@ export default function EmailTemplateStep() {
           </div>
 
           {/* Email Body */}
-          <div>
+          <div className="relative">
             <div className="flex justify-between items-center mb-2">
               <label className="text-sm font-bold text-fg">
                 {t("Email body")}
               </label>
-              <span className="text-xs text-fg-subtle font-medium">
-                55 / 100
-              </span>
+              <div className="flex items-center gap-3">
+                <PreviousMessagesMenu
+                  templates={templates}
+                  onSelect={(tpl) => {
+                    editor?.commands.setContent(toEditorContent(tpl.body || ""));
+                    if (tpl.variables?.length)
+                      setVariableInput((prev) => [...new Set([...prev, ...tpl.variables!])]);
+                  }}
+                />
+                <span className="text-xs text-fg-subtle font-medium">
+                  55 / 100
+                </span>
+              </div>
             </div>
 
             <div
