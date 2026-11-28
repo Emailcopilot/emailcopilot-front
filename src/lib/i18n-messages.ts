@@ -285,6 +285,9 @@ const nl: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Koppel je Outlook-account met OAuth in een paar klikken.",
   "Connect your email account": "Koppel je e-mailaccount",
+  "Use an existing email account": "Gebruik een bestaand e-mailaccount",
+  "Pick an account you already connected, or connect a new one below.": "Kies een account dat je al hebt gekoppeld, of koppel hieronder een nieuw account.",
+  "Or connect a new email account": "Of koppel een nieuw e-mailaccount",
   "Edit Email Account": "E-mailaccount bewerken",
   "Email account created successfully": "E-mailaccount aangemaakt",
   "Email account deleted successfully": "E-mailaccount verwijderd",
@@ -1281,6 +1284,9 @@ const de: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Verbinde dein Outlook-Konto per OAuth mit wenigen Klicks.",
   "Connect your email account": "Verbinde dein E-Mail-Konto",
+  "Use an existing email account": "Vorhandenes E-Mail-Konto verwenden",
+  "Pick an account you already connected, or connect a new one below.": "Wähle ein bereits verbundenes Konto oder verbinde unten ein neues.",
+  "Or connect a new email account": "Oder ein neues E-Mail-Konto verbinden",
   "Edit Email Account": "E-Mail-Konto bearbeiten",
   "Email account created successfully": "E-Mail-Konto erstellt",
   "Email account deleted successfully": "E-Mail-Konto gelöscht",
@@ -2290,6 +2296,9 @@ const fr: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Connectez votre compte Outlook via OAuth en quelques clics.",
   "Connect your email account": "Connectez votre compte e-mail",
+  "Use an existing email account": "Utiliser un compte e-mail existant",
+  "Pick an account you already connected, or connect a new one below.": "Choisissez un compte déjà connecté, ou connectez-en un nouveau ci-dessous.",
+  "Or connect a new email account": "Ou connectez un nouveau compte e-mail",
   "Edit Email Account": "Modifier le compte e-mail",
   "Email account created successfully": "Compte e-mail créé",
   "Email account deleted successfully": "Compte e-mail supprimé",
@@ -3298,6 +3307,9 @@ const es: Messages = {
   "Connect your Outlook account with OAuth in a few clicks.":
     "Conecta tu cuenta de Outlook con OAuth en pocos clics.",
   "Connect your email account": "Conecta tu cuenta de correo",
+  "Use an existing email account": "Usar una cuenta de correo existente",
+  "Pick an account you already connected, or connect a new one below.": "Elige una cuenta que ya conectaste o conecta una nueva abajo.",
+  "Or connect a new email account": "O conecta una nueva cuenta de correo",
   "Edit Email Account": "Editar cuenta de correo",
   "Email account created successfully": "Cuenta de correo creada",
   "Email account deleted successfully": "Cuenta de correo eliminada",
