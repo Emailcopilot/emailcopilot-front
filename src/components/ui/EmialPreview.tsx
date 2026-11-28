@@ -12,6 +12,7 @@ interface EmailPreviewCardProps {
 function stripHtml(html: string) {
   return html
     .replace(/<\/p>\s*<p>/gi, "\n\n") // paragraph breaks
+    .replace(/<br\s*\/?>/gi, "\n") // line breaks (e.g. the signature)
     .replace(/<[^>]+>/g, "") // remove remaining tags
     .trim();
 }
@@ -42,11 +43,11 @@ Best regards,
       {/* Backdrop - click outside to close */}
       <div className="fixed inset-0 z-90 bg-black/20" onClick={onClose} />
 
-      <div className="bg-surface border fixed z-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border-line rounded-2xl shadow-lg w-90 overflow-hidden">
+      <div className="bg-surface border fixed z-100 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border-line rounded-2xl shadow-lg w-90 md:w-[600px] max-w-[calc(100vw-2rem)] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-center gap-2 py-3.5 border-b border-line-subtle relative">
           <Mail size={14} className="text-fg-subtle" />
-          <span className="text-xs font-medium text-fg-soft">
+          <span className="text-xs md:text-sm font-medium text-fg-soft">
             Intro – Book More Appointments
           </span>
           <button
@@ -59,19 +60,20 @@ Best regards,
         </div>
 
         {/* Content */}
-        <div className="p-5 space-y-4 max-h-76 overflow-y-auto">
+        {/* Mobile: compact card with "View full message"; desktop: bigger, full message (scrolls if long). */}
+        <div className="p-5 md:p-7 space-y-4 md:space-y-5 max-h-76 md:max-h-[75vh] overflow-y-auto">
           {/* Subject line */}
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-fg">{t("Subject line")}</p>
-            <p className="text-xs text-fg-subtle">{subject}</p>
+            <p className="text-xs md:text-sm font-semibold text-fg">{t("Subject line")}</p>
+            <p className="text-xs md:text-sm text-fg-subtle md:text-fg-soft">{subject}</p>
           </div>
 
           {/* Email body */}
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-fg">{t("Email body")}</p>
+            <p className="text-xs md:text-sm font-semibold text-fg">{t("Email body")}</p>
             <p
-              className={`text-xs text-fg-subtle whitespace-pre-line leading-relaxed ${
-                isExpanded ? "" : "line-clamp-10"
+              className={`text-xs md:text-sm text-fg-subtle md:text-fg-soft whitespace-pre-line leading-relaxed ${
+                isExpanded ? "" : "line-clamp-10 md:line-clamp-none"
               }`}
             >
               {stripHtml(body)}
@@ -80,7 +82,7 @@ Best regards,
         </div>
 
         {/* Footer button */}
-        <div className="px-5 pb-5">
+        <div className="px-5 pb-5 md:hidden">
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}

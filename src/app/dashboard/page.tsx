@@ -19,6 +19,8 @@ import CopilotFooter from "@/components/ui/NewCopilot/CopilotFooter";
 import { useLeadStore } from "@/store/leadStore";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useI18n } from "@/lib/i18n";
+import { useSendFailures } from "@/lib/useSendFailures";
+import SendFailuresBanner from "@/components/ui/overview/SendFailuresBanner";
 
 /**
  * The API has no per-day stats yet (GET /leads returns 20 leads and sentAt is
@@ -35,6 +37,7 @@ export default function OverviewPage() {
   const { t, locale } = useI18n();
 
   const [period, setPeriod] = useState<DateRange>("Last 7 days");
+  const { withFailures, totalFailed } = useSendFailures(copilots);
 
   useEffect(() => {
     getAllLeads();
@@ -132,6 +135,8 @@ export default function OverviewPage() {
         actionLabel="Create New Copilot"
         onAction={() => router.push("/dashboard/copilots/new")}
       />
+
+      <SendFailuresBanner withFailures={withFailures} totalFailed={totalFailed} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         {stats.map((s, i) => (

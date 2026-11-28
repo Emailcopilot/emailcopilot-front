@@ -1,4 +1,5 @@
 "use client";
+import { AlertCircle } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 type LeadStatusType = "new" | "sent" | "replied" | "failed" | "suppressed" | "skipped";
 
@@ -31,14 +32,16 @@ function LeadStatus({
 }) {
   const { t } = useI18n();
   const style = STATUS_STYLES[status] ?? DEFAULT_STYLE;
+  const isFailed = status === "failed";
 
   return (
     <div
-      className={`inline-flex w-fit items-center justify-center rounded-md font-medium capitalize ${
-        isSmall ? "px-2 py-1 text-[10px]" : "px-3 py-2 text-[12px]"
-      }`}
+      className={`inline-flex w-fit items-center justify-center gap-1 rounded-md capitalize ${
+        isFailed ? "font-semibold ring-1 ring-red-300" : "font-medium"
+      } ${isSmall ? "px-2 py-1 text-[10px]" : "px-3 py-2 text-[12px]"}`}
       style={{ backgroundColor: style.bg, color: style.text }}
     >
+      {isFailed && <AlertCircle size={isSmall ? 10 : 12} className="shrink-0" />}
       <span className="line-clamp-1">
         {STATUS_LABELS[status] ? t(STATUS_LABELS[status]) : status || t("Sent")}
       </span>

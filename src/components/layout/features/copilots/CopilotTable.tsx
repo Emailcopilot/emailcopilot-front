@@ -14,6 +14,8 @@ import CopilotStatus from "@/components/ui/CopilotStatus";
 import type { CopilotStatusType } from "@/store/copilotStore";
 import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
+import { useSendFailures } from "@/lib/useSendFailures";
+import FailedBadge from "@/components/ui/copilots/FailedBadge";
 
 /* ------------------------------------------------------------------ */
 /* Types — trimmed to the fields this component actually reads.       */
@@ -266,6 +268,7 @@ function CopilotTable({
   className = "",
 }: CopilotTableProps) {
   const { t } = useI18n();
+  const sendStats = useSendFailures(copilots);
   const selectable = !!selectedIds && !!onSelectionChange;
   // Archived copilots can't be archived again, so they can't be selected.
   const selectableIds = copilots
@@ -436,7 +439,14 @@ function CopilotTable({
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td className="w-px whitespace-nowrap px-5 py-4 text-sm align-middle text-fg">
-                    {copilot.emailsSent}
+                    <div className="flex flex-col items-start gap-1">
+                      <span>{copilot.emailsSent}</span>
+                      <FailedBadge
+                        count={sendStats.byId.get(copilot.id)?.failed ?? 0}
+                        copilotId={copilot.id}
+                        copilotName={copilot.name}
+                      />
+                    </div>
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td className="w-px whitespace-nowrap sticky right-22 bg-surface group-hover/row:bg-subtle z-40 shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 align-middle">

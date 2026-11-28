@@ -241,6 +241,11 @@ function LeadsPageContent() {
     } else {
       setCopilotId(null);
     }
+    // e.g. ?status=failed from the Overview banner / copilot "X failed" badge
+    const paramStatus = searchParams.get("status");
+    if (paramStatus && LEAD_STATUS_OPTIONS.some((o) => o.value === paramStatus)) {
+      setStatusFilter(paramStatus);
+    }
     setPage(1);
   }, [searchParams]);
 

@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import CopilotStatus from "../CopilotStatus";
 import { useI18n } from "@/lib/i18n";
+import { useSendFailures } from "@/lib/useSendFailures";
+import FailedBadge from "./FailedBadge";
 import {
   Copilot,
   OverallStatus,
@@ -156,6 +158,7 @@ function CopilotCard({
   className = "",
 }: CopilotCardProps) {
   const { t, locale } = useI18n();
+  const failedCount = useSendFailures([copilot]).byId.get(copilot.id)?.failed ?? 0;
   const [isLoading, setIsLoading] = React.useState(false);
   const [showEmailLimit, setShowEmailLimit] = React.useState(false);
   const { limits, plans } = useBilling();
@@ -246,8 +249,13 @@ function CopilotCard({
       <div className="grid grid-cols-2 gap-2 rounded-lg bg-subtle px-3 py-2.5">
         <div>
           <div className="text-[11px] text-fg-subtle">{t("Sent")}</div>
-          <div className="text-[15px] font-semibold text-fg">
+          <div className="flex flex-wrap items-center gap-1.5 text-[15px] font-semibold text-fg">
             {(copilot.emailsSent ?? 0).toLocaleString("en-US")}
+            <FailedBadge
+              count={failedCount}
+              copilotId={copilot.id}
+              copilotName={copilot.name}
+            />
           </div>
         </div>
         <div>
