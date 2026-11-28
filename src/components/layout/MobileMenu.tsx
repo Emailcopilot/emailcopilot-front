@@ -68,7 +68,7 @@ export default function MobileMenu() {
       {/* Mobile Menu Sidebar */}
       <div
         className={clsx(
-          "md:hidden fixed left-0 top-0 h-screen w-64 bg-surface border-r border-line flex flex-col justify-between z-40 transition-transform duration-300 ease-in-out",
+          "md:hidden fixed left-0 top-0 h-dvh w-64 bg-surface border-r border-line flex flex-col justify-between z-40 transition-transform duration-300 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
