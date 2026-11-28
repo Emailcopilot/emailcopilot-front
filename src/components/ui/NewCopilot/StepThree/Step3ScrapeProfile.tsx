@@ -292,6 +292,28 @@ export default function Step3ScrapeProfile() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [copilotData.targetAudienceId, profiles]);
 
+  // New copilot without a country yet: start with the country of the most
+  // recently created saved audience (people usually target the same country).
+  // Only once, so clearing the chip doesn't bring it back.
+  const prefilledCountry = useRef(false);
+  useEffect(() => {
+    if (prefilledCountry.current || loadingProfiles) return;
+    if (copilotData.targetAudienceId || countries.length > 0) {
+      prefilledCountry.current = true;
+      return;
+    }
+    const latest = profiles
+      .filter((p) => p.country)
+      .reduce<(typeof profiles)[number] | null>(
+        (best, p) =>
+          !best || new Date(p.createdAt).getTime() > new Date(best.createdAt).getTime() ? p : best,
+        null,
+      );
+    prefilledCountry.current = true;
+    if (latest) updateTargetProfile({ countries: [latest.country] });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadingProfiles, profiles]);
+
   // Derive available cities from selected countries
   const availableCities = useMemo(
     () => getCitiesForCountries(countries),
