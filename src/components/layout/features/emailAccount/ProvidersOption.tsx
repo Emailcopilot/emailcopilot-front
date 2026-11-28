@@ -3,6 +3,7 @@
 import { Loader2, Mail } from "lucide-react";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useEmailAccountStore } from "@/store/emailAccountStore";
 import { useI18n } from "@/lib/i18n";
 type ProviderId = "gmail" | "outlook" | "other";
@@ -60,10 +61,12 @@ function ProvidersOption({
   const { t } = useI18n();
   const { oauthConnecting, oauthConnect } = useEmailAccountStore();
   // Gmail is preselected so there is always one clear next step.
-  const current: ProviderId =
+  // Selection is kept here so the tiles also work where the parent doesn't track it.
+  const [current, setCurrent] = useState<ProviderId>(
     selectedProfileName === "outlook" || selectedProfileName === "other"
       ? selectedProfileName
-      : "gmail";
+      : "gmail",
+  );
   const selected = PROVIDERS.find((p) => p.id === current)!;
   return (
     <div>
@@ -88,7 +91,10 @@ function ProvidersOption({
                 type="button"
                 role="radio"
                 aria-checked={active}
-                onClick={() => setSelectedProfileName(p.id)}
+                onClick={() => {
+                  setCurrent(p.id);
+                  setSelectedProfileName(p.id);
+                }}
                 className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-colors sm:flex-col sm:items-center sm:gap-2 sm:text-center ${
                   active
                     ? "border-primary bg-primary-light ring-1 ring-primary"
