@@ -19,7 +19,7 @@ export default function ProgressBar({
       aria-valuenow={Math.round(safePercent)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`h-2 w-full overflow-hidden rounded-full bg-gray-100 ${className}`}
+      className={`h-2 w-full overflow-hidden rounded-full bg-muted ${className}`}
     >
       <div
         className={`h-full rounded-full transition-all ${barClassName}`}

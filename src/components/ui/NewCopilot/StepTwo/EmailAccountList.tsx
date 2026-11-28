@@ -44,7 +44,7 @@ export default function EmailAccountList({
                             type="button"
                             className={`flex-1 flex items-center justify-between gap-4 p-4 rounded-xl border ${copilotData.emailAccountId === profile.id
                                     ? "border-primary/20 bg-primary-light"
-                                    : "border-gray-200 hover:border-primary/20 hover:bg-primary/5"
+                                    : "border-line hover:border-primary/20 hover:bg-primary/5"
                                 } transition-colors text-left`}
                             onClick={() => {
                                 updateCopilotData({ emailAccountId: profile.id });
@@ -52,16 +52,16 @@ export default function EmailAccountList({
                             }}
                         >
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center border border-gray-200 shrink-0">
-                                    <Mail size={18} className="text-gray-500" />
+                                <div className="w-10 h-10 rounded-lg bg-subtle flex items-center justify-center border border-line shrink-0">
+                                    <Mail size={18} className="text-fg-muted" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                                        <span className="font-semibold text-sm text-gray-900">
+                                        <span className="font-semibold text-sm text-fg">
                                             {profile.profileName || profile.email}
                                         </span>
                                     </div>
-                                    <p className="text-xs text-gray-500 mt-1">
+                                    <p className="text-xs text-fg-muted mt-1">
                                         {profile.email} - {profile.provider}
                                     </p>
                                 </div>
@@ -74,13 +74,13 @@ export default function EmailAccountList({
                                         e.stopPropagation();
                                         setOpenMenuId(openMenuId === profile.id ? null : profile.id);
                                     }}
-                                    className="text-gray-300 transition-colors hover:text-gray-500"
+                                    className="text-fg-faint transition-colors hover:text-fg-muted"
                                 >
                                     {openMenuId === profile.id ? <X size={18} /> : <MoreVertical size={18} />}
                                 </button>
                                 {openMenuId === profile.id && (
                                     <div
-                                        className="absolute right-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded-xl shadow-lg z-10 py-1"
+                                        className="absolute right-0 top-full mt-1 w-36 bg-surface border border-line rounded-xl shadow-lg z-10 py-1"
                                         onClick={(e) => e.stopPropagation()}
                                     >
                                         <button
@@ -91,7 +91,7 @@ export default function EmailAccountList({
                                                 setEditingAccount(profile);
                                                 setShowModal(true);
                                             }}
-                                            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                                            className="w-full text-left px-4 py-2 text-sm text-fg-2 hover:bg-subtle flex items-center gap-2 transition-colors"
                                         >
                                             <Edit2 size={14} /> {t("Edit")}
                                         </button>

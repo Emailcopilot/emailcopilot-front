@@ -105,7 +105,7 @@ export default function SetupFeedbackDialog({ submit, onDismiss, onSubmitted, cl
     >
       <form ref={formRef} onSubmit={send}>
         <fieldset disabled={sending || closing} className="space-y-3">
-          <legend className="text-sm font-semibold text-gray-900">{t("Your rating")} <span className="text-gray-500">{t("(required)")}</span></legend>
+          <legend className="text-sm font-semibold text-fg">{t("Your rating")} <span className="text-fg-muted">{t("(required)")}</span></legend>
           <div className="mt-3 flex justify-between gap-2">
             {[1, 2, 3, 4, 5].map((value) => (
               <label key={value} className="flex-1 cursor-pointer">
@@ -119,15 +119,15 @@ export default function SetupFeedbackDialog({ submit, onDismiss, onSubmitted, cl
                   className="peer sr-only"
                   aria-label={t("{value} out of 5", { value })}
                 />
-                <span className="flex h-11 items-center justify-center rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 transition-colors hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+                <span className="flex h-11 items-center justify-center rounded-lg border border-line text-sm font-semibold text-fg-2 transition-colors hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
                   {value}
                 </span>
               </label>
             ))}
           </div>
-          <div className="flex justify-between text-xs text-gray-500"><span>{t("Very difficult")}</span><span>{t("Very easy")}</span></div>
-          <label htmlFor="setup-feedback-comment" className="block pt-2 text-sm font-semibold text-gray-900">
-            {t("Comment")} <span className="font-normal text-gray-500">{t("(optional)")}</span>
+          <div className="flex justify-between text-xs text-fg-muted"><span>{t("Very difficult")}</span><span>{t("Very easy")}</span></div>
+          <label htmlFor="setup-feedback-comment" className="block pt-2 text-sm font-semibold text-fg">
+            {t("Comment")} <span className="font-normal text-fg-muted">{t("(optional)")}</span>
           </label>
           <textarea
             id="setup-feedback-comment"
@@ -136,7 +136,7 @@ export default function SetupFeedbackDialog({ submit, onDismiss, onSubmitted, cl
             value={comment}
             onChange={(event) => setComment(event.target.value)}
             placeholder={t("What could we make easier?")}
-            className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-gray-700 placeholder:text-gray-400"
+            className="w-full resize-y rounded-lg border border-line px-3 py-2.5 text-sm text-fg-2 placeholder:text-fg-subtle"
           />
         </fieldset>
         {error && <p role="alert" className="mt-3 text-sm text-error">{error}</p>}

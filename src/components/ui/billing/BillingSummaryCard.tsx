@@ -68,8 +68,8 @@ export default function BillingSummaryCard({
       ];
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6">
-      <h2 className="text-lg font-bold text-gray-900">
+    <div className="rounded-xl border border-line bg-surface p-6">
+      <h2 className="text-lg font-bold text-fg">
         {isActive ? t("Billing summary") : t("Payment summary")}
       </h2>
 
@@ -79,8 +79,8 @@ export default function BillingSummaryCard({
             key={row.label}
             className="flex items-center justify-between gap-3"
           >
-            <dt className="text-sm font-bold text-gray-900">{t(row.label)}</dt>
-            <dd className="text-sm text-gray-500">{row.value}</dd>
+            <dt className="text-sm font-bold text-fg">{t(row.label)}</dt>
+            <dd className="text-sm text-fg-muted">{row.value}</dd>
           </div>
         ))}
       </dl>

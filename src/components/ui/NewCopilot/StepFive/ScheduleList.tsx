@@ -34,10 +34,10 @@ function ScheduleList({
     <div>
       {loading ? (
         <div className="flex justify-center items-center h-32">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-gray-900"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-fg"></div>
         </div>
       ) : schedules.length === 0 ? (
-        <div className="text-center text-gray-500 text-sm">
+        <div className="text-center text-fg-muted text-sm">
           {t(
             "No flight schedules available yet — use the form above to create one.",
           )}
@@ -54,7 +54,7 @@ function ScheduleList({
                 className={`relative cursor-pointer border hover:bg-primary/5  hover:border-primary/50  transition-all rounded-lg ${
                   isSelected
                     ? " border-primary bg-primary/5"
-                    : " border-gray-200 bg-white"
+                    : " border-line bg-surface"
                 }`}
               >
                 <div

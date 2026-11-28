@@ -36,17 +36,17 @@ export default function EmailTemplateSidbar() {
           <button
             type="button"
             key={step.id}
-            className={`flex items-center justify-between  transition-all text-left group ${"border-slate-100 hover:border-slate-200 bg-white"}`}
+            className={`flex items-center justify-between  transition-all text-left group ${"border-line-subtle hover:border-line bg-surface"}`}
           >
             <div className="flex items-center gap-3">
               <div className={`p-2 `}>
                 <Mail className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <div className={`text-xs font-bold ${"text-slate-700"}`}>
+                <div className={`text-xs font-bold ${"text-fg-2"}`}>
                   {t(step.title)}
                 </div>
-                <div className="text-xs text-slate-500 mt-2">{t(step.desc)}</div>
+                <div className="text-xs text-fg-muted mt-2">{t(step.desc)}</div>
               </div>
             </div>
           </button>

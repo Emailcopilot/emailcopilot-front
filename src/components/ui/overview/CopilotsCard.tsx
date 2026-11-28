@@ -14,9 +14,9 @@ export default function CopilotsCard() {
   const visibleCopilots = sortCopilotsArchivedLast(copilots).slice(0, 3);
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-5  w-full ">
+    <div className="bg-surface border border-line rounded-lg p-5  w-full ">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-bold text-gray-900">Copilots</h2>
+        <h2 className="text-lg font-bold text-fg">Copilots</h2>
         {copilots.length > 0 && (
           <Link
             href="/dashboard/copilots"
@@ -42,7 +42,7 @@ export default function CopilotsCard() {
                 }
                 className="cursor-pointer group"
               >
-                <td className="py-3 text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">
+                <td className="py-3 text-sm font-semibold text-fg group-hover:text-primary transition-colors">
                   {copilot.name}
                 </td>
                 <td className="py-3 text-sm font-semibold text-primary hover:text-primary/80 text-right pr-4 w-[1%] whitespace-nowrap">

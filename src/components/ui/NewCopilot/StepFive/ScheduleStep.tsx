@@ -242,20 +242,20 @@ export default function ScheduleStep() {
   };
 
   return (
-    <div className="w-full mx-auto bg-transparent min-h-150 text-slate-800">
+    <div className="w-full mx-auto bg-transparent min-h-150 text-fg">
       {/* Header Area */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900 mb-1">
+        <h1 className="text-2xl font-bold text-fg mb-1">
           {t("Configure Flight Schedule")}
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-fg-muted">
           {t("Choose when and how your copilot sends emails.")}
         </p>
       </div>
 
       <div className="flex flex-col gap-8 w-full max-w-4xl">
-        <div className="border-b border-slate-100 pb-8">
-          <h3 className="text-sm font-bold text-slate-900 mb-2">
+        <div className="border-b border-line-subtle pb-8">
+          <h3 className="text-sm font-bold text-fg mb-2">
             {t("Schedule Name (if creating new)")}
           </h3>
           <input
@@ -263,17 +263,17 @@ export default function ScheduleStep() {
             value={schedule.name}
             onChange={(e) => updateFlightSchedule({ name: e.target.value })}
             placeholder={t("e.g. My Custom Schedule")}
-            className="w-full max-w-md px-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white"
+            className="w-full max-w-md px-4 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface"
           />
         </div>
 
         {/* Daily send limit */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-slate-100 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
           <div className=" col-span-1 lg:col-span-2 ">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">
+            <h3 className="text-sm font-bold text-fg mb-1">
               {t("Daily send limit")}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-fg-muted">
               {t("Maximum number of new emails to send per day.")}
             </p>
           </div>
@@ -281,7 +281,7 @@ export default function ScheduleStep() {
             {schedule.sendLimitActive ? (
               <div className=" w-full flex flex-col pt-1">
                 <div className="flex items-center">
-                  <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+                  <div className="flex items-center border border-line rounded-lg overflow-hidden bg-surface">
                     <button
                       type="button"
                       onClick={() =>
@@ -292,7 +292,7 @@ export default function ScheduleStep() {
                           ),
                         })
                       }
-                      className="px-4 py-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors"
+                      className="px-4 py-2 text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -322,7 +322,7 @@ export default function ScheduleStep() {
                       onKeyDown={(e) => {
                         if (e.key === "Enter") e.currentTarget.blur();
                       }}
-                      className="w-20 px-2 py-2 text-center text-sm font-medium border-x border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      className="w-20 px-2 py-2 text-center text-sm font-medium border-x border-line bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
@@ -331,13 +331,13 @@ export default function ScheduleStep() {
                           sendLimit: (schedule.sendLimit || 30) + 1,
                         })
                       }
-                      className="px-4 py-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors"
+                      className="px-4 py-2 text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-                <div className="text-xs text-slate-400 mt-2">
+                <div className="text-xs text-fg-subtle mt-2">
                   {t("Recommended: 20-50 per day for best deliverability")}
                 </div>
               </div>
@@ -345,10 +345,10 @@ export default function ScheduleStep() {
               <div className=" w-full flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
                 <CircleAlert className="w-6 h-6 text-blue-500 shrink-0" />
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 mb-1">
+                  <h3 className="text-sm font-bold text-fg mb-1">
                     {t("Unlimited sending")}
                   </h3>
-                  <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                  <p className="text-xs text-fg-2 font-medium leading-relaxed">
                     {t(
                       "Your copilot will send as many emails as possible within the active hours each day.",
                     )}
@@ -365,11 +365,11 @@ export default function ScheduleStep() {
                   })
                 }
                 className={`w-11 h-6 rounded-full transition-colors relative flex items-center shrink-0 ${
-                  schedule.sendLimitActive ? "bg-blue-600" : "bg-slate-300"
+                  schedule.sendLimitActive ? "bg-blue-600" : "bg-line-strong"
                 }`}
               >
                 <div
-                  className={`w-5 h-5 bg-white rounded-full absolute shadow-sm transition-transform ${
+                  className={`w-5 h-5 bg-surface rounded-full absolute shadow-sm transition-transform ${
                     schedule.sendLimitActive ? "translate-x-5" : "translate-x-1"
                   }`}
                 ></div>
@@ -379,12 +379,12 @@ export default function ScheduleStep() {
         </div>
 
         {/* Active days */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-slate-100 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">
+            <h3 className="text-sm font-bold text-fg mb-1">
               {t("Active days")}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-fg-muted">
               {t("Choose which days your copilot is allowed to send emails.")}
             </p>
           </div>
@@ -400,7 +400,7 @@ export default function ScheduleStep() {
                   className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all border ${
                     isActive
                       ? "border-blue-400 text-blue-600 bg-blue-50/30"
-                      : "border-slate-200 text-slate-500 bg-white hover:border-slate-300"
+                      : "border-line text-fg-muted bg-surface hover:border-line-strong"
                   }`}
                 >
                   {t(label)}
@@ -411,15 +411,15 @@ export default function ScheduleStep() {
         </div>
 
         {/* Sending hours */}
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-slate-100 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="text-sm font-bold text-slate-900 mb-1 flex items-center pr-2">
+            <h3 className="text-sm font-bold text-fg mb-1 flex items-center pr-2">
               {t("Sending hours")}
-              <span className="font-normal text-slate-400 text-xs ml-1">
+              <span className="font-normal text-fg-subtle text-xs ml-1">
                 {t("(your timezone)")}
               </span>
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-fg-muted">
               {t("Set the daily time window when your copilot can send emails.")}
             </p>
           </div>
@@ -427,7 +427,7 @@ export default function ScheduleStep() {
             {schedule.sendingHoursActive ? (
               <div className="flex flex-wrap items-center gap-4 flex-1 pt-1">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-slate-700">
+                  <span className="text-sm font-medium text-fg-2">
                     {t("From")}
                   </span>
                   <div className="relative">
@@ -441,7 +441,7 @@ export default function ScheduleStep() {
                           },
                         })
                       }
-                      className="appearance-none pl-9 pr-10 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-700"
+                      className="appearance-none pl-9 pr-10 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg-2"
                     >
                       {HOURS.map((hour) => (
                         <option key={hour} value={hour}>
@@ -449,13 +449,13 @@ export default function ScheduleStep() {
                         </option>
                       ))}
                     </select>
-                    <Clock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Clock className="w-4 h-4 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-slate-700">{t("To")}</span>
+                  <span className="text-sm font-medium text-fg-2">{t("To")}</span>
                   <div className="relative">
                     <select
                       value={schedule.sendingHours.end}
@@ -467,7 +467,7 @@ export default function ScheduleStep() {
                           },
                         })
                       }
-                      className="appearance-none pl-9 pr-10 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-700"
+                      className="appearance-none pl-9 pr-10 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg-2"
                     >
                       {HOURS.map((hour) => (
                         <option key={hour} value={hour}>
@@ -475,8 +475,8 @@ export default function ScheduleStep() {
                         </option>
                       ))}
                     </select>
-                    <Clock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Clock className="w-4 h-4 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -484,10 +484,10 @@ export default function ScheduleStep() {
               <div className="w-full flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
                 <CircleAlert className="w-6 h-6 text-blue-500 shrink-0" />
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 mb-1">
+                  <h3 className="text-sm font-bold text-fg mb-1">
                     {t("Sending hours are off")}
                   </h3>
-                  <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                  <p className="text-xs text-fg-2 font-medium leading-relaxed">
                     {t("Availability: {value} (selected active days only).", {
                       value: t(formatAllDayAvailability(schedule.activeDays)),
                     })}
@@ -505,11 +505,11 @@ export default function ScheduleStep() {
                   })
                 }
                 className={`w-11 h-6 rounded-full transition-colors relative flex items-center shrink-0 ${
-                  schedule.sendingHoursActive ? "bg-blue-600" : "bg-slate-300"
+                  schedule.sendingHoursActive ? "bg-blue-600" : "bg-line-strong"
                 }`}
               >
                 <div
-                  className={`w-5 h-5 bg-white rounded-full absolute shadow-sm transition-transform ${
+                  className={`w-5 h-5 bg-surface rounded-full absolute shadow-sm transition-transform ${
                     schedule.sendingHoursActive
                       ? "translate-x-5"
                       : "translate-x-1"
@@ -523,10 +523,10 @@ export default function ScheduleStep() {
         {/* Default Timezone */}
         <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 pb-2">
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">
+            <h3 className="text-sm font-bold text-fg mb-1">
               {t("Default Timezone")}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-fg-muted">
               {t("Timezone for sending and scheduling.")}
             </p>
           </div>
@@ -543,9 +543,9 @@ export default function ScheduleStep() {
 
       {/* Mode chip: makes explicit what "Save & Continue" will do */}
       {baseline === null ? (
-        <div className="flex items-start gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50 mt-8">
-          <CircleAlert className="w-5 h-5 text-gray-500 shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-gray-700 leading-relaxed">
+        <div className="flex items-start gap-3 p-4 rounded-xl border border-line bg-subtle mt-8">
+          <CircleAlert className="w-5 h-5 text-fg-muted shrink-0 mt-0.5" />
+          <p className="text-xs font-medium text-fg-2 leading-relaxed">
             {t(
               "Custom schedule — a new schedule will be created and linked when you continue.",
             )}
@@ -574,7 +574,7 @@ export default function ScheduleStep() {
       ) : (
         <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50 mt-8">
           <CircleAlert className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-slate-700 leading-relaxed">
+          <p className="text-xs font-medium text-fg-2 leading-relaxed">
             {t(
               "Using saved schedule: {name} — nothing will be changed when you continue.",
               { name: baseline.data.name },

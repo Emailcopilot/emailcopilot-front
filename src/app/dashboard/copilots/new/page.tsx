@@ -383,7 +383,7 @@ function NewCopilotPageContent() {
   if (loadingCopilot) {
     return (
       <div className="py-8 px-4 w-full mx-auto flex items-center justify-center min-h-100">
-        <div className="flex items-center gap-3 text-gray-500">
+        <div className="flex items-center gap-3 text-fg-muted">
           <Loader2 size={20} className="animate-spin" />
           <span>{t("Loading copilot...")}</span>
         </div>
@@ -399,7 +399,7 @@ function NewCopilotPageContent() {
           <div className="flex items-center mb-4 gap-2 text-sm font-medium ">
             <Link
               href="/dashboard/copilots"
-              className="text-primary hover:text-gray-600 text-sm lg:text-base transition-colors"
+              className="text-primary hover:text-fg-soft text-sm lg:text-base transition-colors"
             >
               Copilots
             </Link>
@@ -407,10 +407,10 @@ function NewCopilotPageContent() {
             <span className="text-primary">{getPageTitle()}</span>
           </div>
 
-          <p className="text-gray-800 text-sm lg:text-lg font-bold">
+          <p className="text-fg text-sm lg:text-lg font-bold">
             {getPageTitle()}
           </p>
-          <p className="text-gray-500 text-xs lg:text-sm">
+          <p className="text-fg-muted text-xs lg:text-sm">
             {t("Build your outbound copilot in 6 simple steps.")}
           </p>
         </div>
@@ -418,10 +418,10 @@ function NewCopilotPageContent() {
         <div className="flex items-center gap-3">
           {/* Kebab — discard */}
           <div className="relative group">
-            <button className="w-9 h-9 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors">
-              <MoreVertical size={16} className="text-gray-500" />
+            <button className="w-9 h-9 border border-line-strong rounded-lg flex items-center justify-center hover:bg-subtle transition-colors">
+              <MoreVertical size={16} className="text-fg-muted" />
             </button>
-            <div className="absolute right-0 top-10 bg-white border border-gray-200 rounded-xl shadow-lg w-44 py-1 hidden group-hover:block z-10">
+            <div className="absolute right-0 top-10 bg-surface border border-line rounded-xl shadow-lg w-44 py-1 hidden group-hover:block z-10">
               <button
                 onClick={() => {
                   resetStore();
@@ -450,7 +450,7 @@ function NewCopilotPageContent() {
       <div className="grid grid-cols-1 lg:grid-cols-6 xl:grid-cols-4 relative   gap-6 mt-6">
         {/* Main form */}
         <div className="col-span-1 lg:col-span-4 xl:col-span-3 ">
-          <div className="bg-white border border-gray-200 rounded-xl p-6 ">
+          <div className="bg-surface border border-line rounded-xl p-6 ">
             {STEPS[currentStep - 1].component()}
           </div>
           {/* Footer banner */}
@@ -458,7 +458,7 @@ function NewCopilotPageContent() {
         </div>
 
         {/* Sidebar */}
-        <div className="hidden lg:flex lg:col-span-2 xl:col-span-1 sticky top-8 space-y-5 h-fit bg-white border border-gray-200 rounded-xl p-4 ">
+        <div className="hidden lg:flex lg:col-span-2 xl:col-span-1 sticky top-8 space-y-5 h-fit bg-surface border border-line rounded-xl p-4 ">
           {STEPS[currentStep - 1].sideBar()}
         </div>
       </div>
@@ -476,7 +476,7 @@ export default function NewCopilotPage() {
     <Suspense
       fallback={
         <div className="py-8 px-4 w-full mx-auto flex items-center justify-center min-h-100">
-          <div className="flex items-center gap-3 text-gray-500">
+          <div className="flex items-center gap-3 text-fg-muted">
             <Loader2 size={20} className="animate-spin" />
             <LoadingLabel />
           </div>

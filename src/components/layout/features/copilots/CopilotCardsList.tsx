@@ -33,8 +33,8 @@ function CopilotCardsList({
   const [menuCopilotId, setMenuCopilotId] = React.useState<number | null>(null);
   if (!copilots || copilots.length === 0) {
     return (
-      <div className="w-full rounded-lg border border-gray-100 bg-white">
-        <div className="py-16 text-center text-sm text-gray-400">
+      <div className="w-full rounded-lg border border-line-subtle bg-surface">
+        <div className="py-16 text-center text-sm text-fg-subtle">
           No copilots yet.
         </div>
       </div>

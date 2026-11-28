@@ -43,20 +43,20 @@ export default function Pagination({
   const pages = getPageNumbers(currentPage, totalPages);
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-lg py-2 px-3 sm:px-4 flex items-center justify-center gap-1 sm:gap-1.5">
+    <div className="bg-surface border border-line rounded-lg py-2 px-3 sm:px-4 flex items-center justify-center gap-1 sm:gap-1.5">
       <button
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
-        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white disabled:opacity-40 hover:bg-gray-50 transition-colors"
+        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-line bg-surface disabled:opacity-40 hover:bg-subtle transition-colors"
       >
-        <ChevronLeft size={14} className="text-[#59637C]" />
+        <ChevronLeft size={14} className="text-fg-muted" />
       </button>
 
       {pages.map((page, i) =>
         page === "..." ? (
           <span
             key={`ellipsis-${i}`}
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-xs text-[#59637C]"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-xs text-fg-muted"
           >
             .....
           </span>
@@ -73,9 +73,9 @@ export default function Pagination({
                     backgroundColor: "var(--color-primary-light)",
                   }
                 : {
-                    borderColor: "#E2E8F0",
-                    color: "#0F172A",
-                    backgroundColor: "#FFFFFF",
+                    borderColor: "var(--color-line)",
+                    color: "var(--color-fg)",
+                    backgroundColor: "var(--color-surface)",
                   }
             }
           >
@@ -87,9 +87,9 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
-        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white disabled:opacity-40 hover:bg-gray-50 transition-colors"
+        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border border-line bg-surface disabled:opacity-40 hover:bg-subtle transition-colors"
       >
-        <ChevronRight size={14} className="text-[#59637C]" />
+        <ChevronRight size={14} className="text-fg-muted" />
       </button>
     </div>
   );

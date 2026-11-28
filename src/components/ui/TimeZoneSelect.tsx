@@ -269,27 +269,27 @@ export default function TimeZoneSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => (open ? closePicker() : openPicker())}
-        className="appearance-none w-full px-4 pr-10 py-2.5 border border-slate-200 rounded-lg text-sm text-left truncate focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-800"
+        className="appearance-none w-full px-4 pr-10 py-2.5 border border-line rounded-lg text-sm text-left truncate focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg"
       >
         {formatLabel(value, offsetFor(value))}
       </button>
-      <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <ChevronDown className="w-4 h-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
 
       {open &&
         createPortal(
           <div
             ref={popoverRef}
-            className="fixed z-[9999] bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden"
+            className="fixed z-[9999] bg-surface border border-line rounded-lg shadow-xl overflow-hidden"
             style={{
               top: position.top,
               left: position.left,
               width: position.width,
             }}
           >
-            <div className="relative border-b border-slate-100 p-2">
+            <div className="relative border-b border-line-subtle p-2">
               <Search
                 size={14}
-                className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-fg-subtle"
               />
               <input
                 autoFocus
@@ -310,7 +310,7 @@ export default function TimeZoneSelect({
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={t("Search timezone...")}
-                className="w-full rounded-md border border-slate-200 bg-white py-2 pl-8 pr-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-md border border-line bg-surface py-2 pl-8 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
 
@@ -322,11 +322,11 @@ export default function TimeZoneSelect({
               className="max-h-64 overflow-y-auto py-1"
             >
               {timeZones.length <= 1 ? (
-                <li className="px-3 py-6 text-center text-sm text-slate-500">
+                <li className="px-3 py-6 text-center text-sm text-fg-muted">
                   Loading timezones...
                 </li>
               ) : filtered.length === 0 ? (
-                <li className="px-3 py-6 text-center text-sm text-slate-500">
+                <li className="px-3 py-6 text-center text-sm text-fg-muted">
                   {t("No timezone found.")}
                 </li>
               ) : (
@@ -344,8 +344,8 @@ export default function TimeZoneSelect({
                       onClick={() => select(timeZone)}
                       className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-sm ${
                         index === highlighted
-                          ? "bg-primary/10 text-slate-900"
-                          : "text-slate-700"
+                          ? "bg-primary/10 text-fg"
+                          : "text-fg-2"
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-1.5">
@@ -358,7 +358,7 @@ export default function TimeZoneSelect({
                           />
                         )}
                       </span>
-                      <span className="shrink-0 text-xs text-slate-400">
+                      <span className="shrink-0 text-xs text-fg-subtle">
                         {offset === undefined
                           ? "unknown"
                           : formatGmtOffset(offset)}

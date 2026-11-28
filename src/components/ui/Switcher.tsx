@@ -12,11 +12,11 @@ function Switcher({ isOn, onClick }: SwitcherProps) {
         type="button"
         onClick={() => onClick()}
         className={`w-8 h-4 rounded-full transition-colors relative flex items-center shrink-0 ${
-          isOn ? "bg-blue-600" : "bg-slate-300"
+          isOn ? "bg-blue-600" : "bg-line-strong"
         }`}
       >
         <div
-          className={`w-4 h-4 bg-white rounded-full absolute shadow-sm transition-transform ${
+          className={`w-4 h-4 bg-surface rounded-full absolute shadow-sm transition-transform ${
             isOn ? "translate-x-4" : "translate-x-1"
           }`}
         ></div>

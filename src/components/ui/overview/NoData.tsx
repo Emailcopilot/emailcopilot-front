@@ -10,7 +10,7 @@ function NoData({ title }: NoDataProps) {
       <div className="w-6 h-6 rounded-full border border-primary flex items-center justify-center">
         <X size={20} color="#2563eb" />
       </div>
-      <p className="text-gray-500 text-sm text-center">{title}</p>
+      <p className="text-fg-muted text-sm text-center">{title}</p>
     </div>
   );
 }

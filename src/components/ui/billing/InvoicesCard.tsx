@@ -27,9 +27,9 @@ export default function InvoicesCard({
   const visibleInvoices = showAll ? invoices : invoices.slice(0, PREVIEW_COUNT);
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6">
-      <h2 className="text-lg font-bold text-gray-900">{t("Invoices")}</h2>
-      <p className="mt-1 text-sm text-gray-500">
+    <div className="rounded-xl border border-line bg-surface p-6">
+      <h2 className="text-lg font-bold text-fg">{t("Invoices")}</h2>
+      <p className="mt-1 text-sm text-fg-muted">
         {t(
           "View your payment attempts and past invoices. Pending or failed entries are not charges.",
         )}
@@ -42,22 +42,22 @@ export default function InvoicesCard({
       ) : (
         <>
           {/* Phones: compact list instead of the wide table */}
-          <div className="mt-5 sm:hidden divide-y divide-gray-100 border-y border-gray-100">
+          <div className="mt-5 sm:hidden divide-y divide-line-subtle border-y border-line-subtle">
             {visibleInvoices.map((invoice) => (
               <div
                 key={invoice.id}
                 className="flex items-center justify-between gap-3 py-3"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-sm text-gray-900">
+                  <div className="truncate text-sm text-fg">
                     {formatInvoiceNumber(invoice)}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-fg-muted">
                     {formatBillingDate(invoice.paidAt || invoice.createdAt, dateLocale)}
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm font-medium text-fg">
                     {formatAmount(invoice.amount)}
                   </span>
                   <InvoiceStatus status={invoice.status} />
@@ -80,32 +80,32 @@ export default function InvoicesCard({
           <div className="mt-5 hidden sm:block overflow-x-auto">
             <table className="w-full min-w-xl">
               <thead>
-                <tr className="border-b border-gray-100">
-                  <th className="pb-3 text-sm font-bold text-gray-900">
+                <tr className="border-b border-line-subtle">
+                  <th className="pb-3 text-sm font-bold text-fg">
                     {t("Invoice")}
                   </th>
-                  <th className="pb-3 text-sm font-bold text-gray-900">{t("Date")}</th>
-                  <th className="pb-3 text-sm font-bold text-gray-900">
+                  <th className="pb-3 text-sm font-bold text-fg">{t("Date")}</th>
+                  <th className="pb-3 text-sm font-bold text-fg">
                     {t("Amount")}
                   </th>
-                  <th className="pb-3 text-sm font-bold text-gray-900">
+                  <th className="pb-3 text-sm font-bold text-fg">
                     {t("Status")}
                   </th>
-                  <th className="pb-3 text-sm font-bold text-gray-900">
+                  <th className="pb-3 text-sm font-bold text-fg">
                     {t("Download")}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {visibleInvoices.map((invoice) => (
-                  <tr key={invoice.id} className="border-b border-gray-100">
-                    <td className="py-4 text-sm text-gray-900">
+                  <tr key={invoice.id} className="border-b border-line-subtle">
+                    <td className="py-4 text-sm text-fg">
                       {formatInvoiceNumber(invoice)}
                     </td>
-                    <td className="py-4 text-sm text-gray-500">
+                    <td className="py-4 text-sm text-fg-muted">
                       {formatBillingDate(invoice.paidAt || invoice.createdAt, dateLocale)}
                     </td>
-                    <td className="py-4 text-sm font-medium text-gray-900">
+                    <td className="py-4 text-sm font-medium text-fg">
                       {formatAmount(invoice.amount)}
                     </td>
                     <td className="py-4">
@@ -123,7 +123,7 @@ export default function InvoicesCard({
                           {t("Download")}
                         </a>
                       ) : (
-                        <span className="text-sm text-gray-300">—</span>
+                        <span className="text-sm text-fg-faint">—</span>
                       )}
                     </td>
                   </tr>
@@ -137,7 +137,7 @@ export default function InvoicesCard({
               <button
                 type="button"
                 onClick={() => setShowAll((value) => !value)}
-                className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-900 transition-colors hover:bg-gray-50"
+                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-bold text-fg transition-colors hover:bg-subtle"
               >
                 {showAll ? t("Show less") : t("View all invoices")}
               </button>

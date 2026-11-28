@@ -54,7 +54,7 @@ export default function FlightScheduleMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t("Flight schedule actions")}
-        className="text-gray-300 transition-colors hover:text-gray-500"
+        className="text-fg-faint transition-colors hover:text-fg-muted"
       >
         {open ? <X size={18} /> : <MoreVertical size={18} />}
       </button>
@@ -64,7 +64,7 @@ export default function FlightScheduleMenu({
           <div
             ref={menuRef}
             role="menu"
-            className="fixed w-44 bg-white border border-gray-200 rounded-xl shadow-lg z-[9999] py-1 overflow-hidden"
+            className="fixed w-44 bg-surface border border-line rounded-xl shadow-lg z-[9999] py-1 overflow-hidden"
             style={{ top: position.top, left: position.left }}
           >
             <button
@@ -74,7 +74,7 @@ export default function FlightScheduleMenu({
                 onDuplicate();
                 setOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
             >
               <Copy size={13} />
               {t("Duplicate")}
@@ -86,12 +86,12 @@ export default function FlightScheduleMenu({
                 onEdit();
                 setOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
             >
               <Edit2 size={13} />
               {t("Edit")}
             </button>
-            <div className="my-1 border-t border-gray-100" />
+            <div className="my-1 border-t border-line-subtle" />
             <button
               role="menuitem"
               onMouseDown={(e) => {

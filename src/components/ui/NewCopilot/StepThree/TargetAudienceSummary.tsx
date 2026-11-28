@@ -22,7 +22,7 @@ function TargetAudienceSummary() {
   const estimatedSize = realSize;
   let label = "";
 
-  let colorClass = "text-gray-600 bg-gray-100";
+  let colorClass = "text-fg-soft bg-muted";
 
   if (estimatedSize > 6000) {
     label = "Massive";
@@ -42,64 +42,64 @@ function TargetAudienceSummary() {
   }
   return (
     <div className="w-full ">
-      <h3 className="font-bold text-sm text-gray-900">
+      <h3 className="font-bold text-sm text-fg">
         {t("Target Profile Summary")}
       </h3>
-      <p className="text-xs text-gray-500 mt-1 mb-4">
+      <p className="text-xs text-fg-muted mt-1 mb-4">
         {t("This is who your copilot will reach.")}
       </p>
 
       <div className="space-y-5">
         {/* Industry */}
-        <div className="flex gap-3 border-t border-gray-200 pt-3">
+        <div className="flex gap-3 border-t border-line pt-3">
           <Building2 size={20} className="text-primary shrink-0 mt-1" />
           <div>
-            <p className="text-xs font-semibold text-gray-900">{t("Industry")}</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs font-semibold text-fg">{t("Industry")}</p>
+            <p className="text-xs text-fg-muted mt-1">
               {industries.length > 0 ? industries.join(", ") : t("None selected")}
             </p>
           </div>
         </div>
 
         {/* Country */}
-        <div className="flex gap-3 border-t border-gray-200 pt-3">
+        <div className="flex gap-3 border-t border-line pt-3">
           <Globe size={20} className="text-primary shrink-0 mt-1" />
           <div>
-            <p className="text-xs font-semibold text-gray-900">{t("Country")}</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs font-semibold text-fg">{t("Country")}</p>
+            <p className="text-xs text-fg-muted mt-1">
               {countries.length > 0 ? countries.join(", ") : t("All")}
             </p>
           </div>
         </div>
 
         {/* Cities */}
-        <div className="flex gap-3 border-t border-gray-200 pt-3">
+        <div className="flex gap-3 border-t border-line pt-3">
           <Map size={20} className="text-primary shrink-0 mt-1" />
           <div>
-            <p className="text-xs font-semibold text-gray-900">{t("Cities")}</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs font-semibold text-fg">{t("Cities")}</p>
+            <p className="text-xs text-fg-muted mt-1">
               {cities.length > 0 ? cities.join(", ") : t("All")}
             </p>
           </div>
         </div>
 
         {/* Est. audience size */}
-        <div className="flex gap-3 items-start border-t border-gray-200 pt-3">
+        <div className="flex gap-3 items-start border-t border-line pt-3">
           <Users size={20} className="text-primary shrink-0 mt-1" />
           <div className="flex-1">
-            <p className="text-xs font-semibold text-gray-900">
+            <p className="text-xs font-semibold text-fg">
               {t("Est. audience size")}
             </p>
             <div className="flex  justify-between mt-1">
               {hasSize ? (
-                <p className="text-xl font-bold text-gray-900">
+                <p className="text-xl font-bold text-fg">
                   {estimatedSize.toLocaleString(locale)}{" "}
-                  <span className="text-xs font-normal text-gray-500">
+                  <span className="text-xs font-normal text-fg-muted">
                     {t("companies")}
                   </span>
                 </p>
               ) : (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-fg-muted">
                   {t("Calculated after the first run")}
                 </p>
               )}

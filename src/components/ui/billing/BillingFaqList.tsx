@@ -17,17 +17,17 @@ export function BillingFaqHeader() {
     <>
       <Link
         href="/dashboard/billing"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+        className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
       >
         <ChevronLeft size={16} />
         {t("Back to billing")}
       </Link>
 
       <div className="mb-8">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+        <h1 className="text-xl sm:text-2xl font-bold text-fg">
           {t("Billing FAQ")}
         </h1>
-        <p className="text-gray-500 text-xs sm:text-sm mt-1">
+        <p className="text-fg-muted text-xs sm:text-sm mt-1">
           {t(
             "Everything you need to know about payments, subscriptions and invoices.",
           )}
@@ -58,7 +58,7 @@ export default function BillingFaqList() {
       <div className="relative max-w-md">
         <Search
           size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
         />
         <input
           type="search"
@@ -66,7 +66,7 @@ export default function BillingFaqList() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("Search billing questions...")}
           aria-label={t("Search billing questions")}
-          className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:outline-primary focus:ring-2 focus:ring-primary"
+          className="w-full rounded-lg border border-line bg-surface py-2.5 pl-9 pr-3 text-sm focus:outline-primary focus:ring-2 focus:ring-primary"
         />
       </div>
 
@@ -87,16 +87,16 @@ export default function BillingFaqList() {
           ))
         )}
 
-        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/5">
               <Mail size={18} className="text-primary" />
             </div>
             <div>
-              <p className="text-base font-bold text-gray-900">
+              <p className="text-base font-bold text-fg">
                 {t("Still have questions?")}
               </p>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-fg-muted">
                 {t(
                   "We're here to help. Contact our team and we'll get back to you as soon as possible.",
                 )}
@@ -111,7 +111,7 @@ export default function BillingFaqList() {
             >
               {t("Email us")}
             </a>
-            <span className="text-xs font-medium text-gray-900">
+            <span className="text-xs font-medium text-fg">
               {BILLING_SUPPORT_EMAIL}
             </span>
           </div>

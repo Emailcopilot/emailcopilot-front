@@ -5,10 +5,10 @@ import { useI18n } from "@/lib/i18n";
 function CopilotFooter() {
   const { t } = useI18n();
   return (
-    <div className="mt-6 bg-primary-light border border-gray-200 rounded-xl px-4 py-3 flex items-center justify-between">
+    <div className="mt-6 bg-primary-light border border-line rounded-xl px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-4">
         <Lock size={16} className="text-primary shrink-0" />
-        <p className="text-xs text-gray-700">
+        <p className="text-xs text-fg-2">
           {t(
             "Your data is encrypted and secure. We only use your email account to send emails on your behalf.",
           )}

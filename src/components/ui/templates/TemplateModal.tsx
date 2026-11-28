@@ -64,24 +64,24 @@ function VariableList({
               className={`flex items-center gap-3 p-3 rounded-xl transition-colors cursor-pointer ${
                 selected
                   ? "bg-blue-50/60 border border-blue-100"
-                  : "bg-white border border-slate-200 hover:border-slate-300"
+                  : "bg-surface border border-line hover:border-line-strong"
               }`}
             >
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-semibold text-xs ${
                   selected
                     ? "bg-blue-600 text-white"
-                    : "bg-slate-100 text-slate-500 border border-slate-200 rounded-lg font-medium"
+                    : "bg-muted text-fg-muted border border-line rounded-lg font-medium"
                 }`}
               >
                 T
               </div>
               <div className="min-w-0 text-left">
-                <p className="text-sm font-semibold text-gray-900 font-mono break-all">
+                <p className="text-sm font-semibold text-fg font-mono break-all">
                   {v.label}
                 </p>
                 <p
-                  className={`text-xs mt-0.5 ${selected ? "text-slate-500" : "text-slate-400"}`}
+                  className={`text-xs mt-0.5 ${selected ? "text-fg-muted" : "text-fg-subtle"}`}
                 >
                   {t(v.hint)}
                 </p>
@@ -91,7 +91,7 @@ function VariableList({
         })}
       </div>
 
-      <button className="mt-3 w-full border border-[#E2E8F0] rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#2563EB] hover:bg-blue-50/50 transition-colors">
+      <button className="mt-3 w-full border border-line rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:bg-blue-50/50 transition-colors">
         <Plus size={16} />
         {t("Add Variables")}
       </button>
@@ -221,7 +221,7 @@ export default function TemplateModal({
     editorProps: {
       attributes: {
         class:
-          "w-full min-h-[12rem] p-4 text-sm text-slate-700 resize-none focus:outline-none leading-relaxed",
+          "w-full min-h-[12rem] p-4 text-sm text-fg-2 resize-none focus:outline-none leading-relaxed",
       },
     },
   });
@@ -312,13 +312,13 @@ export default function TemplateModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <style>{`.template-modal-scroll{scrollbar-width:thin;scrollbar-color:transparent transparent}.template-modal-scroll:hover{scrollbar-color:#cbd5e1 transparent}.template-modal-scroll::-webkit-scrollbar{width:6px}.template-modal-scroll::-webkit-scrollbar-track{background:transparent}.template-modal-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:9999px}.template-modal-scroll:hover::-webkit-scrollbar-thumb{background:#cbd5e1}`}</style>
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
+        className="bg-surface rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 pt-6 pb-4 shrink-0">
           {/* Header */}
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-fg">
               {editingTemplate
                 ? tr("Edit email template")
                 : tr("Create new email template")}
@@ -333,7 +333,7 @@ export default function TemplateModal({
               </button>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors text-gray-400"
+                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors text-fg-subtle"
               >
                 <X size={20} />
               </button>
@@ -346,12 +346,12 @@ export default function TemplateModal({
             <div className="min-w-0">
           {/* Email template name */}
           <div className="mb-5">
-            <label className="block text-sm font-medium text-gray-900 mb-2">
+            <label className="block text-sm font-medium text-fg mb-2">
               {tr("Email template name")}
             </label>
             <input
               id="template-field-name"
-              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="w-full border border-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               placeholder={tr("Name your template")}
               value={form.name}
               onFocus={() => setLastFocusedField("name")}
@@ -361,12 +361,12 @@ export default function TemplateModal({
 
           {/* Subject line */}
           <div className="mb-5">
-            <label htmlFor="template-field-subject" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="template-field-subject" className="block text-sm font-medium text-fg mb-2">
               {tr("Subject line")}
             </label>
             <SubjectLineInput
               id="template-field-subject"
-              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="w-full border border-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               placeholder={tr("Type your subject line")}
               value={form.subject}
               onFocus={() => setLastFocusedField("subject")}
@@ -378,16 +378,16 @@ export default function TemplateModal({
 
           {/* Email body */}
           <div className="mb-5">
-            <label className="block text-sm font-medium text-gray-900 mb-2">
+            <label className="block text-sm font-medium text-fg mb-2">
               {tr("Email body")}
             </label>
             <div
-              className="border border-gray-200 rounded-lg overflow-hidden flex flex-col focus-within:ring-1 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white"
+              className="border border-line rounded-lg overflow-hidden flex flex-col focus-within:ring-1 focus-within:ring-blue-500 focus-within:border-blue-500 bg-surface"
               onFocus={() => setLastFocusedField("body")}
             >
               <EditorContent editor={editor} />
               {/* Toolbar */}
-              <div className="border-t border-gray-100 p-2 flex items-center justify-between bg-gray-50/50">
+              <div className="border-t border-line-subtle p-2 flex items-center justify-between bg-subtle/50">
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
@@ -396,7 +396,7 @@ export default function TemplateModal({
                     className={`p-1.5 rounded transition-colors ${
                       editor?.isActive("bold")
                         ? "bg-blue-100 text-blue-600 font-bold"
-                        : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                   >
                     <Bold className="w-4 h-4" />
@@ -410,7 +410,7 @@ export default function TemplateModal({
                     className={`p-1.5 rounded transition-colors ${
                       editor?.isActive("italic")
                         ? "bg-blue-100 text-blue-600"
-                        : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                   >
                     <Italic className="w-4 h-4" />
@@ -426,12 +426,12 @@ export default function TemplateModal({
                     className={`p-1.5 rounded transition-colors ${
                       editor?.isActive("link")
                         ? "bg-blue-100 text-blue-600"
-                        : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                   >
                     <LinkIcon className="w-4 h-4" />
                   </button>
-                  <div className="w-px h-4 bg-gray-200 mx-1" />
+                  <div className="w-px h-4 bg-muted-strong mx-1" />
                   <button
                     type="button"
                     onClick={() =>
@@ -440,7 +440,7 @@ export default function TemplateModal({
                     className={`p-1.5 rounded transition-colors ${
                       editor?.isActive({ textAlign: "left" })
                         ? "bg-blue-100 text-blue-600"
-                        : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                   >
                     <AlignLeft className="w-4 h-4" />
@@ -453,7 +453,7 @@ export default function TemplateModal({
                     className={`p-1.5 rounded transition-colors ${
                       editor?.isActive({ textAlign: "center" })
                         ? "bg-blue-100 text-blue-600"
-                        : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                   >
                     <AlignCenter className="w-4 h-4" />
@@ -464,7 +464,7 @@ export default function TemplateModal({
                     type="button"
                     onClick={() => editor?.chain().focus().undo().run()}
                     disabled={!editor?.can().chain().focus().undo().run()}
-                    className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded transition-colors disabled:opacity-40"
+                    className="p-1.5 text-fg-muted hover:text-fg hover:bg-muted rounded transition-colors disabled:opacity-40"
                   >
                     <Undo2 className="w-4 h-4" />
                   </button>
@@ -472,7 +472,7 @@ export default function TemplateModal({
                     type="button"
                     onClick={() => editor?.chain().focus().redo().run()}
                     disabled={!editor?.can().chain().focus().redo().run()}
-                    className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded transition-colors disabled:opacity-40"
+                    className="p-1.5 text-fg-muted hover:text-fg hover:bg-muted rounded transition-colors disabled:opacity-40"
                   >
                     <Redo2 className="w-4 h-4" />
                   </button>
@@ -483,13 +483,13 @@ export default function TemplateModal({
 
           {/* Steps / Variables Tabs - segmented control */}
           <div className="mb-5">
-            <div className="inline-flex items-center gap-1 p-1 bg-slate-50/80 border border-slate-200 rounded-xl">
+            <div className="inline-flex items-center gap-1 p-1 bg-subtle/80 border border-line rounded-xl">
               <button
                 onClick={() => setActiveTab("steps")}
                 className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-colors ${
                   activeTab === "steps"
-                    ? "text-blue-600 bg-white border border-blue-500 shadow-sm"
-                    : "text-slate-700 hover:text-slate-900 border border-transparent"
+                    ? "text-blue-600 bg-surface border border-blue-500 shadow-sm"
+                    : "text-fg-2 hover:text-fg border border-transparent"
                 }`}
               >
                 {tr("Steps")}
@@ -498,8 +498,8 @@ export default function TemplateModal({
                 onClick={() => setActiveTab("variables")}
                 className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-colors lg:hidden ${
                   activeTab === "variables"
-                    ? "text-blue-600 bg-white border border-blue-500 shadow-sm"
-                    : "text-slate-700 hover:text-slate-900 border border-transparent"
+                    ? "text-blue-600 bg-surface border border-blue-500 shadow-sm"
+                    : "text-fg-2 hover:text-fg border border-transparent"
                 }`}
               >
                 {tr("Variables")}
@@ -510,7 +510,7 @@ export default function TemplateModal({
           {/* Steps Content */}
           {activeTab === "steps" && (
             <div className="mb-5">
-              <div className="border border-gray-200 rounded-lg divide-y divide-gray-200">
+              <div className="border border-line rounded-lg divide-y divide-line">
                 {steps.map((step, index) => (
                   <div
                     key={step.id}
@@ -518,12 +518,12 @@ export default function TemplateModal({
                     className={`group w-full flex items-center gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer ${
                       selectedStep === step.id
                         ? "bg-blue-50 border-l-4 border-l-blue-600"
-                        : "hover:bg-gray-50"
+                        : "hover:bg-subtle"
                     }`}
                   >
                     <div
                       className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                        selectedStep === step.id ? "bg-blue-100" : "bg-gray-100"
+                        selectedStep === step.id ? "bg-blue-100" : "bg-muted"
                       }`}
                     >
                       <Mail
@@ -531,15 +531,15 @@ export default function TemplateModal({
                         className={
                           selectedStep === step.id
                             ? "text-blue-600"
-                            : "text-gray-400"
+                            : "text-fg-subtle"
                         }
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-gray-900">
+                      <p className="text-sm font-semibold text-fg">
                         {stepTitle(step, index)}
                       </p>
-                      <p className="text-xs text-gray-500 mt-0.5">
+                      <p className="text-xs text-fg-muted mt-0.5">
                         {stepDescription(step, index)}
                       </p>
                     </div>
@@ -549,7 +549,7 @@ export default function TemplateModal({
                           e.stopPropagation();
                           deleteStep(step.id);
                         }}
-                        className="ml-auto transition-colors w-7 h-7 flex items-center justify-center rounded-md text-gray-300 hover:bg-red-100 hover:text-red-600"
+                        className="ml-auto transition-colors w-7 h-7 flex items-center justify-center rounded-md text-fg-faint hover:bg-red-100 hover:text-red-600"
                         title={tr("Delete step")}
                       >
                         <Trash2 size={15} />
@@ -561,7 +561,7 @@ export default function TemplateModal({
 
               <button
                 onClick={addFollowupStep}
-                className="mt-3 w-full border border-[#E2E8F0] rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#2563EB] hover:bg-blue-50/50 transition-colors"
+                className="mt-3 w-full border border-line rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:bg-blue-50/50 transition-colors"
               >
                 <Plus size={16} />
                 {tr("Add Follow-up Step")}
@@ -579,9 +579,9 @@ export default function TemplateModal({
             </div>
           )}
             </div>
-            <aside className="hidden lg:block lg:sticky lg:top-0 border border-slate-200 rounded-xl p-4 bg-slate-50/50">
-              <p className="text-sm font-semibold text-gray-900">{tr("Variables")}</p>
-              <p className="text-xs text-gray-500 mt-1 mb-3">
+            <aside className="hidden lg:block lg:sticky lg:top-0 border border-line rounded-xl p-4 bg-subtle/50">
+              <p className="text-sm font-semibold text-fg">{tr("Variables")}</p>
+              <p className="text-xs text-fg-muted mt-1 mb-3">
                 {tr("Click to insert at your cursor")}
               </p>
               <VariableList
@@ -593,16 +593,16 @@ export default function TemplateModal({
 
           {/* Divider */}
           <div ref={listRef} className="flex items-center gap-4 py-5 mb-1">
-            <div className="flex-1 h-px bg-gray-200" />
-            <p className="text-sm text-gray-500 text-center whitespace-nowrap">
+            <div className="flex-1 h-px bg-muted-strong" />
+            <p className="text-sm text-fg-muted text-center whitespace-nowrap">
               {tr("Your email templates")}
             </p>
-            <div className="flex-1 h-px bg-gray-200" />
+            <div className="flex-1 h-px bg-muted-strong" />
           </div>
 
           {/* Existing Templates Grid */}
           {existingTemplates.length === 0 ? (
-            <p className="text-xs text-gray-400 text-center py-4">
+            <p className="text-xs text-fg-subtle text-center py-4">
               {tr("No saved templates yet.")}
             </p>
           ) : (
@@ -620,16 +620,16 @@ export default function TemplateModal({
                     key={t.id}
                     type="button"
                     onClick={() => loadTemplate(t)}
-                    className="border border-gray-200 rounded-lg p-5 py-6 text-left hover:border-blue-400 hover:bg-blue-50/40 transition-all group"
+                    className="border border-line rounded-lg p-5 py-6 text-left hover:border-blue-400 hover:bg-blue-50/40 transition-all group"
                   >
-                    <p className="font-semibold text-gray-900 text-sm mb-1 truncate group-hover:text-blue-600 transition-colors">
+                    <p className="font-semibold text-fg text-sm mb-1 truncate group-hover:text-blue-600 transition-colors">
                       {t.name}
                     </p>
                     <div className="flex items-center gap-2 text-xs">
                       <span
                         className={
                           replyRate === 0
-                            ? "text-gray-500"
+                            ? "text-fg-muted"
                             : isUp
                               ? "text-green-600"
                               : "text-red-500"
@@ -637,7 +637,7 @@ export default function TemplateModal({
                       >
                         {replyRate}% {replyRate > 0 && (isUp ? "↑" : "↓")}
                       </span>
-                      <span className="text-gray-500">
+                      <span className="text-fg-muted">
                         {usedIn === 1
                           ? tr("1 copilot")
                           : tr("{count} copilots", { count: usedIn })}
@@ -650,7 +650,7 @@ export default function TemplateModal({
             {!showAll && existingTemplates.length > 4 && (
               <button
                 onClick={() => setShowAll(true)}
-                className="w-full border border-[#E2E8F0] rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#2563EB] hover:bg-blue-50/50 transition-colors mb-6"
+                className="w-full border border-line rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:bg-blue-50/50 transition-colors mb-6"
               >
                 {tr("View more ({count} more)", {
                   count: existingTemplates.length - 4,
@@ -664,7 +664,7 @@ export default function TemplateModal({
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="flex-1 border border-gray-200 rounded-lg py-3 text-sm font-medium hover:bg-gray-50 transition-colors"
+              className="flex-1 border border-line rounded-lg py-3 text-sm font-medium hover:bg-subtle transition-colors"
             >
               {tr("Cancel")}
             </button>

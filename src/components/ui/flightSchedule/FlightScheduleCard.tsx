@@ -85,23 +85,23 @@ function FlightScheduleCard({
   ];
 
   return (
-    <div className="w-full  bg-white  rounded-2xl  p-5">
-      <h3 className="text-sm font-semibold text-gray-900">
+    <div className="w-full  bg-surface  rounded-2xl  p-5">
+      <h3 className="text-sm font-semibold text-fg">
         {name || "Flight Schedule"}
       </h3>
 
       <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4">
         {fields.map((field) => (
           <div key={field.label} className="flex flex-col gap-1">
-            <span className="text-xs text-gray-500">{field.label}</span>
-            <span className="text-sm font-medium text-gray-900 truncate">
+            <span className="text-xs text-fg-muted">{field.label}</span>
+            <span className="text-sm font-medium text-fg truncate">
               {field.value}
             </span>
           </div>
         ))}
       </div>
       {showEditAndDeleteButton && (
-        <div className="flex items-center justify-end gap-2 border-t border-gray-100 mt-4 pt-4">
+        <div className="flex items-center justify-end gap-2 border-t border-line-subtle mt-4 pt-4">
           <button
             onClick={() => {
               onEdit?.();

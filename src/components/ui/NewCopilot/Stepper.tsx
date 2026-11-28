@@ -61,14 +61,14 @@ export default function Stepper() {
     <>
     {/* Phones: compact "Step x of 6" with a segmented progress bar */}
     <div className="md:hidden py-4 mb-4">
-      <div className="text-xs text-gray-400">
+      <div className="text-xs text-fg-subtle">
         {t("Step {n} of {total}", { n: current.id, total: steps.length })}
       </div>
       <div className="mt-1 flex items-center gap-2 text-[var(--color-primary)]">
         {current.icon}
         <span className="text-sm font-semibold">{t(current.label)}</span>
       </div>
-      <div className="text-xs text-gray-400 mt-0.5">{t(current.sub)}</div>
+      <div className="text-xs text-fg-subtle mt-0.5">{t(current.sub)}</div>
       <div className="mt-3 flex gap-1.5">
         {steps.map((step) => (
           <button
@@ -80,7 +80,7 @@ export default function Stepper() {
             }}
             className={clsx(
               "h-1.5 flex-1 rounded-full transition-colors",
-              step.id <= currentStep ? "bg-primary" : "bg-gray-200",
+              step.id <= currentStep ? "bg-primary" : "bg-muted-strong",
               step.id <= highestStep ? "cursor-pointer" : "cursor-default",
             )}
           />
@@ -115,7 +115,7 @@ export default function Stepper() {
                       "w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all",
                       active
                         ? "bg-primary text-white border"
-                        : "bg-white text-gray-900 border border-gray-200",
+                        : "bg-surface text-fg border border-line",
                     )}
                   >
                     {step.id}
@@ -126,7 +126,7 @@ export default function Stepper() {
                       "relative w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 transition-all",
                       active
                         ? "bg-primary text-white border"
-                        : "bg-white text-gray-900 border border-gray-200",
+                        : "bg-surface text-fg border border-line",
                     )}
                   >
                     {step.icon}
@@ -148,19 +148,19 @@ export default function Stepper() {
                     active
                       ? "text-[var(--color-primary)]"
                       : done
-                        ? "text-gray-700"
-                        : "text-gray-900",
+                        ? "text-fg-2"
+                        : "text-fg",
                   )}
                 >
                   {t(step.label)}
                 </span>
-                <span className="text-xs text-gray-400 mt-0.5 whitespace-nowrap">
+                <span className="text-xs text-fg-subtle mt-0.5 whitespace-nowrap">
                   {t(step.sub)}
                 </span>
               </button>
 
               {!isLast && (
-                <div className="flex-1 h-px bg-gray-200 mt-[18px] mx-3" />
+                <div className="flex-1 h-px bg-muted-strong mt-[18px] mx-3" />
               )}
             </div>
           );

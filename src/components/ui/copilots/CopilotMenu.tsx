@@ -211,24 +211,24 @@ export default function CopilotMenu({
   return (
     <>
       <div className="fixed inset-0 z-10" onClick={() => onClose?.()} />
-      <div className="absolute right-0 top-0 bg-white border border-gray-200 rounded-xl shadow-lg z-20 w-44 py-1 overflow-hidden">
+      <div className="absolute right-0 top-0 bg-surface border border-line rounded-xl shadow-lg z-20 w-44 py-1 overflow-hidden">
         <Link
           href={`/dashboard/copilots/new?edit=${copilot.id}`}
           onClick={() => onClose?.()}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
         >
           <Pencil size={13} /> {t("Edit")}
         </Link>
         <button
           onClick={handleDuplicate}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
         >
           <Copy size={13} /> {t("Duplicate")}
         </button>
         <Link
           href={`/dashboard/departure?copilotId=${copilot.id}&name=${encodeURIComponent(copilot.name ?? "")}`}
           onClick={() => onClose?.()}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
         >
           <Users size={13} /> Departure
         </Link>
@@ -236,7 +236,7 @@ export default function CopilotMenu({
           <button
             onClick={handleTestEmail}
             aria-disabled={!canTestEmail || sendingTest}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors aria-disabled:opacity-50 aria-disabled:cursor-not-allowed"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors aria-disabled:opacity-50 aria-disabled:cursor-not-allowed"
           >
             <Mail size={13} className={sendingTest ? "animate-pulse" : ""} />
             {sendingTest ? t("Sending...") : t("Send Test Email")}
@@ -254,7 +254,7 @@ export default function CopilotMenu({
             <button
               onClick={handleRunScrape}
               disabled={runningScrape || !isComplete}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Play
                 size={13}
@@ -267,7 +267,7 @@ export default function CopilotMenu({
         {showPauseButton ? (
           <button
             onClick={() => toggleStatus("paused")}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
           >
             <Pause size={13} /> {t("Pause")}
           </button>
@@ -283,7 +283,7 @@ export default function CopilotMenu({
             <button
               onClick={() => toggleStatus("active")}
               disabled={!isComplete}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Play size={13} /> {t("Resume")}
             </button>
@@ -292,12 +292,12 @@ export default function CopilotMenu({
         {copilot.status !== "archived" && (
           <button
             onClick={handleArchive}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
           >
             <Archive size={13} /> {t("Archive")}
           </button>
         )}
-        <div className="border-t border-gray-100 my-1" />
+        <div className="border-t border-line-subtle my-1" />
         <button
           onClick={handleDelete}
           className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"

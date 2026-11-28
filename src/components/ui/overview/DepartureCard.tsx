@@ -14,9 +14,9 @@ export default function DepartureCard() {
   const leads = allLeads.filter((lead) => !hidden.has(lead.id));
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-5  w-full ">
+    <div className="bg-surface border border-line rounded-lg p-5  w-full ">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-bold text-gray-900">Departure</h2>
+        <h2 className="text-lg font-bold text-fg">Departure</h2>
         {leads.length > 0 && (
           <Link
             href="/dashboard/departure"
@@ -33,10 +33,10 @@ export default function DepartureCard() {
           <tbody>
             {leads.slice(0, 3).map((item) => (
               <tr key={item.id}>
-                <td className="py-3 pr-3 text-sm font-semibold text-gray-900 max-w-0 w-full truncate">
+                <td className="py-3 pr-3 text-sm font-semibold text-fg max-w-0 w-full truncate">
                   {item.copilotName}
                 </td>
-                <td className="py-3 text-xs text-gray-500 text-right pr-3 whitespace-nowrap w-[1%]">
+                <td className="py-3 text-xs text-fg-muted text-right pr-3 whitespace-nowrap w-[1%]">
                   {formatDateTime(item.createdAt)}
                 </td>
                 <td className="py-3 text-right w-[1%] whitespace-nowrap">

@@ -121,20 +121,20 @@ export default function FlightScheduleFormModal({
       />
 
       {/* Modal */}
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-2xl bg-white rounded-2xl shadow-2xl z-120 flex flex-col overflow-hidden max-h-[90vh]">
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-2xl bg-surface rounded-2xl shadow-2xl z-120 flex flex-col overflow-hidden max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-8 pt-8 pb-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-fg">
               {isEditing ? t("Edit Flight Schedule") : t("New Flight Schedule")}
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-fg-muted mt-1">
               {t("Configure when and how emails are sent.")}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted text-fg-subtle hover:text-fg-2 transition-colors"
           >
             <X size={18} />
           </button>
@@ -148,7 +148,7 @@ export default function FlightScheduleFormModal({
           <div className="flex flex-col gap-6">
             {/* ── Schedule name ─────────────────────────────────────────── */}
             <div>
-              <label className="block text-sm font-semibold text-slate-900 mb-2">
+              <label className="block text-sm font-semibold text-fg mb-2">
                 {t("Schedule Name")}
               </label>
               <input
@@ -156,41 +156,41 @@ export default function FlightScheduleFormModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("e.g. Mornings, Afternoons, Weekend…")}
-                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-800"
+                className="w-full px-4 py-2.5 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg"
               />
             </div>
 
             {/* ── Daily send limit ──────────────────────────────────────── */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-sm font-semibold text-slate-900">
+                <label className="block text-sm font-semibold text-fg">
                   {t("Daily Send Limit")}
                 </label>
                 <button
                   type="button"
                   onClick={() => setSendLimitActive(!sendLimitActive)}
                   className={`w-11 h-6 rounded-full transition-colors relative flex items-center shrink-0 ${
-                    sendLimitActive ? "bg-blue-600" : "bg-slate-300"
+                    sendLimitActive ? "bg-blue-600" : "bg-line-strong"
                   }`}
                 >
                   <div
-                    className={`w-5 h-5 bg-white rounded-full absolute shadow-sm transition-transform ${
+                    className={`w-5 h-5 bg-surface rounded-full absolute shadow-sm transition-transform ${
                       sendLimitActive ? "translate-x-5" : "translate-x-1"
                     }`}
                   />
                 </button>
               </div>
-              <p className="text-xs text-slate-500 mb-3">
+              <p className="text-xs text-fg-muted mb-3">
                 {t("Maximum number of new emails to send per day.")}
               </p>
 
               {sendLimitActive ? (
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
+                  <div className="flex items-center border border-line rounded-lg overflow-hidden bg-surface">
                     <button
                       type="button"
                       onClick={() => setSendLimit(Math.max(1, sendLimit - 1))}
-                      className="px-4 py-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors"
+                      className="px-4 py-2 text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -200,17 +200,17 @@ export default function FlightScheduleFormModal({
                       onChange={(e) =>
                         setSendLimit(Math.max(1, Number(e.target.value)))
                       }
-                      className="w-16 text-center text-sm font-medium border-x border-slate-200 py-2 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      className="w-16 text-center text-sm font-medium border-x border-line py-2 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
                       onClick={() => setSendLimit(sendLimit + 1)}
-                      className="px-4 py-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors"
+                      className="px-4 py-2 text-fg-muted hover:text-fg hover:bg-subtle transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-fg-subtle">
                     {t("Recommended: 20–50 per day")}
                   </span>
                 </div>
@@ -218,10 +218,10 @@ export default function FlightScheduleFormModal({
                 <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
                   <CircleAlert className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 mb-0.5">
+                    <h4 className="text-sm font-bold text-fg mb-0.5">
                       {t("Unlimited sending")}
                     </h4>
-                    <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                    <p className="text-xs text-fg-2 font-medium leading-relaxed">
                       {t(
                         "Your copilot will send as many emails as possible within the active hours each day.",
                       )}
@@ -233,10 +233,10 @@ export default function FlightScheduleFormModal({
 
             {/* ── Active days ───────────────────────────────────────────── */}
             <div>
-              <label className="block text-sm font-semibold text-slate-900 mb-1">
+              <label className="block text-sm font-semibold text-fg mb-1">
                 {t("Active Days")}
               </label>
-              <p className="text-xs text-slate-500 mb-3">
+              <p className="text-xs text-fg-muted mb-3">
                 {t("Choose which days emails can be sent.")}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -250,7 +250,7 @@ export default function FlightScheduleFormModal({
                       className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all border ${
                         isActive
                           ? "border-blue-400 text-blue-600 bg-blue-50/30"
-                          : "border-slate-200 text-slate-500 bg-white hover:border-slate-300"
+                          : "border-line text-fg-muted bg-surface hover:border-line-strong"
                       }`}
                     >
                       {t(label)}
@@ -263,24 +263,24 @@ export default function FlightScheduleFormModal({
             {/* ── Sending hours ─────────────────────────────────────────── */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-sm font-semibold text-slate-900">
+                <label className="block text-sm font-semibold text-fg">
                   {t("Sending Hours")}
                 </label>
                 <button
                   type="button"
                   onClick={() => setSendingHoursActive(!sendingHoursActive)}
                   className={`w-11 h-6 rounded-full transition-colors relative flex items-center shrink-0 ${
-                    sendingHoursActive ? "bg-blue-600" : "bg-slate-300"
+                    sendingHoursActive ? "bg-blue-600" : "bg-line-strong"
                   }`}
                 >
                   <div
-                    className={`w-5 h-5 bg-white rounded-full absolute shadow-sm transition-transform ${
+                    className={`w-5 h-5 bg-surface rounded-full absolute shadow-sm transition-transform ${
                       sendingHoursActive ? "translate-x-5" : "translate-x-1"
                     }`}
                   />
                 </button>
               </div>
-              <p className="text-xs text-slate-500 mb-3">
+              <p className="text-xs text-fg-muted mb-3">
                 {t("Set the daily time window for sending emails.")}
               </p>
 
@@ -288,14 +288,14 @@ export default function FlightScheduleFormModal({
                 <div className="flex flex-wrap items-center gap-4">
                   {/* From */}
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-slate-700">
+                    <span className="text-sm font-medium text-fg-2">
                       {t("From")}
                     </span>
                     <div className="relative">
                       <select
                         value={sendingHoursStart}
                         onChange={(e) => setSendingHoursStart(e.target.value)}
-                        className="appearance-none pl-9 pr-10 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-700"
+                        className="appearance-none pl-9 pr-10 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg-2"
                       >
                         {HOURS.map((hour) => (
                           <option key={hour} value={hour}>
@@ -303,21 +303,21 @@ export default function FlightScheduleFormModal({
                           </option>
                         ))}
                       </select>
-                      <Clock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Clock className="w-4 h-4 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
 
                   {/* To */}
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-slate-700">
+                    <span className="text-sm font-medium text-fg-2">
                       {t("To")}
                     </span>
                     <div className="relative">
                       <select
                         value={sendingHoursEnd}
                         onChange={(e) => setSendingHoursEnd(e.target.value)}
-                        className="appearance-none pl-9 pr-10 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white text-slate-700"
+                        className="appearance-none pl-9 pr-10 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface text-fg-2"
                       >
                         {HOURS.map((hour) => (
                           <option key={hour} value={hour}>
@@ -325,8 +325,8 @@ export default function FlightScheduleFormModal({
                           </option>
                         ))}
                       </select>
-                      <Clock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Clock className="w-4 h-4 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
                 </div>
@@ -334,10 +334,10 @@ export default function FlightScheduleFormModal({
                 <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
                   <CircleAlert className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 mb-0.5">
+                    <h4 className="text-sm font-bold text-fg mb-0.5">
                       {t("Sending hours are off")}
                     </h4>
-                    <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                    <p className="text-xs text-fg-2 font-medium leading-relaxed">
                       {t("Availability: {value} (selected active days only).", {
                         value: t(formatAllDayAvailability(activeDays)),
                       })}
@@ -349,10 +349,10 @@ export default function FlightScheduleFormModal({
 
             {/* ── Timezone ──────────────────────────────────────────────── */}
             <div>
-              <label className="block text-sm font-semibold text-slate-900 mb-1">
+              <label className="block text-sm font-semibold text-fg mb-1">
                 {t("Timezone")}
               </label>
-              <p className="text-xs text-slate-500 mb-3">
+              <p className="text-xs text-fg-muted mb-3">
                 {t("Timezone for sending and scheduling.")}
               </p>
               <TimeZoneSelect
@@ -375,7 +375,7 @@ export default function FlightScheduleFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-gray-200 rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition-colors"
+              className="flex-1 border border-line rounded-lg py-2.5 text-sm font-medium hover:bg-subtle transition-colors"
             >
               {t("Cancel")}
             </button>

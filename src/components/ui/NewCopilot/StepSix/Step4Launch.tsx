@@ -32,14 +32,14 @@ function ReadinessItem({ done, label }: { done: boolean; label: string }) {
   const { t } = useI18n();
   return (
     <div
-      className={`flex items-center gap-2 ${done ? "text-emerald-600" : "text-gray-400"}`}
+      className={`flex items-center gap-2 ${done ? "text-emerald-600" : "text-fg-subtle"}`}
     >
       {done ? (
         <div className="bg-emerald-500 text-white rounded-full p-0.5">
           <Check size={12} strokeWidth={3} />
         </div>
       ) : (
-        <div className="w-4 h-4 rounded-full border border-gray-300" />
+        <div className="w-4 h-4 rounded-full border border-line-strong" />
       )}
       <span>{t(label)}</span>
     </div>
@@ -258,10 +258,10 @@ export default function Step4Launch({
   return (
     <div className="w-full" data-setup-feedback-final-step={draftId ?? copilotData.id ?? ""}
       aria-busy={loadingTakeoff || loadingTestStatus || sendingTestEmail || launching}>
-      <h2 className="text-xl font-bold text-gray-900 mb-1">
+      <h2 className="text-xl font-bold text-fg mb-1">
         {t("Review your copilot")}
       </h2>
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-sm text-fg-muted mb-6">
         {readyAll
           ? t("Everything looks good! Review your settings before launching.")
           : t("Review your settings and finish the open steps before launching.")}
@@ -271,34 +271,34 @@ export default function Step4Launch({
         {/* Card 1: Setup */}
         <div
           onClick={() => setStep(1)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors"
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors"
         >
           <div className="flex items-start gap-3">
             <SlidersHorizontal
               size={20}
-              className="text-gray-700 group-hover:text-primary mt-0.5 shrink-0"
+              className="text-fg-2 group-hover:text-primary mt-0.5 shrink-0"
             />
             <div className="w-full">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary mb-4">
+              <h3 className="text-sm font-semibold text-fg group-hover:text-primary mb-4">
                 {t("Setup")}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-[130px_1fr] gap-x-5 gap-y-3 text-sm">
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Copilot name")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {copilotData.name || t("Not specified")}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Description")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {copilotData.description || t("Not specified")}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Goal")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {copilotData.goal || t("Not specified")}
                 </div>
               </div>
@@ -309,30 +309,30 @@ export default function Step4Launch({
         {/* Card 2: Email Account */}
         <div
           onClick={() => setStep(2)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
         >
           <div className="flex items-start gap-3">
             <Mail
               size={20}
-              className="text-gray-700 group-hover:text-primary mt-0.5 shrink-0"
+              className="text-fg-2 group-hover:text-primary mt-0.5 shrink-0"
             />
             <div className="w-full">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary mb-4">
+              <h3 className="text-sm font-semibold text-fg group-hover:text-primary mb-4">
                 {t("Email Account")}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-[130px_1fr] gap-x-5 gap-y-3 text-sm">
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Sending as")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {selectedEmailProfile?.profileName ||
                     selectedEmailProfile?.email ||
                     t("N/A")}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Email Account")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {selectedEmailProfile?.email || t("N/A")}
                 </div>
               </div>
@@ -343,36 +343,36 @@ export default function Step4Launch({
         {/* Card 3: Target Audience */}
         <div
           onClick={() => setStep(3)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
         >
           <div className="flex items-start gap-3">
             <Target
               size={20}
-              className="text-gray-700 group-hover:text-primary mt-0.5 shrink-0"
+              className="text-fg-2 group-hover:text-primary mt-0.5 shrink-0"
             />
             <div className="w-full">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary mb-4">
+              <h3 className="text-sm font-semibold text-fg group-hover:text-primary mb-4">
                 {t("Target Audience")}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-[130px_1fr] gap-x-5 gap-y-3 text-sm">
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Industry")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {selectedScrapeProfile?.name ||
                     copilotData.targetProfile?.industries?.join(", ") ||
                     t("N/A")}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Location")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {audienceLocation}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Est. audience size")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {audienceSizeLabel}
                 </div>
               </div>
@@ -383,36 +383,36 @@ export default function Step4Launch({
         {/* Card 4: Email Template */}
         <div
           onClick={() => setStep(4)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
         >
           <div className="flex items-start gap-3">
             <FileText
               size={20}
-              className="text-gray-700 group-hover:text-primary mt-0.5 shrink-0"
+              className="text-fg-2 group-hover:text-primary mt-0.5 shrink-0"
             />
             <div className="w-full">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary mb-4">
+              <h3 className="text-sm font-semibold text-fg group-hover:text-primary mb-4">
                 {t("Email Template")}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-[130px_1fr] gap-x-5 gap-y-3 text-sm">
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Template")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {selectedTemplate?.name || t("N/A")}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Sequence")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {sequenceCount === 1
                     ? t("1 step")
                     : t("{count} steps", { count: sequenceCount })}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Total touches")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {sequenceCount}
                 </div>
               </div>
@@ -423,40 +423,40 @@ export default function Step4Launch({
         {/* Card 5: Schedule */}
         <div
           onClick={() => setStep(5)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 hover:bg-primary/5  hover:border-transparent transition-colors "
         >
           <div className="flex items-start gap-3">
             <CalendarDays
               size={20}
-              className="text-gray-700 group-hover:text-primary mt-0.5 shrink-0"
+              className="text-fg-2 group-hover:text-primary mt-0.5 shrink-0"
             />
             <div className="w-full">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-primary mb-4">
+              <h3 className="text-sm font-semibold text-fg group-hover:text-primary mb-4">
                 {t("Flight Schedule")}
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-[130px_1fr] gap-x-5 gap-y-3 text-sm">
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Daily send limit")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {scheduleLimit}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Active days")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {scheduleDays}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Timezone")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {scheduleTimezone}
                 </div>
-                <div className="font-semibold text-gray-900 group-hover:text-primary">
+                <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Time")}
                 </div>
-                <div className="text-gray-500 group-hover:text-blue-500">
+                <div className="text-fg-muted group-hover:text-blue-500">
                   {scheduleTime}
                 </div>
               </div>
@@ -467,16 +467,16 @@ export default function Step4Launch({
         {/* Card 6: Ready to take off */}
         <div
           onClick={() => setStep(5)}
-          className="group bg-white border  border-gray-100 rounded-xl p-5 "
+          className="group bg-surface border  border-line-subtle rounded-xl p-5 "
         >
           <div className="flex items-start gap-3">
             <CheckCircle2
               size={20}
-              className={`${readyAll ? "text-emerald-500" : "text-gray-300"} mt-0.5 shrink-0`}
+              className={`${readyAll ? "text-emerald-500" : "text-fg-faint"} mt-0.5 shrink-0`}
             />
             <div className="w-full">
               <h3
-                className={`text-sm font-semibold mb-4 ${readyAll ? "text-emerald-500" : "text-gray-400"}`}
+                className={`text-sm font-semibold mb-4 ${readyAll ? "text-emerald-500" : "text-fg-subtle"}`}
               >
                 {readyAll
                   ? t("You're ready to take off!")
@@ -495,10 +495,10 @@ export default function Step4Launch({
                   }
                 />
               </div>
-              <div className="mt-4 pt-4 border-t border-gray-100">
+              <div className="mt-4 pt-4 border-t border-line-subtle">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">{t("Est. monthly volume")}</span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="text-fg-muted">{t("Est. monthly volume")}</span>
+                  <span className="font-semibold text-fg">
                     {!readySchedule
                       ? "—"
                       : estMonthly == null
@@ -508,7 +508,7 @@ export default function Step4Launch({
                           })}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-fg-subtle">
                   {t("{done} of {total} steps complete", {
                     done: doneCount,
                     total: 5,
@@ -523,7 +523,7 @@ export default function Step4Launch({
       <div className="flex items-center gap-2 flex-wrap">
         <button
           onClick={() => setStep(5)}
-          className="flex items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-2 px-5 py-2.5 border border-line-strong rounded-lg text-sm font-medium hover:bg-subtle transition-colors"
         >
           <ArrowLeft size={15} /> {t("Back")}
         </button>
@@ -534,7 +534,7 @@ export default function Step4Launch({
             onClick={(event) => { if (event.detail <= 1) void sendTestEmail(); }}
             disabled={sendingTestEmail}
             title={t("Send a test email to your connected account")}
-            className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 border border-line-strong rounded-lg text-sm font-medium text-fg-soft hover:bg-subtle disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Mail size={14} />{" "}
             {sendingTestEmail ? t("Sending...") : t("Send test email")}
@@ -549,7 +549,7 @@ export default function Step4Launch({
               }
             }}
             disabled={saving || launching}
-            className="flex items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-5 py-2.5 border border-line-strong rounded-lg text-sm font-medium hover:bg-subtle transition-colors disabled:opacity-50"
           >
             {saving ? (
               <span className="flex items-center">
@@ -579,7 +579,7 @@ export default function Step4Launch({
                   : t("Launch Copilot")}
             </button>
             {!launching && (loadingTakeoff || loadingTestStatus || !readyAll) && (
-              <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-gray-900 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover/tip:opacity-100">
+              <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-gray-900 dark:bg-slate-700 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover/tip:opacity-100">
                 {loadingTakeoff || loadingTestStatus
                   ? t("Loading copilot data…")
                   : t("Complete all steps before launching")}

@@ -54,8 +54,8 @@ export default function CurrentPlanCard({
         : `${plan.price}`;
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6">
-      <h2 className="text-lg font-bold text-gray-900">{t("Current Plan")}</h2>
+    <div className="rounded-xl border border-line bg-surface p-6">
+      <h2 className="text-lg font-bold text-fg">{t("Current Plan")}</h2>
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Plan details */}
@@ -65,11 +65,11 @@ export default function CurrentPlanCard({
               <PlanIcon size={22} className="text-primary" />
             </div>
             <div>
-              <p className="text-base font-bold text-gray-900">
+              <p className="text-base font-bold text-fg">
                 {handlePlanNameChange(plan?.name ?? "")}
               </p>
-              <p className="text-sm text-gray-500">
-                <span className="font-semibold text-gray-900">
+              <p className="text-sm text-fg-muted">
+                <span className="font-semibold text-fg">
                   €{displayPrice}
                 </span>{" "}
                 / {t(billingPeriod)}
@@ -84,7 +84,7 @@ export default function CurrentPlanCard({
                   size={18}
                   className="shrink-0 fill-primary text-white"
                 />
-                <span className="text-sm text-gray-700">
+                <span className="text-sm text-fg-2">
                   {t(formatPlanFeature(feature))}
                 </span>
               </li>
@@ -103,7 +103,7 @@ export default function CurrentPlanCard({
               <button
                 type="button"
                 onClick={onCancel}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-error/30 bg-white px-4 py-2.5 text-sm font-semibold text-error transition-colors hover:bg-error/5 sm:w-auto sm:px-6"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-error/30 bg-surface px-4 py-2.5 text-sm font-semibold text-error transition-colors hover:bg-error/5 sm:w-auto sm:px-6"
               >
                 <XCircle size={16} />
                 {t("Cancel plan")}
@@ -113,18 +113,18 @@ export default function CurrentPlanCard({
         </div>
 
         {/* Usage */}
-        <div className="rounded-xl border border-gray-200 p-5">
-          <p className="text-sm font-bold text-gray-900">{t("Email credits usage")}</p>
+        <div className="rounded-xl border border-line p-5">
+          <p className="text-sm font-bold text-fg">{t("Email credits usage")}</p>
 
           <p className="mt-3 text-2xl font-bold text-primary">
             {emailsSent}{" "}
-            <span className="text-gray-900">/ {emailsLimit}</span>
+            <span className="text-fg">/ {emailsLimit}</span>
           </p>
-          <p className="text-xs text-gray-500">{t("Emails used")}</p>
+          <p className="text-xs text-fg-muted">{t("Emails used")}</p>
 
           <div className="mt-4">
             <ProgressBar percent={emailsPercent} />
-            <p className="mt-2 text-right text-xs text-gray-500">
+            <p className="mt-2 text-right text-xs text-fg-muted">
               {t("{percent} % used", { percent: Math.round(emailsPercent) })}
             </p>
             {quota?.atLimit && (
@@ -140,18 +140,18 @@ export default function CurrentPlanCard({
             )}
           </div>
 
-          <hr className="my-4 border-gray-100" />
+          <hr className="my-4 border-line-subtle" />
 
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-bold text-fg">
               {t("Plan renews on")}
             </span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-fg-muted">
               {formatBillingDate(subscription?.currentPeriodEnd, dateLocale)}
             </span>
           </div>
 
-          <hr className="my-4 border-gray-100" />
+          <hr className="my-4 border-line-subtle" />
 
           {/* Omar note: The design shows the saved card as "Visa •••• 4242", but no API
               endpoint returns the card brand or its last four digits — GET /billing/subscription
@@ -160,10 +160,10 @@ export default function CurrentPlanCard({
               returns the brand and last4 (ideally on GET /billing/subscription), replace the
               literal below with those values. */}
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-bold text-fg">
               {t("Payment method")}
             </span>
-            <span className="flex items-center gap-2 text-xs text-gray-500">
+            <span className="flex items-center gap-2 text-xs text-fg-muted">
               {t("Card on file")}
               <button
                 type="button"

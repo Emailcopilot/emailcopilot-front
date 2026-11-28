@@ -45,7 +45,7 @@ export const handleCardProp = (status: string) => {
         badgeLabel: "Ready for Take-off",
         badgeClass,
         subtitle: "Fully configured and ready to launch",
-        progressBarColor: "bg-gray-200",
+        progressBarColor: "bg-muted-strong",
         buttonLabel: "Take-off",
         buttonEnabled: true,
         icon: <Send size={15} />,
@@ -94,7 +94,7 @@ export const handleCardProp = (status: string) => {
       return {
         badgeLabel: "Archived",
         badgeClass,
-        progressBarColor: "bg-gray-200",
+        progressBarColor: "bg-muted-strong",
         subtitle: "Campaign is archived",
         buttonLabel: "View Details",
         buttonEnabled: true,
@@ -104,7 +104,7 @@ export const handleCardProp = (status: string) => {
       return {
         badgeLabel: status,
         badgeClass,
-        progressBarColor: "bg-gray-200",
+        progressBarColor: "bg-muted-strong",
         subtitle: "No further action available right now",
         buttonLabel: status,
         buttonEnabled: false,
@@ -219,12 +219,12 @@ function CopilotCard({
         }
       }}
       tabIndex={0}
-      className={`flex h-full w-full flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 relative cursor-pointer focus-visible:outline-2 focus-visible:outline-primary/40 ${className}`}
+      className={`flex h-full w-full flex-col gap-3 rounded-lg border border-line bg-surface p-4 relative cursor-pointer focus-visible:outline-2 focus-visible:outline-primary/40 ${className}`}
     >
       {/* 1. What is it: name + status */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-1.5">
-          <h3 className="truncate text-[15px] font-semibold text-gray-900">
+          <h3 className="truncate text-[15px] font-semibold text-fg">
             {copilot.name}
           </h3>
           <CopilotStatus status={copilot.status} isSmall />
@@ -236,38 +236,38 @@ function CopilotCard({
             onActionsClick?.();
           }}
           aria-label={t("Copilot actions")}
-          className="shrink-0 text-gray-300 transition-colors hover:text-gray-500"
+          className="shrink-0 text-fg-faint transition-colors hover:text-fg-muted"
         >
           {showMenu ? <X size={18} /> : <MoreVertical size={18} />}
         </button>
       </div>
 
       {/* 2. How is it going */}
-      <div className="grid grid-cols-2 gap-2 rounded-lg bg-gray-50 px-3 py-2.5">
+      <div className="grid grid-cols-2 gap-2 rounded-lg bg-subtle px-3 py-2.5">
         <div>
-          <div className="text-[11px] text-gray-400">{t("Sent")}</div>
-          <div className="text-[15px] font-semibold text-gray-900">
+          <div className="text-[11px] text-fg-subtle">{t("Sent")}</div>
+          <div className="text-[15px] font-semibold text-fg">
             {(copilot.emailsSent ?? 0).toLocaleString("en-US")}
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-gray-400">{t("Last sent")}</div>
-          <div className="mt-0.5 text-[13px] font-medium text-gray-900">
+          <div className="text-[11px] text-fg-subtle">{t("Last sent")}</div>
+          <div className="mt-0.5 text-[13px] font-medium text-fg">
             {formatLastSent(copilot.lastRunAt, locale) ?? t("Not yet")}
           </div>
         </div>
       </div>
 
       {/* 3. How it's set up: who sends, and when */}
-      <div className="flex flex-col gap-1.5 text-xs text-[#59637C]">
+      <div className="flex flex-col gap-1.5 text-xs text-fg-muted">
         <div className="flex min-w-0 items-center gap-1.5">
-          <Mail size={14} className="shrink-0 text-gray-400" />
+          <Mail size={14} className="shrink-0 text-fg-subtle" />
           <span className="truncate">
             {copilot.emailAccount?.email || t("No email account")}
           </span>
         </div>
         <div className="flex min-w-0 items-center gap-1.5">
-          <Calendar size={14} className="shrink-0 text-gray-400" />
+          <Calendar size={14} className="shrink-0 text-fg-subtle" />
           <span className="truncate">
             {copilot.flightSchedule?.name || t("No flight schedule")}
           </span>
@@ -275,7 +275,7 @@ function CopilotCard({
       </div>
 
       {/* 4. What can I do */}
-      <div className="mt-auto flex justify-end border-t border-gray-100 pt-2.5">
+      <div className="mt-auto flex justify-end border-t border-line-subtle pt-2.5">
         <button
           type="button"
           onClick={(e) => {

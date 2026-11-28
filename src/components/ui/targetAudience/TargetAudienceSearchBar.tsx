@@ -68,7 +68,7 @@ function TargetAudienceSearchBar({
       <Search
         size={16}
         strokeWidth={1.75}
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
       />
       <input
         type="text"
@@ -77,14 +77,14 @@ function TargetAudienceSearchBar({
         placeholder={placeholder}
         autoFocus={autoFocus}
         aria-label="Search target audiences by name"
-        className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-8 text-[14px] text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-gray-300 focus:ring-2 focus:ring-gray-100"
+        className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-8 text-[14px] text-fg placeholder:text-fg-subtle outline-none transition-colors focus:border-line-strong focus:ring-2 focus:ring-line-subtle"
       />
       {clearable && query.length > 0 && (
         <button
           type="button"
           onClick={handleClear}
           aria-label="Clear search"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500 transition-colors"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fg-faint hover:text-fg-muted transition-colors"
         >
           <X size={15} strokeWidth={1.75} />
         </button>

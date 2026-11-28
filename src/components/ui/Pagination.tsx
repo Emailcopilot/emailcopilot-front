@@ -23,17 +23,17 @@ export function Pagination({
   if (!meta) return null;
 
   return (
-    <div className="flex items-center justify-between gap-4 bg-white border border-gray-200 rounded-xl p-4  text-sm">
+    <div className="flex items-center justify-between gap-4 bg-surface border border-line rounded-xl p-4  text-sm">
       <div className="hidden lg:flex w-fit items-center gap-4">
         {showLimitSelector && (
           <>
             <div className="flex w-fit items-center gap-3">
-              <span className="text-gray-500">{t("Show")}</span>
+              <span className="text-fg-muted">{t("Show")}</span>
               <div className="relative">
                 <select
                   value={meta.limit}
                   onChange={(e) => onLimitChange?.(Number(e.target.value))}
-                  className="appearance-none px-4 py-1.5 pr-8 border border-gray-200 rounded-lg text-gray-900 font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer"
+                  className="appearance-none px-4 py-1.5 pr-8 border border-line rounded-lg text-fg font-medium bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer"
                 >
                   <option value={10}>10</option>
                   <option value={20}>20</option>
@@ -42,15 +42,15 @@ export function Pagination({
                 </select>
                 <ChevronDown
                   size={14}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fg-muted pointer-events-none"
                 />
               </div>
-              <span className="text-gray-500">{t("results per page")}</span>
+              <span className="text-fg-muted">{t("results per page")}</span>
             </div>
-            <span className="text-gray-300">|</span>
+            <span className="text-fg-faint">|</span>
           </>
         )}
-        <div className="flex w-fit justify-center text-gray-500 whitespace-nowrap">
+        <div className="flex w-fit justify-center text-fg-muted whitespace-nowrap">
           {t("Page {page} of {pages} ({total} total)", {
             page: meta.page,
             pages: meta.totalPages,
@@ -63,7 +63,7 @@ export function Pagination({
         <button
           onClick={() => onPageChange(Math.max(1, currentPage - 1))}
           disabled={currentPage <= 1}
-          className="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-lg border border-line text-fg-subtle hover:bg-subtle disabled:opacity-50 disabled:hover:bg-transparent transition-colors"
         >
           <ChevronLeft size={16} />
         </button>
@@ -77,7 +77,7 @@ export function Pagination({
               className={`w-8 h-8 flex items-center justify-center rounded-lg border font-medium transition-colors ${
                 currentPage === p
                   ? "border-blue-500 bg-blue-50 text-blue-600"
-                  : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                  : "border-line text-fg-soft hover:bg-subtle"
               }`}
             >
               {p}
@@ -86,7 +86,7 @@ export function Pagination({
         })}
 
         {meta.totalPages > 3 && (
-          <span className="w-8 h-8 flex items-center justify-center text-gray-500 font-medium tracking-widest">
+          <span className="w-8 h-8 flex items-center justify-center text-fg-muted font-medium tracking-widest">
             ....
           </span>
         )}
@@ -97,7 +97,7 @@ export function Pagination({
             className={`w-8 h-8 flex items-center justify-center rounded-lg border font-medium transition-colors ${
               currentPage === meta.totalPages
                 ? "border-blue-500 bg-blue-50 text-blue-600"
-                : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                : "border-line text-fg-soft hover:bg-subtle"
             }`}
           >
             {meta.totalPages}
@@ -109,7 +109,7 @@ export function Pagination({
             onPageChange(Math.min(meta.totalPages, currentPage + 1))
           }
           disabled={currentPage >= meta.totalPages}
-          className="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-lg border border-line text-fg-subtle hover:bg-subtle disabled:opacity-50 disabled:hover:bg-transparent transition-colors"
         >
           <ChevronRight size={16} />
         </button>

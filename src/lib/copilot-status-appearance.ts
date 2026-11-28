@@ -4,44 +4,44 @@ export function getCopilotStatusAppearance(status: string) {
     case "draft":
       return {
         label: "Draft",
-        badgeClass: "bg-[#F5F7FF] text-[#64748B]",
-        dotClassName: "bg-[#64748B]",
+        badgeClass: "bg-[var(--chip-info-bg)] text-[var(--chip-neutral-fg)]",
+        dotClassName: "bg-[var(--chip-neutral-fg)]",
       };
     case "running":
       return {
         label: "In Flight",
-        badgeClass: "bg-[#F5F7FF] text-primary",
+        badgeClass: "bg-[var(--chip-info-bg)] text-[var(--chip-info-fg)]",
         dotClassName: "bg-primary",
       };
     case "completed":
       return {
         label: "Completed",
-        badgeClass: "bg-[#E3FCEF] text-success",
+        badgeClass: "bg-[var(--chip-success-bg)] text-[var(--chip-success-fg)]",
         dotClassName: "bg-success",
       };
     case "active":
       return {
         label: "Scheduled",
-        badgeClass: "bg-[#FFF4E9] text-warning",
+        badgeClass: "bg-[var(--chip-warning-bg)] text-[var(--chip-warning-fg)]",
         dotClassName: "bg-warning",
       };
     case "paused":
       return {
         label: "Paused",
-        badgeClass: "bg-[#FFF6F7] text-error",
+        badgeClass: "bg-[var(--chip-error-bg)] text-[var(--chip-error-fg)]",
         dotClassName: "bg-error",
       };
     // The cached design contains conflicting Archived examples; retain its current colors.
     case "archived":
       return {
         label: "Archived",
-        badgeClass: "bg-gray-100 text-gray-400",
+        badgeClass: "bg-muted text-fg-subtle",
         dotClassName: "bg-gray-400",
       };
     default:
       return {
         label: status,
-        badgeClass: "bg-gray-100 text-gray-400",
+        badgeClass: "bg-muted text-fg-subtle",
         dotClassName: "bg-gray-400",
       };
   }

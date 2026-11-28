@@ -3,7 +3,8 @@
 import { useBilling } from "@/lib/useBilling";
 import { emailQuota } from "@/lib/limits";
 import { useClerk } from "@clerk/nextjs";
-import { Check, ChevronUp, Crown, Globe, User, LogOut } from "lucide-react";
+import { Check, ChevronUp, Crown, Globe, User, LogOut, Sun, Moon, Monitor } from "lucide-react";
+import { useTheme, type ThemeChoice } from "@/lib/theme";
 import { LOCALES, useI18n } from "@/lib/i18n";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
@@ -26,13 +27,19 @@ export default function UserCard({
       ? "bg-red-500"
       : emailPercent >= 90
         ? "bg-amber-500"
-        : "bg-gray-900";
+        : "bg-fg";
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLanguages, setShowLanguages] = useState(false);
   const { t, locale, setLocale } = useI18n();
   const currentLanguage =
     LOCALES.find((l) => l.code === locale)?.label ?? "English";
   const { openUserProfile, signOut } = useClerk();
+  const { theme, setTheme } = useTheme();
+  const themeOptions: { value: ThemeChoice; label: string; icon: typeof Sun }[] = [
+    { value: "light", label: t("Light"), icon: Sun },
+    { value: "dark", label: t("Dark"), icon: Moon },
+    { value: "system", label: t("System"), icon: Monitor },
+  ];
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,18 +61,18 @@ export default function UserCard({
   return (
     <div className="p-4 space-y-3">
       {/* Plan Card */}
-      <div className="bg-gray-50  rounded-xl p-4">
+      <div className="bg-subtle  rounded-xl p-4">
         {isActive && (
           <>
             <div className="flex items-baseline gap-2 mb-3">
-              <Crown size={14} className="text-gray-700" />
+              <Crown size={14} className="text-fg-2" />
               <span className="font-bold text-sm capitalize">
                 {handlePlanNameChange(limits?.planId || "starter")}
               </span>
             </div>
             <div className="mb-3">
-              <div className="text-xs text-gray-500 mb-1.5">
-                <span className="font-bold text-gray-900">
+              <div className="text-xs text-fg-muted mb-1.5">
+                <span className="font-bold text-fg">
                   {limits?.usage?.emailsSent ?? 0}
                 </span>{" "}
                 / {limits?.limits?.emailsPerMonth ?? 0} {t("emails used")}
@@ -75,7 +82,7 @@ export default function UserCard({
                   </span>
                 )}
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-1.5">
+              <div className="w-full bg-muted-strong rounded-full h-1.5">
                 <div
                   className={`${usageBarClass} h-1.5 rounded-full`}
                   style={{ width: `${emailPercent}%` }}
@@ -87,7 +94,7 @@ export default function UserCard({
         <Link
           href={"/dashboard/billing"}
           onClick={onpress}
-          className="flex justify-center border border-gray-300 hover:border-primary/10 w-full bg-white text-gray-900 text-sm font-medium py-2 rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"
+          className="flex justify-center border border-line-strong hover:border-primary/10 w-full bg-surface text-fg text-sm font-medium py-2 rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"
         >
           {t("Manage Plan")}
         </Link>
@@ -96,12 +103,12 @@ export default function UserCard({
       {/* User */}
       <div className="relative" ref={menuRef}>
         <div
-          className="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200 transition-all"
+          className="flex items-center justify-between p-2 rounded-xl hover:bg-subtle cursor-pointer border border-transparent hover:border-line transition-all"
           onClick={() => setShowUserMenu(!showUserMenu)}
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-              <span className="text-sm font-bold text-gray-700">
+            <div className="w-8 h-8 rounded-full bg-muted-strong flex items-center justify-center">
+              <span className="text-sm font-bold text-fg-2">
                 {user?.firstName?.[0] ||
                   user?.emailAddresses?.[0].emailAddress[0]?.toUpperCase()}
               </span>
@@ -110,18 +117,18 @@ export default function UserCard({
               <div className="text-sm font-bold leading-none mb-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <div className="text-xs text-gray-500 leading-none">
+              <div className="text-xs text-fg-muted leading-none">
                 {user?.emailAddresses?.[0].emailAddress}
               </div>
             </div>
           </div>
-          <ChevronUp size={12} className="text-gray-400" />
+          <ChevronUp size={12} className="text-fg-subtle" />
         </div>
         {showUserMenu && (
-          <div className="absolute bottom-full left-0 right-0 mb-2 bg-white rounded-lg shadow-lg border border-gray-200 p-2 z-50 space-y-2">
+          <div className="absolute bottom-full left-0 right-0 mb-2 bg-surface rounded-lg shadow-lg border border-line p-2 z-50 space-y-2">
             <button
               onClick={() => openUserProfile()}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
               style={{ color: "var(--color-primary)" }}
             >
               <User size={16} style={{ color: "var(--color-secondary)" }} />
@@ -130,12 +137,12 @@ export default function UserCard({
             <button
               onClick={() => setShowLanguages((v) => !v)}
               aria-expanded={showLanguages}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-subtle transition-colors"
               style={{ color: "var(--color-primary)" }}
             >
               <Globe size={16} style={{ color: "var(--color-secondary)" }} />
               <span className="flex-1 text-left">{t("Language")}</span>
-              <span className="text-xs text-gray-400">{currentLanguage}</span>
+              <span className="text-xs text-fg-subtle">{currentLanguage}</span>
             </button>
             {showLanguages && (
               <div className="pl-3">
@@ -148,15 +155,15 @@ export default function UserCard({
                         setLocale(l.code);
                         setShowLanguages(false);
                       }}
-                      className={`w-full flex items-center justify-between px-4 py-2 rounded-lg text-sm transition-colors hover:bg-gray-50 ${
-                        active ? "font-semibold text-primary" : "text-gray-700"
+                      className={`w-full flex items-center justify-between px-4 py-2 rounded-lg text-sm transition-colors hover:bg-subtle ${
+                        active ? "font-semibold text-primary" : "text-fg-2"
                       }`}
                     >
                       <span>{l.label}</span>
                       {active ? (
                         <Check size={14} className="text-primary" />
                       ) : (
-                        <span className="text-xs uppercase text-gray-400">
+                        <span className="text-xs uppercase text-fg-subtle">
                           {l.code}
                         </span>
                       )}
@@ -165,7 +172,30 @@ export default function UserCard({
                 })}
               </div>
             )}
-            <hr className="w-full border-gray-200" />
+            <div className="px-4 py-2">
+              <div className="mb-2 text-xs font-medium text-fg-muted">{t("Theme")}</div>
+              <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="radiogroup" aria-label={t("Theme")}>
+                {themeOptions.map(({ value, label, icon: Icon }) => {
+                  const active = theme === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setTheme(value)}
+                      className={`flex min-w-0 items-center justify-center gap-1 rounded-md px-1 py-1.5 text-xs font-medium transition-colors ${
+                        active ? "bg-surface text-fg shadow-sm" : "text-fg-muted hover:text-fg"
+                      }`}
+                    >
+                      <Icon size={13} className="shrink-0" />
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <hr className="w-full border-line" />
             <button
               onClick={() => signOut()}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-red-50 transition-colors"

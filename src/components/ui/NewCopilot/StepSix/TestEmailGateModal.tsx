@@ -77,7 +77,7 @@ export default function TestEmailGateModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="test-email-gate-title"
-        className="fixed left-1/2 top-1/2 z-120 w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="fixed left-1/2 top-1/2 z-120 w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-surface shadow-2xl"
       >
         {sent ? (
           <>
@@ -88,13 +88,13 @@ export default function TestEmailGateModal({
                 </span>
                 <h2
                   id="test-email-gate-title"
-                  className="text-lg font-bold text-gray-900"
+                  className="text-lg font-bold text-fg"
                 >
                   {t("Test email request accepted")}
                 </h2>
               </div>
 
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-fg-muted">
                 {rich(
                   t(
                     relaunch
@@ -103,7 +103,7 @@ export default function TestEmailGateModal({
                   ),
                   {
                     inbox: (
-                      <span className="font-medium text-gray-900">
+                      <span className="font-medium text-fg">
                         {sentTo || t("your connected inbox")}
                       </span>
                     ),
@@ -116,7 +116,7 @@ export default function TestEmailGateModal({
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-fg-2 transition-colors hover:bg-subtle"
               >
                 {t("Not now")}
               </button>
@@ -139,7 +139,7 @@ export default function TestEmailGateModal({
                 </span>
                 <h2
                   id="test-email-gate-title"
-                  className="text-lg font-bold text-gray-900"
+                  className="text-lg font-bold text-fg"
                 >
                   {relaunch
                     ? t("Re-launch without testing?")
@@ -150,13 +150,13 @@ export default function TestEmailGateModal({
                   onClick={onCancel}
                   disabled={sending}
                   aria-label={t("Close")}
-                  className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+                  className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-fg-subtle transition-colors hover:bg-muted hover:text-fg-2 disabled:opacity-50"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-fg-muted">
                 {rich(
                   t(
                     relaunch
@@ -165,12 +165,12 @@ export default function TestEmailGateModal({
                   ),
                   {
                     audience: (
-                      <span className="font-medium text-gray-900">
+                      <span className="font-medium text-fg">
                         {audienceLabel || t("your target audience")}
                       </span>
                     ),
                     sender: (
-                      <span className="font-medium text-gray-900">
+                      <span className="font-medium text-fg">
                         {sentTo || t("your email account")}
                       </span>
                     ),
@@ -196,7 +196,7 @@ export default function TestEmailGateModal({
                 type="button"
                 onClick={onLaunch}
                 disabled={sending}
-                className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 disabled:opacity-50"
+                className="text-sm font-medium text-fg-muted transition-colors hover:text-fg disabled:opacity-50"
               >
                 {relaunch ? t("Re-launch anyway") : t("Launch anyway")}
               </button>

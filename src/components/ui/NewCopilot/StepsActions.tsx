@@ -44,7 +44,7 @@ function StepsActions({
       className={
         inline
           ? "mt-4 flex justify-end w-full"
-          : "pt-5 flex flex-wrap gap-y-3 justify-end w-full border-t border-gray-200 mt-12 mb-4"
+          : "pt-5 flex flex-wrap gap-y-3 justify-end w-full border-t border-line mt-12 mb-4"
       }
     >
       {showBack && (
@@ -52,7 +52,7 @@ function StepsActions({
           type="button"
           onClick={() => setStep((currentStep - 1) as typeof currentStep)}
           disabled={isLoading || relaunching}
-          className="md:hidden mr-auto flex items-center gap-2 px-4 py-2.5 border border-gray-300 bg-white rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="md:hidden mr-auto flex items-center gap-2 px-4 py-2.5 border border-line-strong bg-surface rounded-lg text-sm font-medium hover:bg-subtle transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ArrowLeft size={15} /> {t("Back")}
         </button>
@@ -62,7 +62,7 @@ function StepsActions({
           type="button"
           onClick={handleRelaunch}
           disabled={!canContinue || isLoading || relaunching}
-          className="mr-3 border border-primary text-primary bg-white px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="mr-3 border border-primary text-primary bg-surface px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Rocket size={15} />
           {relaunching ? t("Re-launching...") : t("Re-launch Copilot")}
@@ -79,7 +79,7 @@ function StepsActions({
       >
         {isLoading ? (
           <span className="flex items-center">
-            <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
+            <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-surface mr-2"></span>
             {t("Saving...")}
           </span>
         ) : (

@@ -86,17 +86,17 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
     >
       {/* Modal */}
       <div
-        className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 space-y-4 max-h-[90vh] overflow-y-auto"
+        className="bg-surface rounded-2xl shadow-xl w-full max-w-lg p-5 space-y-4 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Title */}
-        <h2 className="text-lg font-bold text-gray-900">
+        <h2 className="text-lg font-bold text-fg">
           {editProfile ? t("Edit Email Account") : t("Add Email Account")}
         </h2>
 
         {/* Profile Name */}
         <div className="space-y-1">
-          <label className="block text-xs text-gray-900" htmlFor="profileName">
+          <label className="block text-xs text-fg" htmlFor="profileName">
             {t("Account Name")}
           </label>
           <input
@@ -105,13 +105,13 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             placeholder={t("e.g. Outreach Account")}
             value={form.profileName}
             onChange={(e) => setForm({ ...form, profileName: e.target.value })}
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+            className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
           />
         </div>
 
         {/* Email Address */}
         <div className="space-y-1">
-          <label className="block text-xs text-gray-900" htmlFor="emailAddress">
+          <label className="block text-xs text-fg" htmlFor="emailAddress">
             {t("Email Address")}
           </label>
           <input
@@ -120,13 +120,13 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             placeholder="you@company.com"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+            className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
           />
         </div>
 
         {/* Provider */}
         <div className="space-y-1">
-          <label className="block text-xs text-gray-900" htmlFor="provider">
+          <label className="block text-xs text-fg" htmlFor="provider">
             {t("Provider")}
           </label>
           <div className="relative">
@@ -134,7 +134,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
               id="provider"
               value={form.provider}
               onChange={(e) => setForm({ ...form, provider: e.target.value })}
-              className="w-full appearance-none border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+              className="w-full appearance-none border border-line rounded-xl px-3 py-2 text-sm text-fg bg-surface focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
             >
               <option value="smtp">Custom SMTP</option>
               <option value="gmail">Gmail</option>
@@ -143,7 +143,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             </select>
             <ChevronDown
               size={16}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
         {/* SMTP Host + Port */}
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs text-gray-900" htmlFor="smtpHost">
+            <label className="block text-xs text-fg" htmlFor="smtpHost">
               {t("SMTP Host")}
             </label>
             <input
@@ -160,11 +160,11 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
               placeholder="smtp.example.com"
               value={form.smtpHost}
               onChange={(e) => setForm({ ...form, smtpHost: e.target.value })}
-              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+              className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
             />
           </div>
           <div className="space-y-1">
-            <label className="block text-xs text-gray-900" htmlFor="port">
+            <label className="block text-xs text-fg" htmlFor="port">
               {t("Port")}
             </label>
             <input
@@ -174,14 +174,14 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
               onChange={(e) =>
                 setForm({ ...form, smtpPort: parseInt(e.target.value) || 0 })
               }
-              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+              className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
             />
           </div>
         </div>
 
         {/* App Password / Token */}
         <div className="space-y-1">
-          <label className="block text-xs text-gray-900" htmlFor="appPassword">
+          <label className="block text-xs text-fg" htmlFor="appPassword">
             {t("App Password / Token")}
           </label>
           <input
@@ -190,13 +190,13 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             placeholder="••••••••"
             value={form.smtpPass}
             onChange={(e) => setForm({ ...form, smtpPass: e.target.value })}
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+            className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
           />
         </div>
 
         {/* Sender Name */}
         <div className="space-y-1">
-          <label className="block text-xs text-gray-900" htmlFor="senderName">
+          <label className="block text-xs text-fg" htmlFor="senderName">
             {t("Your name / Sender Name")}
           </label>
           <input
@@ -205,7 +205,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             placeholder={t("John Doe")}
             value={form.sendName}
             onChange={(e) => setForm({ ...form, sendName: e.target.value })}
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+            className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
           />
         </div>
 
@@ -215,7 +215,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             type="button"
             onClick={() => onClose()}
             disabled={saving}
-            className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-gray-900 hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="w-full border border-line rounded-xl px-4 py-2.5 text-xs text-fg hover:bg-subtle transition-colors disabled:opacity-50"
           >
             {t("Cancel")}
           </button>

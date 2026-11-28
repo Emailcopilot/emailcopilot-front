@@ -95,15 +95,15 @@ export default function SubjectLineInput({ id, value, onValueChange, onFocus, cl
         aria-label="Show previous subject lines"
         aria-expanded={open}
         aria-controls={listId}
-        className="absolute right-1 top-1 h-[calc(100%-8px)] px-3 text-slate-500 hover:text-blue-600 rounded-lg cursor-pointer"
+        className="absolute right-1 top-1 h-[calc(100%-8px)] px-3 text-fg-muted hover:text-blue-600 rounded-lg cursor-pointer"
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => { inputRef.current?.focus(); setShowAll(true); setActiveIndex(-1); setOpen(!open); }}
       >
         <ChevronDown size={16} aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute top-full left-0 right-0 z-30 mt-1 rounded-xl border border-slate-200 bg-white shadow-lg overflow-hidden">
-          <p className="px-4 py-2 text-xs font-semibold text-slate-500">Previous subject lines</p>
+        <div className="absolute top-full left-0 right-0 z-30 mt-1 rounded-xl border border-line bg-surface shadow-lg overflow-hidden">
+          <p className="px-4 py-2 text-xs font-semibold text-fg-muted">Previous subject lines</p>
           <div id={listId} role="listbox" aria-label="Previous subject lines" className="max-h-52 overflow-y-auto">
             {subjects.map((subject, index) => (
               <button
@@ -113,7 +113,7 @@ export default function SubjectLineInput({ id, value, onValueChange, onFocus, cl
                 id={`${listId}-${index}`}
                 aria-selected={index === activeIndex}
                 tabIndex={-1}
-                className={`block w-full px-4 py-2.5 text-left text-sm break-words hover:bg-blue-50 ${index === activeIndex ? "bg-blue-50 text-blue-700" : "text-slate-700"}`}
+                className={`block w-full px-4 py-2.5 text-left text-sm break-words hover:bg-blue-50 ${index === activeIndex ? "bg-blue-50 text-blue-700" : "text-fg-2"}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => selectSubject(subject)}
               >
@@ -121,7 +121,7 @@ export default function SubjectLineInput({ id, value, onValueChange, onFocus, cl
               </button>
             ))}
           </div>
-          {!subjects.length && <p className="px-4 py-3 text-sm text-slate-500">{history.length ? "No matching subjects" : "Subjects you enter will appear here."}</p>}
+          {!subjects.length && <p className="px-4 py-3 text-sm text-fg-muted">{history.length ? "No matching subjects" : "Subjects you enter will appear here."}</p>}
         </div>
       )}
     </div>

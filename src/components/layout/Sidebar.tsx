@@ -25,10 +25,10 @@ export default function Sidebar() {
   return (
     <>
       {!limits ? (
-        <aside className="w-64 bg-white border-r border-gray-200 flex flex-col justify-between h-full flex-shrink-0">
+        <aside className="w-64 bg-surface border-r border-line flex flex-col justify-between h-full flex-shrink-0">
           <div>
             <Logo />
-            <div className="flex flex-col items-center justify-center h-48 text-gray-400">
+            <div className="flex flex-col items-center justify-center h-48 text-fg-subtle">
               <AlertTriangle size={48} className="mb-4" />
               <p className="text-center">
                 No active subscription found. Please choose a plan to access the
@@ -36,7 +36,7 @@ export default function Sidebar() {
               </p>
               <Link
                 href={"/dashboard/billing"}
-                className="mt-4 inline-block bg-gray-900 text-white rounded-lg py-2 px-4 font-medium hover:bg-gray-700 transition-colors"
+                className="mt-4 inline-block bg-gray-900 dark:bg-slate-700 text-white rounded-lg py-2 px-4 font-medium hover:bg-gray-700 dark:hover:bg-slate-600 transition-colors"
               >
                 View Plans
               </Link>
@@ -48,11 +48,11 @@ export default function Sidebar() {
   */
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 flex flex-col justify-between h-full flex-shrink-0">
+    <aside className="w-64 bg-surface border-r border-line flex flex-col justify-between h-full flex-shrink-0">
       <div>
         {/* Logo */}
         <Logo />
-        <hr className="w-full border-gray-200 mb-2" />
+        <hr className="w-full border-line mb-2" />
 
         {/* Nav */}
         <nav>
@@ -63,7 +63,7 @@ export default function Sidebar() {
             return (
               <div key={group.label ?? index}>
                 {group.divider && (
-                  <hr className="mx-3 border-t-[0.5px] border-gray-200" />
+                  <hr className="mx-3 border-t-[0.5px] border-line" />
                 )}
                 <div
                   className={clsx(
@@ -73,7 +73,7 @@ export default function Sidebar() {
                   )}
                 >
                   {group.label && (
-                    <div className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <div className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-fg-subtle">
                       {t(group.label)}
                     </div>
                   )}
@@ -90,14 +90,14 @@ export default function Sidebar() {
                             isActive
                               ? "bg-primary/5 text-primary"
                               : group.bold
-                                ? "text-gray-900 hover:bg-gray-50"
-                                : "text-gray-700 hover:bg-gray-50 hover:text-gray-900",
+                                ? "text-fg hover:bg-subtle"
+                                : "text-fg-2 hover:bg-subtle hover:text-fg",
                           )}
                         >
                           <Icon
                             size={18}
                             className={
-                              isActive ? "text-primary" : "text-gray-400"
+                              isActive ? "text-primary" : "text-fg-subtle"
                             }
                           />
                           <span>{t(label)}</span>

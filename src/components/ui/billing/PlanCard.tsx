@@ -60,7 +60,7 @@ export default function PlanCard({
         ? "border-warning"
         : isCurrent || highlighted
           ? "border-primary"
-          : "border-gray-200";
+          : "border-line";
   const isEmphasized = badgeLabel !== null;
   const isDisabled =
     isCurrent || isSubscribing || attemptState === "pending";
@@ -76,7 +76,7 @@ export default function PlanCard({
             ? "Continue to checkout"
             : "Choose plan";
   const buttonClass = isCurrent
-    ? "cursor-default bg-gray-100 text-gray-400"
+    ? "cursor-default bg-muted text-fg-subtle"
     : attemptState === "pending"
       ? "cursor-default bg-warning/10 text-warning"
       : attemptState === "failed" || isSelected
@@ -85,7 +85,7 @@ export default function PlanCard({
 
   return (
     <div
-      className={`relative flex flex-col rounded-xl bg-white p-6 transition-all ${
+      className={`relative flex flex-col rounded-xl bg-surface p-6 transition-all ${
         isEmphasized ? "border-2 pt-12" : "border"
       } ${borderClass}`}
     >
@@ -97,16 +97,16 @@ export default function PlanCard({
         </span>
       )}
 
-      <h3 className="text-lg font-bold text-gray-900">
+      <h3 className="text-lg font-bold text-fg">
         {handlePlanNameChange(plan.name)}
       </h3>
-      <p className="mt-1 text-sm text-gray-500">{t(planTagline(plan.id))}</p>
+      <p className="mt-1 text-sm text-fg-muted">{t(planTagline(plan.id))}</p>
 
       <div className="mt-4 flex items-baseline gap-2">
-        <span className="text-4xl font-bold text-gray-900">
+        <span className="text-4xl font-bold text-fg">
           €{isAnnual ? Math.floor(price) : price}
         </span>
-        <span className="text-sm text-gray-500">{period}</span>
+        <span className="text-sm text-fg-muted">{period}</span>
       </div>
 
       <button
@@ -119,7 +119,7 @@ export default function PlanCard({
         {t(buttonLabel)}
       </button>
 
-      <p className="mt-6 text-sm font-bold text-gray-900">{t("Included:")}</p>
+      <p className="mt-6 text-sm font-bold text-fg">{t("Included:")}</p>
       <ul className="mt-4 space-y-3.5">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-center gap-3">
@@ -127,7 +127,7 @@ export default function PlanCard({
               size={18}
               className="shrink-0 fill-primary text-white"
             />
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-fg-2">
               {t(formatPlanFeature(feature))}
             </span>
           </li>

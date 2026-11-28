@@ -28,12 +28,12 @@ export default function PlanTrustStrip() {
     <div className="grid grid-cols-1 gap-6 rounded-xl bg-primary/5 p-6 sm:grid-cols-3">
       {ITEMS.map(({ icon: Icon, title, description }) => (
         <div key={title} className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-surface">
             <Icon size={18} className="text-primary" />
           </div>
           <div>
-            <p className="text-sm font-bold text-gray-900">{t(title)}</p>
-            <p className="mt-1 text-sm text-gray-500">{t(description)}</p>
+            <p className="text-sm font-bold text-fg">{t(title)}</p>
+            <p className="mt-1 text-sm text-fg-muted">{t(description)}</p>
           </div>
         </div>
       ))}

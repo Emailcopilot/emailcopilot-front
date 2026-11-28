@@ -73,7 +73,7 @@ export default function ActionMenu({
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
-        className="text-gray-300 transition-colors hover:text-gray-500"
+        className="text-fg-faint transition-colors hover:text-fg-muted"
       >
         {isOpen ? <X size={18} /> : <MoreVertical size={18} />}
       </button>
@@ -84,7 +84,7 @@ export default function ActionMenu({
           aria-label={ariaLabel}
           className={`absolute ${
             align === "right" ? "right-0" : "left-0"
-          } z-20 mt-1 w-40 overflow-hidden rounded-lg border border-gray-100 bg-white py-1 shadow-lg`}
+          } z-20 mt-1 w-40 overflow-hidden rounded-lg border border-line-subtle bg-surface py-1 shadow-lg`}
         >
           {items.map((item) => (
             <button
@@ -96,7 +96,7 @@ export default function ActionMenu({
               className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] transition-colors disabled:opacity-50 ${
                 item.variant === "danger"
                   ? "text-red-600 hover:bg-red-50"
-                  : "text-gray-700 hover:bg-gray-50"
+                  : "text-fg-2 hover:bg-subtle"
               }`}
             >
               {item.icon && <item.icon size={14} />}

@@ -4,14 +4,14 @@ import { ArrowLeft, SearchX } from "lucide-react";
 export default function CopilotNotFound() {
   return (
     <div className="flex min-h-[60vh] w-full items-center justify-center p-5">
-      <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-8 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100">
-          <SearchX size={24} className="text-gray-500" aria-hidden="true" />
+      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-8 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
+          <SearchX size={24} className="text-fg-muted" aria-hidden="true" />
         </div>
-        <h1 className="mt-5 text-xl font-bold text-gray-900">
+        <h1 className="mt-5 text-xl font-bold text-fg">
           Copilot not found
         </h1>
-        <p className="mt-2 text-sm leading-6 text-gray-500">
+        <p className="mt-2 text-sm leading-6 text-fg-muted">
           This copilot may have been deleted, or the link you followed is
           incorrect.
         </p>

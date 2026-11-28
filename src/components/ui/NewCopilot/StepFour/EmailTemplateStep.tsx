@@ -161,7 +161,7 @@ export default function EmailTemplateStep() {
     editorProps: {
       attributes: {
         class:
-          "w-full min-h-[260px] p-4 text-sm text-slate-700 resize-none focus:outline-none leading-relaxed",
+          "w-full min-h-[260px] p-4 text-sm text-fg-2 resize-none focus:outline-none leading-relaxed",
       },
     },
   });
@@ -434,14 +434,14 @@ export default function EmailTemplateStep() {
   const canContinue = !!(editor && editor.getText().trim().length > 0);
 
   return (
-    <div className="w-full  mx-auto  bg-transparent min-h-150 text-slate-800">
+    <div className="w-full  mx-auto  bg-transparent min-h-150 text-fg">
       {/* Header Area */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 mb-1">
+          <h1 className="text-2xl font-bold text-fg mb-1">
             {t("Create your email template")}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-fg-muted">
             {t("Write the email your copilot will send to your target audience.")}
           </p>
         </div>
@@ -450,7 +450,7 @@ export default function EmailTemplateStep() {
           onClick={handleTestEmail}
           disabled={sendingTestEmail}
           title={t("Send a test email to your connected account")}
-          className="inline-flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 border border-line-strong rounded-lg text-sm font-medium text-fg-soft bg-surface hover:bg-subtle disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <Mail size={14} />{" "}
           {sendingTestEmail ? t("Sending...") : t("Send test email")}
@@ -459,7 +459,7 @@ export default function EmailTemplateStep() {
 
       {/* Template Name Input */}
       <div className="flex flex-col md:flex-row md:items-center gap-4 mb-2">
-        <label className="text-sm font-semibold text-slate-800 whitespace-nowrap">
+        <label className="text-sm font-semibold text-fg whitespace-nowrap">
           {t("Template name")}
         </label>
         <div className="w-full flex gap-3">
@@ -468,11 +468,11 @@ export default function EmailTemplateStep() {
             value={templateName}
             onChange={(e) => setTemplateName(e.target.value)}
             onFocus={() => setLastFocusedField("name")}
-            className="flex-1 border border-slate-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-800"
+            className="flex-1 border border-line rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-fg"
           />
         </div>
       </div>
-      <div className="flex justify-end text-xs text-slate-400 mb-6">
+      <div className="flex justify-end text-xs text-fg-subtle mb-6">
         30 / 60
       </div>
 
@@ -481,14 +481,14 @@ export default function EmailTemplateStep() {
         {/* Left Sidebar */}
         <div className="w-full  xl:w-60 flex flex-col gap-4">
           {/* Tabs */}
-          <div className="flex  bg-slate-100 rounded-xl border border-slate-200">
+          <div className="flex  bg-muted rounded-xl border border-line">
             <button
               type="button"
               onClick={() => setActiveTab("steps")}
               className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeTab === "steps"
-                  ? "bg-white text-blue-600  border border-slate-200/50"
-                  : "text-slate-500 hover:text-slate-700"
+                  ? "bg-surface text-blue-600  border border-line/50"
+                  : "text-fg-muted hover:text-fg-2"
               }`}
             >
               {t("Steps")}
@@ -498,8 +498,8 @@ export default function EmailTemplateStep() {
               onClick={() => setActiveTab("variables")}
               className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeTab === "variables"
-                  ? "bg-white text-blue-600 shadow-sm border border-slate-200/50"
-                  : "text-slate-500 hover:text-slate-700"
+                  ? "bg-surface text-blue-600 shadow-sm border border-line/50"
+                  : "text-fg-muted hover:text-fg-2"
               }`}
             >
               {t("Variables")}
@@ -517,7 +517,7 @@ export default function EmailTemplateStep() {
                   className={`flex items-center justify-between p-2 rounded-xl border transition-all text-left group ${
                     activeStep === step.id
                       ? "border-blue-100 bg-blue-50/40 "
-                      : "border-slate-100 hover:border-slate-200 bg-white"
+                      : "border-line-subtle hover:border-line bg-surface"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -525,7 +525,7 @@ export default function EmailTemplateStep() {
                       className={`p-2 rounded-lg transition-colors ${
                         activeStep === step.id
                           ? "bg-blue-100 text-blue-600"
-                          : "bg-slate-100 text-slate-500 group-hover:bg-slate-200"
+                          : "bg-muted text-fg-muted group-hover:bg-muted-strong"
                       }`}
                     >
                       <Mail className="w-4 h-4" />
@@ -534,13 +534,13 @@ export default function EmailTemplateStep() {
                       <div
                         className={`text-xs font-bold ${
                           activeStep === step.id
-                            ? "text-slate-900"
-                            : "text-slate-700"
+                            ? "text-fg"
+                            : "text-fg-2"
                         }`}
                       >
                         {t(step.title)}
                       </div>
-                      <div className="text-xs text-slate-500 mt-0.5">
+                      <div className="text-xs text-fg-muted mt-0.5">
                         {t(step.desc)}
                       </div>
                     </div>
@@ -548,8 +548,8 @@ export default function EmailTemplateStep() {
                   <ChevronRight
                     className={`w-4 h-4 ${
                       activeStep === step.id
-                        ? "text-slate-500"
-                        : "text-slate-300 group-hover:text-slate-400"
+                        ? "text-fg-muted"
+                        : "text-fg-faint group-hover:text-fg-subtle"
                     }`}
                   />
                 </button>
@@ -557,7 +557,7 @@ export default function EmailTemplateStep() {
 
               {/* <button
                 type="button"
-                className="flex items-center justify-center gap-2 w-full p-4 mt-2 rounded-xl border border-dashed border-slate-300 text-blue-600 hover:bg-blue-50/50 transition-colors"
+                className="flex items-center justify-center gap-2 w-full p-4 mt-2 rounded-xl border border-dashed border-line-strong text-blue-600 hover:bg-blue-50/50 transition-colors"
               >
                 <Plus className="w-5 h-5" />
                 <span className="text-sm font-bold">Add Follow-up Step</span>
@@ -572,18 +572,18 @@ export default function EmailTemplateStep() {
                   type="button"
                   key={variable.id}
                   onClick={() => insertVariable(variable.name)}
-                  className="flex items-center justify-between p-3 group rounded-xl border border-slate-100 bg-white hover:border-primary/50
+                  className="flex items-center justify-between p-3 group rounded-xl border border-line-subtle bg-surface hover:border-primary/50
                    hover:bg-primary/5 transition-all text-left group"
                 >
                   <div className="flex-1">
-                    <div className="text-xs font-bold text-slate-900 mb-1">
+                    <div className="text-xs font-bold text-fg mb-1">
                       {variable.name}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-fg-muted">
                       {t(variable.desc)}
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-fg-faint group-hover:text-fg-subtle" />
                 </button>
               ))}
             </div>
@@ -591,14 +591,14 @@ export default function EmailTemplateStep() {
         </div>
 
         {/* Right Content Area (Editor) */}
-        <div className="flex-1 bg-white border border-slate-200 rounded-xl p-6 ">
+        <div className="flex-1 bg-surface border border-line rounded-xl p-6 ">
           {/* Header of Editor */}
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 mb-1">
+              <h2 className="text-lg font-bold text-fg mb-1">
                 {t("Step 1 - Initial Email")}
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-fg-muted">
                 {t("This is the first email your leads will receive.")}
               </p>
             </div>
@@ -614,7 +614,7 @@ export default function EmailTemplateStep() {
 
           {/* Subject Line */}
           <div className="mb-6">
-            <label htmlFor="copilot-subject-line" className="block text-sm font-bold text-slate-900 mb-2">
+            <label htmlFor="copilot-subject-line" className="block text-sm font-bold text-fg mb-2">
               {t("Subject line")}
             </label>
             <SubjectLineInput
@@ -625,29 +625,29 @@ export default function EmailTemplateStep() {
                 removeVariable();
               }}
               onFocus={() => setLastFocusedField("subject")}
-              className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-700"
+              className="w-full border border-line rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-fg-2"
             />
           </div>
 
           {/* Email Body */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-bold text-slate-900">
+              <label className="text-sm font-bold text-fg">
                 {t("Email body")}
               </label>
-              <span className="text-xs text-slate-400 font-medium">
+              <span className="text-xs text-fg-subtle font-medium">
                 55 / 100
               </span>
             </div>
 
             <div
-              className="border border-slate-200 rounded-xl overflow-hidden flex flex-col focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500 transition-all bg-white"
+              className="border border-line rounded-xl overflow-hidden flex flex-col focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500 transition-all bg-surface"
               onFocus={() => setLastFocusedField("body")}
             >
               <EditorContent className="editor" editor={editor} />
 
               {/* Toolbar */}
-              <div className="border-t border-slate-100 p-2 flex items-center justify-between">
+              <div className="border-t border-line-subtle p-2 flex items-center justify-between">
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
@@ -656,7 +656,7 @@ export default function EmailTemplateStep() {
                     className={`p-2 rounded-lg transition-colors ${
                       editor?.isActive("bold")
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                     style={
                       editor?.isActive("bold")
@@ -675,7 +675,7 @@ export default function EmailTemplateStep() {
                     className={`p-2 rounded-lg transition-colors ${
                       editor?.isActive("italic")
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                     style={
                       editor?.isActive("italic")
@@ -696,7 +696,7 @@ export default function EmailTemplateStep() {
                     className={`p-2 rounded-lg transition-colors ${
                       editor?.isActive("link")
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                     style={
                       editor?.isActive("link")
@@ -706,7 +706,7 @@ export default function EmailTemplateStep() {
                   >
                     <LinkIcon className="w-4 h-4" />
                   </button>
-                  <div className="w-px h-5 bg-slate-200 mx-1"></div>
+                  <div className="w-px h-5 bg-muted-strong mx-1"></div>
                   <button
                     type="button"
                     onClick={() =>
@@ -715,7 +715,7 @@ export default function EmailTemplateStep() {
                     className={`p-2 rounded-lg transition-colors ${
                       editor?.isActive({ textAlign: "left" })
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                     style={
                       editor?.isActive({ textAlign: "left" })
@@ -733,7 +733,7 @@ export default function EmailTemplateStep() {
                     className={`p-2 rounded-lg transition-colors ${
                       editor?.isActive({ textAlign: "center" })
                         ? "text-white"
-                        : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                        : "text-fg-muted hover:text-fg hover:bg-muted"
                     }`}
                     style={
                       editor?.isActive({ textAlign: "center" })
@@ -749,7 +749,7 @@ export default function EmailTemplateStep() {
                     type="button"
                     onClick={() => editor?.chain().focus().undo().run()}
                     disabled={!editor?.can().chain().focus().undo().run()}
-                    className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 text-fg-muted hover:text-fg hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Undo2 className="w-4 h-4" />
                   </button>
@@ -757,7 +757,7 @@ export default function EmailTemplateStep() {
                     type="button"
                     onClick={() => editor?.chain().focus().redo().run()}
                     disabled={!editor?.can().chain().focus().redo().run()}
-                    className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 text-fg-muted hover:text-fg hover:bg-muted rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Redo2 className="w-4 h-4" />
                   </button>
@@ -767,12 +767,12 @@ export default function EmailTemplateStep() {
           </div>
 
           {originalTemplate && (
-            <fieldset className="mt-4 rounded-xl border border-gray-200 bg-white px-4 py-3">
-              <legend className="px-1 text-xs font-semibold text-gray-500">
+            <fieldset className="mt-4 rounded-xl border border-line bg-surface px-4 py-3">
+              <legend className="px-1 text-xs font-semibold text-fg-muted">
                 {t("When you save")}
               </legend>
               <div className="flex flex-col gap-2">
-                <label className="flex items-start gap-2 text-sm text-gray-800 cursor-pointer">
+                <label className="flex items-start gap-2 text-sm text-fg cursor-pointer">
                   <input
                     type="radio"
                     name="template-save-mode"
@@ -782,12 +782,12 @@ export default function EmailTemplateStep() {
                   />
                   <span>
                     {t("Update this template")}
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-fg-muted">
                       {t("Changes also apply to other copilots that use it.")}
                     </span>
                   </span>
                 </label>
-                <label className="flex items-start gap-2 text-sm text-gray-800 cursor-pointer">
+                <label className="flex items-start gap-2 text-sm text-fg cursor-pointer">
                   <input
                     type="radio"
                     name="template-save-mode"
@@ -797,7 +797,7 @@ export default function EmailTemplateStep() {
                   />
                   <span>
                     {t("Save as a new template")}
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-fg-muted">
                       {t("The saved template stays as it is.")}
                     </span>
                   </span>
@@ -836,7 +836,7 @@ export default function EmailTemplateStep() {
                   borderTopColor: "var(--color-primary)",
                 }}
               />
-              <p className="text-xs font-medium text-gray-500">
+              <p className="text-xs font-medium text-fg-muted">
                 {t("Fetching templates...")}
               </p>
             </div>
@@ -856,10 +856,10 @@ export default function EmailTemplateStep() {
                 />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900">
+                <h4 className="text-sm font-bold text-fg">
                   {t("No templates yet")}
                 </h4>
-                <p className="text-xs text-gray-500 mt-1 max-w-xs">
+                <p className="text-xs text-fg-muted mt-1 max-w-xs">
                   {t("Once you save a template it will appear here, ready to use.")}
                 </p>
               </div>
@@ -889,7 +889,7 @@ export default function EmailTemplateStep() {
                       variables: template.variables || [],
                     });
                   }}
-                  className="group flex flex-col text-left bg-white p-4 rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                  className="group flex flex-col text-left bg-surface p-4 rounded-xl border border-line hover:border-primary hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 >
                   {/* Card header */}
                   <div className="flex items-center gap-3 mb-3">
@@ -903,30 +903,30 @@ export default function EmailTemplateStep() {
                     >
                       <Mail className="w-4 h-4" />
                     </div>
-                    <h4 className="font-semibold text-sm text-gray-900 group-hover:text-primary transition-colors duration-200 truncate">
+                    <h4 className="font-semibold text-sm text-fg group-hover:text-primary transition-colors duration-200 truncate">
                       {template.name}
                     </h4>
                   </div>
 
                   {/* Subject badge */}
-                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-50 border border-gray-100 mb-3 w-full overflow-hidden">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider shrink-0">
+                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-subtle border border-line-subtle mb-3 w-full overflow-hidden">
+                    <span className="text-[10px] font-bold text-fg-subtle uppercase tracking-wider shrink-0">
                       {t("Subj")}
                     </span>
-                    <span className="text-xs text-gray-600 font-medium truncate">
+                    <span className="text-xs text-fg-soft font-medium truncate">
                       {template.subject}
                     </span>
                   </div>
 
                   {/* Body preview */}
                   <p
-                    className="text-xs text-gray-400 line-clamp-2 leading-relaxed"
+                    className="text-xs text-fg-subtle line-clamp-2 leading-relaxed"
                     // dangerouslySetInnerHTML={{ __html: template.body }}
                   />
 
                   {/* Use template CTA */}
                   <div
-                    className="mt-3 pt-3 border-t border-gray-100 flex items-center gap-1.5 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    className="mt-3 pt-3 border-t border-line-subtle flex items-center gap-1.5 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                     style={{ color: "var(--color-primary)" }}
                   >
                     <ArrowRight className="w-3.5 h-3.5" />

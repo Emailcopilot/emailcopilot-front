@@ -118,10 +118,10 @@ function TagInput({
   return (
     <div ref={containerRef} className="w-full relative">
       <div
-        className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2.5 min-h-10.5 flex-wrap cursor-text"
+        className="flex items-center gap-2 border border-line rounded-lg px-3 py-2.5 min-h-10.5 flex-wrap cursor-text"
         onClick={() => inputRef.current?.focus()}
       >
-        <span className="text-gray-400 shrink-0">{icon}</span>
+        <span className="text-fg-subtle shrink-0">{icon}</span>
 
         {selected.map((tag) => (
           <span
@@ -150,7 +150,7 @@ function TagInput({
           placeholder={
             selected.length === 0 ? (placeholder ?? t("Type to search…")) : ""
           }
-          className="no-focus-ring flex-1 min-w-20 outline-none focus:outline-none focus:ring-0 focus:border-none text-sm bg-transparent placeholder:text-gray-400"
+          className="no-focus-ring flex-1 min-w-20 outline-none focus:outline-none focus:ring-0 focus:border-none text-sm bg-transparent placeholder:text-fg-subtle"
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -168,7 +168,7 @@ function TagInput({
         {selected.length > 0 && (
           <button
             type="button"
-            className="ml-auto text-gray-300 hover:text-gray-400 transition-colors shrink-0"
+            className="ml-auto text-fg-faint hover:text-fg-subtle transition-colors shrink-0"
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
@@ -182,11 +182,11 @@ function TagInput({
 
       {/* Dropdown */}
       {open && !allowCustom && filtered.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg py-1">
+        <ul className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-line bg-surface shadow-lg py-1">
           {filtered.map((option) => (
             <li
               key={option}
-              className="px-3 py-2 text-sm text-gray-700 hover:bg-primary-light hover:text-primary cursor-pointer transition-colors"
+              className="px-3 py-2 text-sm text-fg-2 hover:bg-primary-light hover:text-primary cursor-pointer transition-colors"
               onMouseDown={(e) => {
                 e.preventDefault();
                 handleSelect(option);
@@ -199,7 +199,7 @@ function TagInput({
       )}
 
       {open && query.length > 0 && filtered.length === 0 && !allowCustom && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg py-3 px-3 text-sm text-gray-400 text-center">
+        <div className="absolute z-50 mt-1 w-full rounded-lg border border-line bg-surface shadow-lg py-3 px-3 text-sm text-fg-subtle text-center">
           {emptyMessage ?? t("No results found")}
         </div>
       )}
@@ -364,7 +364,7 @@ export default function Step3ScrapeProfile() {
   return (
     <>
       <h2 className="text-lg font-bold mb-1">{t("Define your Target Audience")}</h2>
-      <p className="text-sm text-gray-500 mb-12">
+      <p className="text-sm text-fg-muted mb-12">
         {t(
           "Tell your copilot who you want to reach and we’ll find the best matches.",
         )}
@@ -374,13 +374,13 @@ export default function Step3ScrapeProfile() {
         {/* Industry */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
           <div>
-            <h3 className="text-sm relative font-bold text-gray-900">
+            <h3 className="text-sm relative font-bold text-fg">
               {t("Industry")}
               <span className="text-sm font-semibold  text-red-500 absolute">
                 *
               </span>
             </h3>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               {t("Choose the industry of your target companies.")}
             </p>
           </div>
@@ -409,8 +409,8 @@ export default function Step3ScrapeProfile() {
         {/* Country */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
           <div>
-            <h3 className="text-sm font-bold text-gray-900">{t("Country")}</h3>
-            <p className="text-xs text-gray-500 mt-1">
+            <h3 className="text-sm font-bold text-fg">{t("Country")}</h3>
+            <p className="text-xs text-fg-muted mt-1">
               {t("In which countries are your target companies located?")}
             </p>
           </div>
@@ -436,23 +436,23 @@ export default function Step3ScrapeProfile() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6 items-start">
           <div>
             <div className=" w-full flex justify-between items-center gap-2">
-              <h3 className="text-sm font-bold text-gray-900">{t("City")}</h3>
+              <h3 className="text-sm font-bold text-fg">{t("City")}</h3>
             </div>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               {t("In which cities are your target companies located?")}
             </p>
           </div>
           {/* The switch sits inside the card and is labelled, so it's clear
               that OFF = all cities, ON = only the cities picked below. */}
-          <div className="w-full lg:col-span-2 rounded-xl border border-gray-200 p-4">
+          <div className="w-full lg:col-span-2 rounded-xl border border-line p-4">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <MapIcon size={15} className="text-gray-400 shrink-0 mt-0.5" />
+                <MapIcon size={15} className="text-fg-subtle shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-fg">
                     {t("Target specific cities")}
                   </p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-fg-muted mt-0.5">
                     {enableCity
                       ? t("Only companies in the cities you pick below.")
                       : t(
@@ -511,9 +511,9 @@ export default function Step3ScrapeProfile() {
         noMatches={profiles.length > 0 && filteredProfiles.length === 0}
       >
         {loadingProfiles ? (
-          <div className="text-sm text-gray-500">{t("Loading target audiences...")}</div>
+          <div className="text-sm text-fg-muted">{t("Loading target audiences...")}</div>
         ) : profiles.length === 0 ? (
-          <div className="text-sm text-gray-500 bg-gray-50 border border-gray-100 rounded-lg p-6 text-center">
+          <div className="text-sm text-fg-muted bg-subtle border border-line-subtle rounded-lg p-6 text-center">
             {t("No saved target audiences yet.")}
           </div>
         ) : (
@@ -524,7 +524,7 @@ export default function Step3ScrapeProfile() {
                 className={`relative p-4 rounded-xl border transition-all cursor-pointer ${
                   copilotData.targetAudienceId === profile.id
                     ? "border-primary/20 bg-primary/5"
-                    : "border-gray-200 hover:border-primary/20 hover:bg-primary/5"
+                    : "border-line hover:border-primary/20 hover:bg-primary/5"
                 }`}
                 onClick={() => {
                   if (copilotData.targetAudienceId === profile.id) {
@@ -540,16 +540,16 @@ export default function Step3ScrapeProfile() {
                   }
                 }}
               >
-                <h4 className="font-semibold text-gray-900 line-clamp-1">
+                <h4 className="font-semibold text-fg line-clamp-1">
                   {profile.name}
                 </h4>
-                <div className="flex items-center gap-4 mt-3 text-xs text-gray-500">
+                <div className="flex items-center gap-4 mt-3 text-xs text-fg-muted">
                   <div className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-gray-400" />
+                    <MapPin size={14} className="text-fg-subtle" />
                     <span>{profile?.country || t("All")} </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Building2 size={14} className="text-gray-400" />
+                    <Building2 size={14} className="text-fg-subtle" />
                     <span>{profile?.city || t("All")} </span>
                   </div>
                 </div>

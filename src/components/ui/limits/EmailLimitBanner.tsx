@@ -71,14 +71,14 @@ export default function EmailLimitBanner() {
         {tiers.length > 0 ? (
           <Link
             href="/dashboard/billing?upgrade=emails"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-gray-900 border border-gray-200 hover:bg-gray-50 transition-colors"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-xs font-semibold text-fg border border-line hover:bg-subtle transition-colors"
           >
             {t("Upgrade")} <ArrowRight size={13} />
           </Link>
         ) : (
           <Link
             href="/dashboard/billing"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-gray-900 border border-gray-200 hover:bg-gray-50 transition-colors"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-xs font-semibold text-fg border border-line hover:bg-subtle transition-colors"
           >
             {t("View plan")} <ArrowRight size={13} />
           </Link>

@@ -29,22 +29,22 @@ export default function StatCard({
   if (comingSoon) {
     return (
       <div
-        className="bg-gray-50 border border-gray-200 rounded-lg p-5 w-full"
+        className="bg-subtle border border-line rounded-lg p-5 w-full"
         title={t("This metric isn't live yet")}
       >
         <div className="flex items-center gap-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-md bg-gray-100 shrink-0">
-            <Icon size={22} className="text-gray-400" strokeWidth={2} />
+          <div className="flex items-center justify-center w-12 h-12 rounded-md bg-muted shrink-0">
+            <Icon size={22} className="text-fg-subtle" strokeWidth={2} />
           </div>
 
           <div>
-            <div className="text-sm font-semibold text-gray-400">{t(label)}</div>
-            <div className="text-lg font-bold text-gray-300 mt-1">–</div>
+            <div className="text-sm font-semibold text-fg-subtle">{t(label)}</div>
+            <div className="text-lg font-bold text-fg-faint mt-1">–</div>
           </div>
         </div>
 
         <div className="flex items-center gap-1 mt-6 text-xs">
-          <span className="rounded-md bg-gray-100 px-2 py-1 font-medium text-gray-500">
+          <span className="rounded-md bg-muted px-2 py-1 font-medium text-fg-muted">
             {t("Coming soon")}
           </span>
         </div>
@@ -58,7 +58,7 @@ export default function StatCard({
   const trendColor = isPositive ? "text-emerald-500" : "text-red-500";
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-5 w-full">
+    <div className="bg-surface border border-line rounded-lg p-5 w-full">
       <div className="flex items-center gap-4">
         <div
           className={`flex items-center justify-center w-12 h-12 rounded-md ${label === "Replies" ? "bg-success/5" : "bg-primary/5"} shrink-0`}
@@ -71,14 +71,14 @@ export default function StatCard({
         </div>
 
         <div>
-          <div className="text-sm font-semibold text-gray-900">{t(label)}</div>
-          <div className="text-lg font-bold text-gray-900 mt-1">{value}</div>
+          <div className="text-sm font-semibold text-fg">{t(label)}</div>
+          <div className="text-lg font-bold text-fg mt-1">{value}</div>
         </div>
       </div>
 
       <div className="flex items-center gap-1 mt-6 text-xs">
         {footnote ? (
-          <span className="text-gray-500">{footnote}</span>
+          <span className="text-fg-muted">{footnote}</span>
         ) : label !== "Copilots" ? (
           <>
             <TrendIcon size={14} className={trendColor} strokeWidth={2.5} />
@@ -86,7 +86,7 @@ export default function StatCard({
               {Math.abs(change as number)}%
             </span>
             {comparisonLabel && (
-              <span className="text-gray-500">{comparisonLabel}</span>
+              <span className="text-fg-muted">{comparisonLabel}</span>
             )}
           </>
         ) : (
