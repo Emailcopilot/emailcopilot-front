@@ -11,8 +11,8 @@ import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
 
 export default function Step2EmailProfile() {
-  const { copilotData, setStep, persistDraft, draftId } = useCopilotStore();
-  const { fetchAccounts, showModal, setShowModal, currentAccount, setEditingAccount } = useEmailAccountStore();
+  const { copilotData, setStep, persistDraft, draftId, updateCopilotData } = useCopilotStore();
+  const { fetchAccounts, accounts, isLoading, showModal, setShowModal, currentAccount, setEditingAccount } = useEmailAccountStore();
   const [selectedProfileName, setSelectedProfileName] = useState<string | null>(
     null,
   );
@@ -22,6 +22,18 @@ export default function Step2EmailProfile() {
   useEffect(() => {
     fetchAccounts();
   }, [fetchAccounts]);
+
+  const hasAccounts = accounts.length > 0;
+
+  // Most people reuse an account they already connected: preselect one
+  // (a verified account first) when nothing is chosen yet.
+  useEffect(() => {
+    if (isLoading || !hasAccounts) return;
+    const chosen = copilotData.emailAccountId;
+    if (chosen !== null && accounts.some((a) => a.id === chosen)) return;
+    const pick = accounts.find((a) => a.status?.toLowerCase() === "verified") ?? accounts[0];
+    updateCopilotData({ emailAccountId: pick.id });
+  }, [isLoading, hasAccounts, accounts, copilotData.emailAccountId, updateCopilotData]);
 
   const handleClosePopup = (saved?: boolean) => {
     setShowModal(false);
@@ -35,7 +47,20 @@ export default function Step2EmailProfile() {
 
   return (
     <>
+      {hasAccounts && (
+        <div className="mb-10">
+          <h2 className="text-xl font-bold text-fg">{t("Use an existing email account")}</h2>
+          <p className="text-sm text-fg-muted mt-1">
+            {t("Pick an account you already connected, or connect a new one below.")}
+          </p>
+          <EmailAccountList setSelectedProfileName={setSelectedProfileName} className="mt-5" />
+        </div>
+      )}
+
       <ProvidersOption
+        key={hasAccounts ? "with-accounts" : "no-accounts"}
+        heading={hasAccounts ? t("Or connect a new email account") : undefined}
+        noDefault={hasAccounts}
         setShowOtherProviderPopUp={(show) => {
           if (show) setEditingAccount(null);
           setShowModal(show);
@@ -44,8 +69,6 @@ export default function Step2EmailProfile() {
         selectedProfileName={selectedProfileName || ""}
         returnTo={`/dashboard/copilots/new?edit=${draftId ?? copilotData.id}`}
       />
-
-      <EmailAccountList setSelectedProfileName={setSelectedProfileName} />
 
       {showModal && (
         <OtherProviderPopUp
