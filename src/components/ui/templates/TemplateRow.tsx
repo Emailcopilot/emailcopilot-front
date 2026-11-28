@@ -43,8 +43,8 @@ function UsageStatus({
       }`}
       style={
         inUse
-          ? { backgroundColor: "#E3FCEF", color: "#1D8A68" }
-          : { backgroundColor: "#F1F5F9", color: "#64748B" }
+          ? { backgroundColor: "var(--chip-success-bg)", color: "var(--chip-success-fg)" }
+          : { backgroundColor: "var(--chip-neutral-bg)", color: "var(--chip-neutral-fg)" }
       }
     >
       {inUse ? t("In use") : t("Not in use")}
@@ -81,27 +81,27 @@ export default function TemplateRow({
     <>
       {/* Desktop Row */}
       <div
-        className="hidden lg:grid items-center px-5 py-6 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors"
+        className="hidden lg:grid items-center px-5 py-6 border-b border-line hover:bg-subtle transition-colors"
         style={{
           gridTemplateColumns: "1.5fr 2fr 0.5fr 1fr 1fr 0.8fr 0.7fr 0.5fr",
         }}
       >
-        <span className="font-semibold truncate pr-4 text-sm text-[#0F172A]">
+        <span className="font-semibold truncate pr-4 text-sm text-fg">
           {template.name}
         </span>
 
         <span
-          className="truncate pr-4 text-sm text-[#59637C]"
+          className="truncate pr-4 text-sm text-fg-muted"
           title={body || undefined}
         >
           {body || "—"}
         </span>
 
-        <span className="text-sm text-[#0F172A]">{steps}</span>
+        <span className="text-sm text-fg">{steps}</span>
 
-        <span className="text-sm text-[#0F172A]">{lastUpdated}</span>
+        <span className="text-sm text-fg">{lastUpdated}</span>
 
-        <span className="text-sm text-[#0F172A]">
+        <span className="text-sm text-fg">
           {usedIn === 1
             ? t("1 copilot")
             : t("{count} copilots", { count: usedIn })}
@@ -111,7 +111,7 @@ export default function TemplateRow({
           <span
             className="inline-flex items-center gap-1 text-sm"
             style={{
-              color: replyRate === 0 ? "#59637C" : isUp ? "#1d8a68" : "#d9485f",
+              color: replyRate === 0 ? "var(--color-fg-muted)" : isUp ? "var(--chip-success-fg)" : "var(--chip-error-fg)",
             }}
           >
             {replyRate}%
@@ -121,7 +121,7 @@ export default function TemplateRow({
           </span>
         ) : (
           <span
-            className="text-xs text-gray-300"
+            className="text-xs text-fg-faint"
             title={t("Reply rate isn't live yet")}
           >
             {t("Coming soon")}
@@ -142,13 +142,13 @@ export default function TemplateRow({
       </div>
 
       {/* Mobile Row */}
-      <div className="lg:hidden px-4 py-5 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors">
+      <div className="lg:hidden px-4 py-5 border-b border-line hover:bg-subtle transition-colors">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <span className="block font-semibold truncate text-sm text-[#0F172A] mb-1">
+            <span className="block font-semibold truncate text-sm text-fg mb-1">
               {template.name}
             </span>
-            <div className="flex items-center gap-3 text-xs text-[#59637C]">
+            <div className="flex items-center gap-3 text-xs text-fg-muted">
               <span>
                 {steps === 1
                   ? t("1 step")

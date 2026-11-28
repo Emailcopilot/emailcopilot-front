@@ -29,7 +29,7 @@ export default function SegmentedControl<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex items-center gap-1 rounded-2xl border border-gray-200 bg-white p-1 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-2xl border border-line bg-surface p-1 ${className}`}
     >
       {options.map((option) => {
         const isSelected = option.value === value;
@@ -43,7 +43,7 @@ export default function SegmentedControl<T extends string>({
             className={`flex items-center gap-2 rounded-xl border-2 px-8 py-3 text-sm transition-colors ${
               isSelected
                 ? "border-light bg-primary/5 text-primary font-bold"
-                : "border-transparent text-gray-900 font-semibold hover:bg-gray-50"
+                : "border-transparent text-fg font-semibold hover:bg-subtle"
             }`}
           >
             {option.label}

@@ -61,7 +61,7 @@ export default function Step1Settings() {
   return (
     <>
       <h2 className="text-lg font-bold mb-1">{t("Setup Your Copilot")}</h2>
-      <p className="text-sm text-gray-500 mb-12">
+      <p className="text-sm text-fg-muted mb-12">
         {t("Give your Copilot a name and describe its purpose.")}
       </p>
 
@@ -70,7 +70,7 @@ export default function Step1Settings() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
           <div>
             <label
-              className="block text-sm font-semibold relative text-gray-900 mb-1.5"
+              className="block text-sm font-semibold relative text-fg mb-1.5"
               htmlFor="name"
             >
               {t("Copilot Name")}
@@ -78,7 +78,7 @@ export default function Step1Settings() {
                 *
               </span>
             </label>
-            <p className="mt-1.5 text-xs text-gray-500">
+            <p className="mt-1.5 text-xs text-fg-muted">
               {t("Internal name to identify your copilot.")}
             </p>
           </div>
@@ -92,7 +92,7 @@ export default function Step1Settings() {
                 console.log("Updated copilot name:", e.target.value);
               }}
               placeholder={t("e.g. Private Jet Operators")}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
         </div>
@@ -101,12 +101,12 @@ export default function Step1Settings() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
           <div>
             <label
-              className="block text-sm font-semibold text-gray-900 mb-1.5"
+              className="block text-sm font-semibold text-fg mb-1.5"
               htmlFor="desc"
             >
               {t("Description")}
             </label>
-            <p className="mt-1.5 text-xs text-gray-500">
+            <p className="mt-1.5 text-xs text-fg-muted">
               {t("Describe what this copilot does and who it’s for.")}
             </p>
           </div>
@@ -121,7 +121,7 @@ export default function Step1Settings() {
               placeholder={t(
                 "e.g. Reach out to private jet operators in Amsterdam and introduce our services",
               )}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
         </div>
@@ -130,13 +130,13 @@ export default function Step1Settings() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
           <div>
             <label
-              className="block text-sm font-semibold text-gray-900 mb-1.5"
+              className="block text-sm font-semibold text-fg mb-1.5"
               htmlFor="goal"
             >
               {t("Goal")}
             </label>
 
-            <p className="mt-1.5 text-xs text-gray-500">
+            <p className="mt-1.5 text-xs text-fg-muted">
               {t("What is the main goal of this copilot?")}
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function Step1Settings() {
               placeholder={t(
                 "e.g. Book more appointments and generate qualified leads",
               )}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
         </div>

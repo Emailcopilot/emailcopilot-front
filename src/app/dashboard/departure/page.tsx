@@ -136,14 +136,14 @@ function Tooltip({
             ref={tooltipRef}
             role="tooltip"
             style={{ position: "fixed", top: coords.top, left: coords.left }}
-            className="min-w-30 max-w-40 pointer-events-none border border-gray-100
-                       px-3 py-1.5 rounded-md bg-white text-gray-600 text-[10px]
+            className="min-w-30 max-w-40 pointer-events-none border border-line-subtle
+                       px-3 py-1.5 rounded-md bg-surface text-fg-soft text-[10px]
                        text-center shadow-md whitespace-normal wrap-break-word capitalize
                        z-9999"
           >
             {text}
             <div
-              className={`absolute left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 ${
+              className={`absolute left-1/2 -translate-x-1/2 w-2 h-2 bg-surface rotate-45 ${
                 coords.placement === "top"
                   ? "top-full -mt-1"
                   : "bottom-full -mb-1"
@@ -403,7 +403,7 @@ function LeadsPageContent() {
 
       {/* Search stays mounted through loading and empty states so typing
           keeps focus and a no-results query can always be cleared. */}
-      <div className="w-full p-2 border border-[#E2E8F0] mb-3 bg-white rounded-lg">
+      <div className="w-full p-2 border border-line mb-3 bg-surface rounded-lg">
         <CopilotToolbar
           search={search}
           onSearchChange={handleSearchChange}
@@ -417,43 +417,43 @@ function LeadsPageContent() {
       </div>
 
       {loading ? (
-        <div className="flex flex-col items-center justify-center gap-2 h-48 text-gray-400">
+        <div className="flex flex-col items-center justify-center gap-2 h-48 text-fg-subtle">
           {loadingAll && <Loader2 size={18} className="animate-spin" />}
           {loadingAll
             ? t("Loading all leads to filter by status…")
             : t("Loading...")}
         </div>
       ) : leads.length === 0 && statusFilter !== "all" && !search.trim() ? (
-        <div className="bg-white border border-[#E2E8F0] rounded-lg flex flex-col items-center justify-center py-12 px-6 text-center">
-          <h2 className="font-semibold text-sm text-gray-900 mb-1">
+        <div className="bg-surface border border-line rounded-lg flex flex-col items-center justify-center py-12 px-6 text-center">
+          <h2 className="font-semibold text-sm text-fg mb-1">
             {t("No results found")}
           </h2>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-fg-muted mb-4">
             {t('No leads with status "{status}".', { status: t(statusLabel) })}
           </p>
           <button
             onClick={() => handleStatusChange("all")}
-            className="px-4 py-2 border border-[#E2E8F0] rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+            className="px-4 py-2 border border-line rounded-lg text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
           >
             {t("Show all")}
           </button>
         </div>
       ) : leads.length === 0 && search.trim() ? (
-        <div className="bg-white border border-[#E2E8F0] rounded-lg flex flex-col items-center justify-center py-12 px-6 text-center">
-          <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Search size={18} className="text-gray-400" />
+        <div className="bg-surface border border-line rounded-lg flex flex-col items-center justify-center py-12 px-6 text-center">
+          <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center mx-auto mb-3">
+            <Search size={18} className="text-fg-subtle" />
           </div>
-          <h2 className="font-semibold text-sm text-gray-900 mb-1">
+          <h2 className="font-semibold text-sm text-fg mb-1">
             {t("No results found")}
           </h2>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-fg-muted mb-4">
             {t('No leads match "{query}". Try a different search term.', {
               query: search.trim(),
             })}
           </p>
           <button
             onClick={() => handleSearchChange("")}
-            className="px-4 py-2 border border-[#E2E8F0] rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+            className="px-4 py-2 border border-line rounded-lg text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
           >
             {t("Clear search")}
           </button>
@@ -463,8 +463,8 @@ function LeadsPageContent() {
           <div className="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mx-auto mb-4">
             <Users size={20} className="text-primary" />
           </div>
-          <h2 className="font-bold text-gray-900 mb-2">{t("No leads yet")}</h2>
-          <p className="text-sm text-gray-500 mb-5">
+          <h2 className="font-bold text-fg mb-2">{t("No leads yet")}</h2>
+          <p className="text-sm text-fg-muted mb-5">
             {t("Leads will appear here once your copilots start sending emails.")}
           </p>
         </div>
@@ -474,8 +474,8 @@ function LeadsPageContent() {
           <div
             className={
               viewMode === "grid"
-                ? "lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-4 bg-white lg:bg-transparent border border-[#E2E8F0] lg:border-0 rounded-lg overflow-hidden lg:overflow-visible mb-6"
-                : "lg:hidden bg-white border border-[#E2E8F0] rounded-lg overflow-hidden mb-6"
+                ? "lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-4 bg-surface lg:bg-transparent border border-line lg:border-0 rounded-lg overflow-hidden lg:overflow-visible mb-6"
+                : "lg:hidden bg-surface border border-line rounded-lg overflow-hidden mb-6"
             }
           >
             {leads.map((lead, index) => {
@@ -485,15 +485,15 @@ function LeadsPageContent() {
               return (
                 <div
                   key={lead.id + index}
-                  className={`px-4 py-4 border-b last:border-b-0 border-[#E2E8F0] ${
+                  className={`px-4 py-4 border-b last:border-b-0 border-line ${
                     viewMode === "grid"
-                      ? "lg:bg-white lg:border lg:last:border-b lg:rounded-lg"
+                      ? "lg:bg-surface lg:border lg:last:border-b lg:rounded-lg"
                       : ""
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold truncate text-sm text-[#0F172A] mb-1">
+                      <div className="font-semibold truncate text-sm text-fg mb-1">
                         {lead.companyName || "—"}
                       </div>
                       {lead.email && (
@@ -505,13 +505,13 @@ function LeadsPageContent() {
                         </a>
                       )}
                       {(lead.website || lead.phone) && (
-                        <div className="mt-0.5 truncate text-xs text-[#59637C]">
+                        <div className="mt-0.5 truncate text-xs text-fg-muted">
                           {[lead.website, lead.phone]
                             .filter(Boolean)
                             .join(" · ")}
                         </div>
                       )}
-                      <div className="mt-0.5 truncate text-xs text-[#59637C]">
+                      <div className="mt-0.5 truncate text-xs text-fg-muted">
                         {lead.copilotName || t("Unknown Copilot")}
                         {lead.sentAt && <> · {formatDateTime(lead.sentAt)}</>}
                       </div>
@@ -521,7 +521,7 @@ function LeadsPageContent() {
                           type="button"
                           onClick={() => handleShowPreview(lead)}
                           className="rounded-md px-2 py-1 text-[10px] font-medium"
-                          style={{ backgroundColor: "#F5F7FF", color: "#2563EB" }}
+                          style={{ backgroundColor: "var(--chip-info-bg)", color: "var(--chip-info-fg)" }}
                         >
                           {t("Show email")}
                         </button>
@@ -539,42 +539,42 @@ function LeadsPageContent() {
           </div>
 
           <div className={viewMode === "grid" ? "hidden" : "hidden lg:contents"}>
-          <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden mb-6 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col">
+          <div className="bg-surface border border-line rounded-lg overflow-hidden mb-6 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col">
             <div className="overflow-auto max-h-[calc(100dvh-320px)]">
               <table className="w-full text-sm min-w-225">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-white">
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                  <tr className="border-b border-line bg-surface">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       Copilot
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Company")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Address")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Website")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Email")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Phone")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 bg-white text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 bg-surface text-fg-subtle px-6 py-3">
                       {t("Target Audience")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Sent at")}
                     </th>
-                    <th className="sticky top-0 z-30 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5 text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Template")}
                     </th>
-                    <th className="sticky top-0 right-22 z-40 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-left text-xs leading-5  text-[#94A3B8] px-6 py-3">
+                    <th className="sticky top-0 right-22 z-40 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5  text-fg-subtle px-6 py-3">
                       {t("Status")}
                     </th>
-                    <th className="sticky top-0 right-0 z-40 w-22 min-w-22 bg-white shadow-[inset_0_-1px_0_#E2E8F0] font-normal text-center text-xs leading-5 text-[#94A3B8] px-5 py-3">
+                    <th className="sticky top-0 right-0 z-40 w-22 min-w-22 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-center text-xs leading-5 text-fg-subtle px-5 py-3">
                       {t("Actions")}
                     </th>
                   </tr>
@@ -583,7 +583,7 @@ function LeadsPageContent() {
                   {leads.map((lead, index) => (
                     <tr
                       key={lead.id + index}
-                      className="group/row border-b text-sm border-[#E2E8F0] hover:bg-gray-50 transition-colors"
+                      className="group/row border-b text-sm border-line hover:bg-subtle transition-colors"
                     >
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-2">
@@ -592,7 +592,7 @@ function LeadsPageContent() {
                               target="_blank"
                               rel="noopener noreferrer"
                               href={`/dashboard/copilots#${lead.copilotName?.replace(" ", "-") || "unknown-copilot"}`}
-                              className="font-semibold whitespace-nowrap text-sm text-[#0F172A]"
+                              className="font-semibold whitespace-nowrap text-sm text-fg"
                             >
                               {lead.copilotName || t("Unknown Copilot")}
                             </a>
@@ -602,27 +602,27 @@ function LeadsPageContent() {
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-2">
                           <Tooltip text={lead.companyName}>
-                            <div className="line-clamp-2 max-w-48 text-sm text-[#0F172A]">
+                            <div className="line-clamp-2 max-w-48 text-sm text-fg">
                               {lead.companyName}
                             </div>
                           </Tooltip>
                         </div>
                       </td>
                       <td className="px-6 py-5  ">
-                        <div className=" text-gray-400 hover:text-blue-500  gap-2 hover:bg-blue-50 rounded-lg transition-colors inline-flex items-center ">
+                        <div className=" text-fg-subtle hover:text-blue-500  gap-2 hover:bg-blue-50 rounded-lg transition-colors inline-flex items-center ">
                           {lead.address ? (
                             <Tooltip text={lead.address}>
                               <a
                                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.address)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="line-clamp-2 max-w-48 text-sm text-[#0F172A]"
+                                className="line-clamp-2 max-w-48 text-sm text-fg"
                               >
                                 {lead.address}
                               </a>
                             </Tooltip>
                           ) : (
-                            <span className="text-gray-500">-</span>
+                            <span className="text-fg-muted">-</span>
                           )}
                         </div>
                       </td>
@@ -660,7 +660,7 @@ function LeadsPageContent() {
                         </a>
                       </td>
 
-                      <td className="px-6 py-5  text-gray-600">
+                      <td className="px-6 py-5  text-fg-soft">
                         <div className="flex items-center gap-2 group relative ">
                           {lead.phone ? (
                             <>
@@ -669,32 +669,32 @@ function LeadsPageContent() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   href={`https://wa.me/${lead.phone.replace("+", "")}`}
-                                  className="whitespace-nowrap text-sm text-[#0F172A]"
+                                  className="whitespace-nowrap text-sm text-fg"
                                 >
                                   {lead.phone}
                                 </a>
                               </Tooltip>
                             </>
                           ) : (
-                            <span className="text-gray-500">-</span>
+                            <span className="text-fg-muted">-</span>
                           )}
                         </div>
                       </td>
-                      <td className="px-6 py-5  text-gray-600">
+                      <td className="px-6 py-5  text-fg-soft">
                         <div className="flex items-center gap-2">
                           {lead.sourceQuery ? (
                             <>
                               <Tooltip text={lead.sourceQuery}>
                                 <a
                                   href={`/dashboard/target-audiences#${lead.sourceQuery.replace(" ", "-")}`}
-                                  className="whitespace-nowrap text-sm text-[#0F172A]"
+                                  className="whitespace-nowrap text-sm text-fg"
                                 >
                                   {lead.sourceQuery}
                                 </a>
                               </Tooltip>
                             </>
                           ) : (
-                            <span className="text-gray-500">-</span>
+                            <span className="text-fg-muted">-</span>
                           )}
                         </div>
                       </td>
@@ -708,7 +708,7 @@ function LeadsPageContent() {
                                 : t("Unknown")
                             }
                           >
-                            <div className="whitespace-nowrap text-sm text-[#0F172A]">
+                            <div className="whitespace-nowrap text-sm text-fg">
                               {lead.sentAt
                                 ? formatDateTime(lead.sentAt)
                                 : t("Unknown")}
@@ -718,21 +718,21 @@ function LeadsPageContent() {
                       </td>
                       <td className="px-6 py-5 relative">
                         <div
-                          className=" text-gray-400   gap-2  rounded-lg transition-colors inline-flex items-center justify-center cursor-pointer"
+                          className=" text-fg-subtle   gap-2  rounded-lg transition-colors inline-flex items-center justify-center cursor-pointer"
                           onClick={() => handleShowPreview(lead)}
                         >
                           <div
                             className="inline-flex items-center justify-center rounded-md px-3 py-2 text-[12px] font-medium capitalize transition-colors hover:brightness-95"
                             style={{
-                              backgroundColor: "#F5F7FF",
-                              color: "#2563EB",
+                              backgroundColor: "var(--chip-info-bg)",
+                              color: "var(--chip-info-fg)",
                             }}
                           >
                             {t("show")}
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-5 sticky right-22 z-20 bg-white group-hover/row:bg-gray-50 shadow-[inset_0_-1px_0_#E2E8F0] align-middle transition-colors">
+                      <td className="px-6 py-5 sticky right-22 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] align-middle transition-colors">
                         <div className="flex items-center gap-2 ">
                           <Tooltip
                             text={
@@ -754,7 +754,7 @@ function LeadsPageContent() {
                           </Tooltip>
                         </div>
                       </td>
-                      <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-white group-hover/row:bg-gray-50 shadow-[inset_0_-1px_0_#E2E8F0] transition-colors">
+                      <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] transition-colors">
                         <div className="flex items-center justify-center">
                           <LeadMenu
                             lead={lead}
@@ -818,7 +818,7 @@ export default function LeadsPage() {
     <Suspense
       fallback={
         <div className="py-8 px-4 w-full mx-auto flex items-center justify-center min-h-100">
-          <div className="flex items-center gap-3 text-gray-500">
+          <div className="flex items-center gap-3 text-fg-muted">
             <Loader2 size={20} className="animate-spin" />
             <span>Loading...</span>
           </div>

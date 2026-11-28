@@ -177,7 +177,7 @@ export default function CopilotsPage() {
 
 
       {/* Toolbar */}
-      <div className="w-full p-2 border border-[#E2E8F0] mb-3 bg-white rounded-lg">
+      <div className="w-full p-2 border border-line mb-3 bg-surface rounded-lg">
         <CopilotToolbar
           search={search}
           onSearchChange={setSearch}
@@ -191,16 +191,16 @@ export default function CopilotsPage() {
       {/* Content */}
       <div className="min-h-0 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col">
         {loading ? (
-          <div className="flex items-center justify-center h-48 text-gray-400 text-sm">
+          <div className="flex items-center justify-center h-48 text-fg-subtle text-sm">
             {t("Loading...")}
           </div>
         ) : copilots.length === 0 ? (
           <div className="  p-14 text-center ">
-            <div className="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Send size={22} className="text-gray-500" />
+            <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Send size={22} className="text-fg-muted" />
             </div>
-            <h2 className="font-bold text-gray-900 mb-2">{t("No copilots yet")}</h2>
-            <p className="text-sm text-gray-500 mb-5 max-w-xs mx-auto">
+            <h2 className="font-bold text-fg mb-2">{t("No copilots yet")}</h2>
+            <p className="text-sm text-fg-muted mb-5 max-w-xs mx-auto">
               {t(
                 "Build your first copilot to start sending personalized emails at scale.",
               )}
@@ -215,7 +215,7 @@ export default function CopilotsPage() {
           </div>
         ) : paginatedData.length === 0 ? (
           <div className="  p-10 text-center ">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-fg-muted">
               {t("No copilots match your filter.")}
             </p>
           </div>
@@ -266,7 +266,7 @@ export default function CopilotsPage() {
         <div
           role="toolbar"
           aria-label="Bulk actions"
-          className="fixed bottom-6 left-1/2 z-60 flex -translate-x-1/2 items-center gap-3 rounded-xl bg-gray-900 py-2 pl-4 pr-2 text-sm text-white shadow-2xl"
+          className="fixed bottom-6 left-1/2 z-60 flex -translate-x-1/2 items-center gap-3 rounded-xl bg-gray-900 dark:bg-slate-700 dark:ring-1 dark:ring-line-strong py-2 pl-4 pr-2 text-sm text-white shadow-2xl"
         >
           {confirmArchive ? (
             <>
@@ -281,7 +281,7 @@ export default function CopilotsPage() {
                 type="button"
                 onClick={() => setConfirmArchive(false)}
                 disabled={archiving}
-                className="rounded-lg px-3 py-1.5 font-medium text-gray-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+                className="rounded-lg px-3 py-1.5 font-medium text-fg-faint transition-colors hover:bg-surface/10 hover:text-white disabled:opacity-50"
               >
                 {t("Cancel")}
               </button>
@@ -289,7 +289,7 @@ export default function CopilotsPage() {
                 type="button"
                 onClick={handleBulkArchive}
                 disabled={archiving}
-                className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 font-medium text-gray-900 transition-colors hover:bg-gray-100 disabled:opacity-70"
+                className="flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 font-medium text-fg transition-colors hover:bg-muted disabled:opacity-70"
               >
                 {archiving ? (
                   <Loader2 size={14} className="animate-spin" />
@@ -304,11 +304,11 @@ export default function CopilotsPage() {
               <span className="whitespace-nowrap font-medium">
                 {t("{count} selected", { count: selectedIds.size })}
               </span>
-              <span className="h-5 w-px bg-white/20" />
+              <span className="h-5 w-px bg-surface/20" />
               <button
                 type="button"
                 onClick={() => setConfirmArchive(true)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors hover:bg-white/10"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors hover:bg-surface/10"
               >
                 <Archive size={14} /> {t("Archive")}
               </button>
@@ -316,7 +316,7 @@ export default function CopilotsPage() {
                 type="button"
                 onClick={() => setSelectedIds(new Set())}
                 aria-label="Clear selection"
-                className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-fg-subtle transition-colors hover:bg-surface/10 hover:text-white"
               >
                 <X size={16} />
               </button>

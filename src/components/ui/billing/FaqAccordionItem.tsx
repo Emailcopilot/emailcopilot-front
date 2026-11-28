@@ -25,7 +25,7 @@ export default function FaqAccordionItem({
       className={`rounded-xl border transition-colors ${
         isOpen
           ? "border-light bg-primary/5"
-          : "border-gray-200 bg-white hover:bg-gray-50"
+          : "border-line bg-surface hover:bg-subtle"
       }`}
     >
       <button
@@ -39,26 +39,26 @@ export default function FaqAccordionItem({
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
             isOpen
               ? "bg-primary text-white"
-              : "border border-gray-200 text-gray-500"
+              : "border border-line text-fg-muted"
           }`}
         >
           {index}
         </span>
 
-        <span className="flex-1 pt-0.5 text-sm font-bold text-gray-900 sm:text-base">
+        <span className="flex-1 pt-0.5 text-sm font-bold text-fg sm:text-base">
           {t(faq.question)}
         </span>
 
         <ChevronDown
           size={20}
           className={`mt-1 shrink-0 transition-transform ${
-            isOpen ? "rotate-180 text-primary" : "text-gray-400"
+            isOpen ? "rotate-180 text-primary" : "text-fg-subtle"
           }`}
         />
       </button>
 
       {isOpen && (
-        <p id={panelId} className="px-5 pb-4 pl-17 text-sm text-gray-500">
+        <p id={panelId} className="px-5 pb-4 pl-17 text-sm text-fg-muted">
           {t(faq.answer)}
         </p>
       )}

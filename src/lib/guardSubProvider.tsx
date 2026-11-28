@@ -69,14 +69,14 @@ export default function GuardSubscriptionProvider({
         return (
             <div className="flex h-screen items-center justify-center p-6">
                 <div role="alert" className="text-center">
-                    <p className="text-sm text-gray-700">
+                    <p className="text-sm text-fg-2">
                         {t("We couldn't check your subscription. Please try again.")}
                     </p>
                     <button
                         type="button"
                         onClick={() => void retrySubscription()}
                         disabled={subscriptionFetching}
-                        className="mt-4 rounded-lg bg-gray-900 px-4 py-2 text-sm text-white disabled:opacity-50"
+                        className="mt-4 rounded-lg bg-gray-900 dark:bg-slate-700 px-4 py-2 text-sm text-white disabled:opacity-50"
                     >
                         {subscriptionFetching ? t("Retrying…") : t("Try again")}
                     </button>
@@ -100,16 +100,16 @@ export default function GuardSubscriptionProvider({
         return (
             <Shell>
                 <div className="max-w-sm text-center">
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-fg">
                         {t("Couldn't load your plan")}
                     </p>
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-fg-muted">
                         {limitsError}
                     </p>
                     <button
                         type="button"
                         onClick={() => refetchLimits()}
-                        className="mt-4 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-700"
+                        className="mt-4 rounded-lg bg-gray-900 dark:bg-slate-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-700 dark:hover:bg-slate-600"
                     >
                         {t("Try again")}
                     </button>

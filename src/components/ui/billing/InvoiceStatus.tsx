@@ -19,7 +19,7 @@ function statusProps(status: Invoice["status"]): {
     case "failed":
       return { label: "Failed", className: "bg-error/10 text-error" };
     default:
-      return { label: status, className: "bg-gray-100 text-gray-500" };
+      return { label: status, className: "bg-muted text-fg-muted" };
   }
 }
 

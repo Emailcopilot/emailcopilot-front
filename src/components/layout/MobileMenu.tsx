@@ -29,7 +29,7 @@ export default function MobileMenu() {
   return (
     <div className="z-120 relative">
       {/* Mobile top bar: logo + menu button, so the button never covers page content */}
-      <div className="md:hidden flex items-center justify-between h-14 pl-4 pr-2 bg-white border-b border-gray-200">
+      <div className="md:hidden flex items-center justify-between h-14 pl-4 pr-2 bg-surface border-b border-line">
         <Link href="/dashboard" aria-label="Overview">
           <Image
             src="/EmailcopilotLogo.svg"
@@ -37,11 +37,20 @@ export default function MobileMenu() {
             width={146}
             height={28}
             loading="eager"
+            className="dark:hidden"
+          />
+          <Image
+            src="/EmailcopilotLogo-dark.svg"
+            alt="Emailcopilot"
+            width={146}
+            height={28}
+            loading="eager"
+            className="hidden dark:block"
           />
         </Link>
         <button
           onClick={toggleMenu}
-          className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+          className="p-2 rounded-lg text-fg-2 hover:bg-muted transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -59,14 +68,14 @@ export default function MobileMenu() {
       {/* Mobile Menu Sidebar */}
       <div
         className={clsx(
-          "md:hidden fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-200 flex flex-col justify-between z-40 transition-transform duration-300 ease-in-out",
+          "md:hidden fixed left-0 top-0 h-screen w-64 bg-surface border-r border-line flex flex-col justify-between z-40 transition-transform duration-300 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div>
           {/* Logo */}
           <Logo />
-          <hr className="w-full border-gray-200 mb-2" />
+          <hr className="w-full border-line mb-2" />
 
           {/* Nav */}
           <nav>
@@ -77,7 +86,7 @@ export default function MobileMenu() {
               return (
                 <div key={group.label ?? index}>
                   {group.divider && (
-                    <hr className="mx-3 border-t-[0.5px] border-gray-200" />
+                    <hr className="mx-3 border-t-[0.5px] border-line" />
                   )}
                   <div
                     className={clsx(
@@ -87,7 +96,7 @@ export default function MobileMenu() {
                     )}
                   >
                     {group.label && (
-                      <div className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+                      <div className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-fg-subtle">
                         {t(group.label)}
                       </div>
                     )}
@@ -105,14 +114,14 @@ export default function MobileMenu() {
                               isActive
                                 ? "bg-primary/5 text-primary"
                                 : group.bold
-                                  ? "text-gray-900 hover:bg-gray-50"
-                                  : "text-gray-700 hover:bg-gray-50 hover:text-gray-900",
+                                  ? "text-fg hover:bg-subtle"
+                                  : "text-fg-2 hover:bg-subtle hover:text-fg",
                             )}
                           >
                             <Icon
                               size={18}
                               className={
-                                isActive ? "text-primary" : "text-gray-400"
+                                isActive ? "text-primary" : "text-fg-subtle"
                               }
                             />
                             <span>{t(label)}</span>

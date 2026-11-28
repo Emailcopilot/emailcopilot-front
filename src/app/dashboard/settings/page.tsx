@@ -84,14 +84,14 @@ export default function SettingsPage() {
     try { await settingsApi.deleteAccount(); window.location.href = "/"; } catch { toast.error("Failed to delete account."); }
   }
 
-  if (loading) return <div className="flex items-center justify-center h-48 text-gray-400">Loading...</div>;
+  if (loading) return <div className="flex items-center justify-center h-48 text-fg-subtle">Loading...</div>;
   if (!settings) return null;
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 xl:px-8 py-4 sm:py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">{t("Settings")}</h1>
-        <p className="text-gray-500 text-sm mt-1">{t("Manage your account preferences.")}</p>
+        <h1 className="text-2xl font-bold text-fg">{t("Settings")}</h1>
+        <p className="text-fg-muted text-sm mt-1">{t("Manage your account preferences.")}</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 md:gap-8">
@@ -101,7 +101,7 @@ export default function SettingsPage() {
             {TABS.map(tab => {
               const Icon = tab.icon;
               return (
-                <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${activeTab === tab.id ? "bg-gray-100 font-medium text-gray-900" : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"}`}>
+                <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${activeTab === tab.id ? "bg-muted font-medium text-fg" : "text-fg-muted hover:bg-subtle hover:text-fg-2"}`}>
                   <Icon size={15} /> {t(tab.label)}
                 </button>
               );
@@ -112,32 +112,32 @@ export default function SettingsPage() {
         {/* Content */}
         <div className="flex-1 min-w-0">
           {activeTab === "profile" && (
-            <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-5">
-              <h2 className="font-semibold text-gray-900">{t("Profile Information")}</h2>
+            <div className="bg-surface border border-line rounded-xl p-6 shadow-sm space-y-5">
+              <h2 className="font-semibold text-fg">{t("Profile Information")}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{t("First Name")}</label>
-                  <input className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" value={settings.firstName} onChange={e => setSettings({ ...settings, firstName: e.target.value })} />
+                  <label className="block text-xs font-medium text-fg-2 mb-1">{t("First Name")}</label>
+                  <input className="w-full border border-line rounded-lg px-3 py-2 text-sm" value={settings.firstName} onChange={e => setSettings({ ...settings, firstName: e.target.value })} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{t("Last Name")}</label>
-                  <input className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" value={settings.lastName} onChange={e => setSettings({ ...settings, lastName: e.target.value })} />
+                  <label className="block text-xs font-medium text-fg-2 mb-1">{t("Last Name")}</label>
+                  <input className="w-full border border-line rounded-lg px-3 py-2 text-sm" value={settings.lastName} onChange={e => setSettings({ ...settings, lastName: e.target.value })} />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">{t("Email Address")}</label>
-                <input type="email" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" value={settings.email} onChange={e => setSettings({ ...settings, email: e.target.value })} />
+                <label className="block text-xs font-medium text-fg-2 mb-1">{t("Email Address")}</label>
+                <input type="email" className="w-full border border-line rounded-lg px-3 py-2 text-sm" value={settings.email} onChange={e => setSettings({ ...settings, email: e.target.value })} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">{t("Language")}</label>
-                <select className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white" value={locale} onChange={e => setLocale(e.target.value as Locale)}>
+                <label className="block text-xs font-medium text-fg-2 mb-1">{t("Language")}</label>
+                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-surface" value={locale} onChange={e => setLocale(e.target.value as Locale)}>
                   {LOCALES.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
                 </select>
-                <p className="text-xs text-gray-400 mt-1">{t("The language of the app. Your email templates stay in the language you write them in.")}</p>
+                <p className="text-xs text-fg-subtle mt-1">{t("The language of the app. Your email templates stay in the language you write them in.")}</p>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">{t("Timezone")}</label>
-                <select className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white" value={settings.timezone} onChange={e => setSettings({ ...settings, timezone: e.target.value })}>
+                <label className="block text-xs font-medium text-fg-2 mb-1">{t("Timezone")}</label>
+                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-surface" value={settings.timezone} onChange={e => setSettings({ ...settings, timezone: e.target.value })}>
                   {["UTC", "America/New_York", "America/Los_Angeles", "Europe/London", "Europe/Paris", "Asia/Tokyo", "Asia/Kolkata"].map(tz => <option key={tz} value={tz}>{tz}</option>)}
                 </select>
               </div>
@@ -149,8 +149,8 @@ export default function SettingsPage() {
 
           {activeTab === "security" && (
             <div className="space-y-5">
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <h2 className="font-semibold text-gray-900 mb-4">{t("Change Password")}</h2>
+              <div className="bg-surface border border-line rounded-xl p-6 shadow-sm">
+                <h2 className="font-semibold text-fg mb-4">{t("Change Password")}</h2>
                 <div className="space-y-3">
                   {[
                     { label: "Current Password", key: "current" },
@@ -158,11 +158,11 @@ export default function SettingsPage() {
                     { label: "Confirm New Password", key: "confirm" },
                   ].map(field => (
                     <div key={field.key}>
-                      <label className="block text-xs font-medium text-gray-700 mb-1">{t(field.label)}</label>
+                      <label className="block text-xs font-medium text-fg-2 mb-1">{t(field.label)}</label>
                       <div className="relative">
-                        <input type={showPw ? "text" : "password"} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm pr-9" value={pwForm[field.key as keyof typeof pwForm]} onChange={e => setPwForm({ ...pwForm, [field.key]: e.target.value })} />
+                        <input type={showPw ? "text" : "password"} className="w-full border border-line rounded-lg px-3 py-2 text-sm pr-9" value={pwForm[field.key as keyof typeof pwForm]} onChange={e => setPwForm({ ...pwForm, [field.key]: e.target.value })} />
                         {field.key === "next" && (
-                          <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                          <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg-soft">
                             {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
                           </button>
                         )}
@@ -188,8 +188,8 @@ export default function SettingsPage() {
           )}
 
           {activeTab === "notifications" && (
-            <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-              <h2 className="font-semibold text-gray-900 mb-4">Email Notifications</h2>
+            <div className="bg-surface border border-line rounded-xl p-6 shadow-sm">
+              <h2 className="font-semibold text-fg mb-4">Email Notifications</h2>
               <div className="space-y-4">
                 {[
                   { key: "notifyOnReply", label: "Email replies", desc: "Get notified when a prospect replies to your outreach." },
@@ -198,15 +198,15 @@ export default function SettingsPage() {
                 ].map(item => (
                   <div key={item.key} className="flex items-start gap-4">
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">{item.label}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
+                      <p className="text-sm font-medium text-fg">{item.label}</p>
+                      <p className="text-xs text-fg-muted mt-0.5">{item.desc}</p>
                     </div>
                     <button
                       onClick={() => setSettings({ ...settings, [item.key]: !settings[item.key as keyof Settings] })}
-                      className={`relative w-10 h-5.5 rounded-full transition-colors flex-shrink-0 mt-0.5 ${settings[item.key as keyof Settings] ? "bg-gray-900" : "bg-gray-200"}`}
+                      className={`relative w-10 h-5.5 rounded-full transition-colors flex-shrink-0 mt-0.5 ${settings[item.key as keyof Settings] ? "bg-fg" : "bg-muted-strong"}`}
                       style={{ height: "22px", width: "40px" }}
                     >
-                      <span className={`absolute top-0.5 w-4.5 h-4.5 bg-white rounded-full shadow transition-transform ${settings[item.key as keyof Settings] ? "translate-x-[19px]" : "translate-x-0.5"}`} style={{ width: "18px", height: "18px", top: "2px" }} />
+                      <span className={`absolute top-0.5 w-4.5 h-4.5 bg-surface rounded-full shadow transition-transform ${settings[item.key as keyof Settings] ? "translate-x-[19px]" : "translate-x-0.5"}`} style={{ width: "18px", height: "18px", top: "2px" }} />
                     </button>
                   </div>
                 ))}
@@ -218,16 +218,16 @@ export default function SettingsPage() {
           )}
 
           {activeTab === "appearance" && (
-            <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-              <h2 className="font-semibold text-gray-900 mb-4">Theme</h2>
+            <div className="bg-surface border border-line rounded-xl p-6 shadow-sm">
+              <h2 className="font-semibold text-fg mb-4">Theme</h2>
               <div className="grid grid-cols-3 gap-3">
                 {(["light", "dark", "system"] as const).map(theme => (
                   <button
                     key={theme}
                     onClick={() => setSettings({ ...settings, theme })}
-                    className={`border-2 rounded-xl p-4 text-sm font-medium capitalize transition-all ${settings.theme === theme ? "border-gray-900 bg-gray-50" : "border-gray-200 hover:border-gray-300"}`}
+                    className={`border-2 rounded-xl p-4 text-sm font-medium capitalize transition-all ${settings.theme === theme ? "border-fg bg-subtle" : "border-line hover:border-line-strong"}`}
                   >
-                    <div className={`w-full h-12 rounded-lg mb-3 ${theme === "light" ? "bg-white border border-gray-200" : theme === "dark" ? "bg-gray-900" : "bg-gradient-to-br from-white to-gray-900"}`} />
+                    <div className={`w-full h-12 rounded-lg mb-3 ${theme === "light" ? "bg-white border border-line" : theme === "dark" ? "bg-gray-900 border border-line" : "bg-gradient-to-br from-white to-gray-900 border border-line"}`} />
                     {theme}
                   </button>
                 ))}

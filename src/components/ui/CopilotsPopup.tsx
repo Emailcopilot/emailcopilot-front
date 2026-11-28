@@ -80,33 +80,33 @@ export function CopilotsPopup({ isOpen, onClose }: CopilotPopupProps) {
       />
 
       {/* Modal */}
-      <div className="fixed left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 h-[85vh] max-h-180 w-[90vw] max-w-225 bg-white rounded-2xl shadow-2xl z-120 flex flex-col overflow-hidden">
+      <div className="fixed left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 h-[85vh] max-h-180 w-[90vw] max-w-225 bg-surface rounded-2xl shadow-2xl z-120 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-100 bg-white/80 backdrop-blur-xl shrink-0">
+        <div className="flex items-center justify-between p-6 border-b border-line-subtle bg-surface/80 backdrop-blur-xl shrink-0">
           <div>
-            <h2 className="text-xl font-semibold bg-linear-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent line-clamp-1">
+            <h2 className="text-xl font-semibold bg-linear-to-r from-fg to-fg-soft bg-clip-text text-transparent line-clamp-1">
               {t("Your Copilots")}
             </h2>
-            <div className="flex items-center gap-2 mt-1 text-gray-500 text-sm font-medium">
+            <div className="flex items-center gap-2 mt-1 text-fg-muted text-sm font-medium">
               <span>{t("Select one to view activity")}</span>
             </div>
           </div>
           <button
             onClick={() => onClose()}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted text-fg-subtle hover:text-fg-soft transition-colors shrink-0"
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Content (scrollable) */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 bg-gray-50/50">
+        <div className="flex-1 overflow-y-auto px-6 py-5 bg-subtle/50">
           {loading ? (
-            <div className="flex justify-center py-16 text-gray-400">
+            <div className="flex justify-center py-16 text-fg-subtle">
               <Loader2 className="animate-spin" size={24} />
             </div>
           ) : copilotsList?.length === 0 ? (
-            <div className="text-center py-16 text-gray-500 text-sm">
+            <div className="text-center py-16 text-fg-muted text-sm">
               {t("No copilot found.")}
             </div>
           ) : (
@@ -115,11 +115,11 @@ export function CopilotsPopup({ isOpen, onClose }: CopilotPopupProps) {
                 <div
                   key={copilot?.id}
                   onClick={() => onClose(copilot?.id, copilot?.name)}
-                  className="bg-white p-4 rounded-2xl   hover:border-primary/20 hover:bg-primary/5 transition-all duration-200 cursor-pointer group relative overflow-hidden flex  border border-gray-200 flex-col"
+                  className="bg-surface p-4 rounded-2xl   hover:border-primary/20 hover:bg-primary/5 transition-all duration-200 cursor-pointer group relative overflow-hidden flex  border border-line flex-col"
                 >
                   {/* Name + status */}
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-semibold text-gray-900 text-sm truncate group-hover:text-indigo-600 transition-colors">
+                    <h3 className="font-semibold text-fg text-sm truncate group-hover:text-indigo-600 transition-colors">
                       {copilot?.name || t("Unnamed Copilot")}
                     </h3>
 
@@ -131,15 +131,15 @@ export function CopilotsPopup({ isOpen, onClose }: CopilotPopupProps) {
 
                   {/* Description */}
                   <p
-                    className="text-xs text-gray-500 line-clamp-2 mb-3 min-h-8"
+                    className="text-xs text-fg-muted line-clamp-2 mb-3 min-h-8"
                     title={copilot?.description}
                   >
                     {copilot?.description || t("No description")}
                   </p>
 
                   {/* Footer: scrape profile + emails sent */}
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-gray-50/80">
-                    <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-line-subtle/80">
+                    <div className="flex items-center gap-1.5 text-xs text-fg-soft min-w-0">
                       <div className="w-5 h-5 rounded-full bg-blue-50/80 flex items-center justify-center text-blue-600 shrink-0">
                         <Search size={11} />
                       </div>
@@ -151,7 +151,7 @@ export function CopilotsPopup({ isOpen, onClose }: CopilotPopupProps) {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-gray-700 shrink-0">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-fg-2 shrink-0">
                       <Mail size={12} className="text-emerald-500" />
                       <span>{t("{count} sent", { count: copilot?.emailsSent || 0 })}</span>
                     </div>

@@ -88,8 +88,8 @@ function ScheduleStatus({
       }`}
       style={
         inUse
-          ? { backgroundColor: "#E3FCEF", color: "#1D8A68" }
-          : { backgroundColor: "#F1F5F9", color: "#64748B" }
+          ? { backgroundColor: "var(--chip-success-bg)", color: "var(--chip-success-fg)" }
+          : { backgroundColor: "var(--chip-neutral-bg)", color: "var(--chip-neutral-fg)" }
       }
     >
       {inUse ? t("In use") : t("Not in use")}
@@ -125,24 +125,24 @@ function ScheduleRow({
     <>
       {/* Desktop Row */}
       <div
-        className="hidden lg:grid items-center px-5 py-6 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors"
+        className="hidden lg:grid items-center px-5 py-6 border-b border-line hover:bg-subtle transition-colors"
         style={{ gridTemplateColumns: COLUMNS }}
       >
-        <span className="font-semibold truncate pr-4 text-sm text-[#0F172A]">
+        <span className="font-semibold truncate pr-4 text-sm text-fg">
           {schedule.name || "—"}
         </span>
 
-        <span className="text-sm text-[#0F172A]">
+        <span className="text-sm text-fg">
           {formatDays(schedule.activeDays, t)}
         </span>
 
-        <span className="text-sm text-[#0F172A]">{formatTime(schedule, t)}</span>
+        <span className="text-sm text-fg">{formatTime(schedule, t)}</span>
 
-        <span className="min-w-0 truncate text-sm text-[#0F172A]">
+        <span className="min-w-0 truncate text-sm text-fg">
           {schedule.timezone || "—"}
         </span>
 
-        <span className="text-sm text-[#0F172A]">
+        <span className="text-sm text-fg">
           {formatUsedBy(schedule.usedBy, t)}
         </span>
 
@@ -154,19 +154,19 @@ function ScheduleRow({
       </div>
 
       {/* Mobile Row */}
-      <div className="lg:hidden px-4 py-5 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors">
+      <div className="lg:hidden px-4 py-5 border-b border-line hover:bg-subtle transition-colors">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-semibold truncate text-sm text-[#0F172A]">
+              <span className="font-semibold truncate text-sm text-fg">
                 {schedule.name || "—"}
               </span>
               <ScheduleStatus usedBy={schedule.usedBy} isSmall />
             </div>
-            <div className="truncate text-xs text-[#59637C]">
+            <div className="truncate text-xs text-fg-muted">
               {formatDays(schedule.activeDays, t)} · {formatTime(schedule, t)}
             </div>
-            <div className="mt-0.5 text-xs text-[#59637C]">
+            <div className="mt-0.5 text-xs text-fg-muted">
               {schedule.timezone || "—"} · {formatUsedBy(schedule.usedBy, t)}
             </div>
           </div>
@@ -202,12 +202,12 @@ function EmptyState({
           style={{ color: "var(--color-primary)" }}
         />
       </div>
-      <h3 className="font-bold mb-2 text-center text-lg leading-7 text-[#0F172A]">
+      <h3 className="font-bold mb-2 text-center text-lg leading-7 text-fg">
         {isFiltered
           ? t("No Flight Schedules Found")
           : t("No Flight Schedules Yet")}
       </h3>
-      <p className="mb-6 text-center text-sm leading-5 font-light text-[#59637C]">
+      <p className="mb-6 text-center text-sm leading-5 font-light text-fg-muted">
         {isFiltered
           ? t("Try adjusting your search or filters")
           : t("Create a flight schedule for easier access later")}
@@ -236,16 +236,16 @@ export default function FlightScheduleTable({
 }: FlightScheduleTableProps) {
   const { t } = useI18n();
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-lg">
+    <div className="bg-surface border border-line rounded-lg">
       {/* Card Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-[#E2E8F0]">
-        <h2 className="font-bold text-lg leading-6 text-[#0F172A]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-line">
+        <h2 className="font-bold text-lg leading-6 text-fg">
           {t("Your Flight Schedules ({count})", { count: filteredCount })}
         </h2>
         <div className="relative w-full sm:w-80">
           <Search
             size={20}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#59637C]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted"
           />
           <input
             type="text"
@@ -253,21 +253,21 @@ export default function FlightScheduleTable({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label={t("Search flight schedules by name")}
-            className="w-full h-10 border border-[#E2E8F0] rounded-lg pl-10 pr-4 text-sm bg-white focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]"
-            style={{ color: "#59637C" }}
+            className="w-full h-10 border border-line rounded-lg pl-10 pr-4 text-sm bg-surface focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]"
+            style={{ color: "var(--color-fg-muted)" }}
           />
         </div>
       </div>
 
       {/* Desktop Table Header */}
       <div
-        className="hidden lg:grid sticky top-0 z-30 bg-white px-5 py-3 border-b border-[#E2E8F0]"
+        className="hidden lg:grid sticky top-0 z-30 bg-surface px-5 py-3 border-b border-line"
         style={{ gridTemplateColumns: COLUMNS }}
       >
         {TABLE_HEADERS.map((col) => (
           <span
             key={col}
-            className="font-normal text-xs leading-5 text-[#94A3B8]"
+            className="font-normal text-xs leading-5 text-fg-subtle"
           >
             {t(col)}
           </span>
@@ -276,7 +276,7 @@ export default function FlightScheduleTable({
 
       {/* Rows / Empty / Loading */}
       {loading ? (
-        <div className="flex items-center justify-center py-16 text-sm text-[#59637C]">
+        <div className="flex items-center justify-center py-16 text-sm text-fg-muted">
           {t("Loading flight schedules…")}
         </div>
       ) : filteredCount === 0 ? (

@@ -103,12 +103,12 @@ export default function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="fixed left-1/2 top-1/2 z-120 max-h-[90dvh] w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        className="fixed left-1/2 top-1/2 z-120 max-h-[90dvh] w-[90vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-surface shadow-2xl"
       >
         <div className="px-6 pt-6">
-          <h2 className="text-lg font-bold text-gray-900">{title}</h2>
+          <h2 className="text-lg font-bold text-fg">{title}</h2>
           {description && (
-            <p className="mt-2 text-sm text-gray-500">{description}</p>
+            <p className="mt-2 text-sm text-fg-muted">{description}</p>
           )}
         </div>
 
@@ -119,7 +119,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-fg-2 transition-colors hover:bg-subtle disabled:opacity-50"
           >
             {cancelLabel}
           </button>

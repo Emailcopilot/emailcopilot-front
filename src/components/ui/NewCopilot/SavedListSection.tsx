@@ -44,26 +44,26 @@ export default function SavedListSection({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition-colors text-left"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-line bg-surface hover:bg-subtle transition-colors text-left"
       >
         <span className="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 min-w-0">
-          <span className="text-sm font-semibold text-gray-900 shrink-0">
+          <span className="text-sm font-semibold text-fg shrink-0">
             {t(title)}
           </span>
-          <span className="text-xs font-medium text-gray-500 bg-gray-100 rounded-md px-2 py-0.5 shrink-0">
+          <span className="text-xs font-medium text-fg-muted bg-muted rounded-md px-2 py-0.5 shrink-0">
             {count}
           </span>
           {selectedLabel && (
-            <span className="text-xs text-gray-500 truncate basis-full sm:basis-auto">
+            <span className="text-xs text-fg-muted truncate basis-full sm:basis-auto">
               <span className="hidden sm:inline">· </span>
               {t("Selected:")}{" "}
-              <span className="font-medium text-gray-700">{selectedLabel}</span>
+              <span className="font-medium text-fg-2">{selectedLabel}</span>
             </span>
           )}
         </span>
         <ChevronDown
           size={18}
-          className={`shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 text-fg-subtle transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -73,11 +73,11 @@ export default function SavedListSection({
             <div className="relative mb-4">
               <Search
                 size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
               />
               <input
                 autoFocus
-                className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-gray-300 focus:ring-2 focus:ring-gray-100"
+                className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-line-strong focus:ring-2 focus:ring-line-subtle"
                 placeholder={t(searchPlaceholder)}
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
@@ -85,7 +85,7 @@ export default function SavedListSection({
             </div>
           )}
           {noMatches ? (
-            <div className="text-sm text-gray-500 bg-gray-50 border border-gray-100 rounded-lg p-6 text-center">
+            <div className="text-sm text-fg-muted bg-subtle border border-line-subtle rounded-lg p-6 text-center">
               {t('No matches for "{query}"', { query: search.trim() })}
             </div>
           ) : (

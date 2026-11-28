@@ -81,7 +81,7 @@ export default function LimitUpgradeDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="limit-dialog-title"
-        className="fixed left-1/2 top-1/2 z-120 w-[92vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="fixed left-1/2 top-1/2 z-120 w-[92vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-surface shadow-2xl"
       >
         <div className="px-6 pt-6">
           <div className="flex items-start gap-3">
@@ -91,16 +91,16 @@ export default function LimitUpgradeDialog({
             <div>
               <h2
                 id="limit-dialog-title"
-                className="text-lg font-bold text-gray-900"
+                className="text-lg font-bold text-fg"
               >
                 {title}
               </h2>
-              <div className="mt-1 text-sm text-gray-500">{description}</div>
+              <div className="mt-1 text-sm text-fg-muted">{description}</div>
             </div>
           </div>
 
           {canUpgrade && (
-            <div className="mt-5 inline-flex rounded-lg bg-gray-100 p-1">
+            <div className="mt-5 inline-flex rounded-lg bg-muted p-1">
               {(["month", "year"] as const).map((option) => (
                 <button
                   key={option}
@@ -108,8 +108,8 @@ export default function LimitUpgradeDialog({
                   onClick={() => setInterval(option)}
                   className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                     interval === option
-                      ? "bg-white text-gray-900 shadow-sm"
-                      : "text-gray-500 hover:text-gray-700"
+                      ? "bg-surface text-fg shadow-sm"
+                      : "text-fg-muted hover:text-fg-2"
                   }`}
                 >
                   {option === "month"
@@ -127,7 +127,7 @@ export default function LimitUpgradeDialog({
 
         <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto px-6">
           {!canUpgrade && (
-            <li className="rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-500">
+            <li className="rounded-xl border border-line px-4 py-3 text-sm text-fg-muted">
               {emptyTiersMessage}
             </li>
           )}
@@ -139,13 +139,13 @@ export default function LimitUpgradeDialog({
             return (
               <li
                 key={plan.id}
-                className="flex items-start justify-between gap-4 rounded-xl border border-gray-200 px-4 py-3"
+                className="flex items-start justify-between gap-4 rounded-xl border border-line px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-fg">
                     {handlePlanNameChange(plan.name)}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-fg-muted">
                     {t(planTagline(plan.id))}
                   </p>
                   {feature && (
@@ -155,10 +155,10 @@ export default function LimitUpgradeDialog({
                   )}
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-base font-bold text-gray-900">
+                  <p className="text-base font-bold text-fg">
                     €{Math.round(price)}
                   </p>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[11px] text-fg-subtle">
                     {interval === "month" ? t("/ month") : t("/ year")}
                   </p>
                 </div>
@@ -167,13 +167,13 @@ export default function LimitUpgradeDialog({
           })}
         </ul>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-gray-100 px-6 py-4">
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-line-subtle px-6 py-4">
           {canUpgrade ? (
             <>
               <button
                 type="button"
                 onClick={onClose}
-                className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+                className="text-sm font-medium text-fg-muted transition-colors hover:text-fg"
               >
                 {t("Maybe later")}
               </button>

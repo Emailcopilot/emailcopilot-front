@@ -37,7 +37,7 @@ export function ApiProvider({ children }: { children: React.ReactNode }) {
     if (!isLoaded || authentication?.getToken !== getToken || authentication?.sessionId !== sessionId) {
         return (
             <div className="flex h-screen items-center justify-center">
-                <span className="text-sm text-gray-500">Loading…</span>
+                <span className="text-sm text-fg-muted">Loading…</span>
             </div>
         );
     }

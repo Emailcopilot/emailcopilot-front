@@ -82,7 +82,7 @@ function EmailAccountMenu({ account }: AccountActionsMenuProps) {
     <div className="relative inline-block text-left" ref={containerRef}>
       {verifyingId === account.id ? (
         <div className="flex items-center justify-center w-6 h-6">
-          <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+          <Loader2 className="w-4 h-4 animate-spin text-fg-subtle" />
         </div>
       ) : (
         <button
@@ -91,7 +91,7 @@ function EmailAccountMenu({ account }: AccountActionsMenuProps) {
           aria-haspopup="menu"
           aria-expanded={isOpen}
           aria-label={t("Open account actions")}
-          className="text-gray-300 transition-colors hover:text-gray-500"
+          className="text-fg-faint transition-colors hover:text-fg-muted"
         >
           {isOpen ? <X size={18} /> : <MoreVertical size={18} />}
         </button>
@@ -101,12 +101,12 @@ function EmailAccountMenu({ account }: AccountActionsMenuProps) {
         <div
           role="menu"
           aria-label={t("Account actions")}
-          className="absolute right-0 z-10 mt-1 w-44 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+          className="absolute right-0 z-10 mt-1 w-44 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
         >
           {items.map((item) => (
             <Fragment key={item.label}>
               {item.variant === "danger" && (
-                <div className="my-1 border-t border-gray-100" />
+                <div className="my-1 border-t border-line-subtle" />
               )}
               <button
                 type="button"
@@ -115,7 +115,7 @@ function EmailAccountMenu({ account }: AccountActionsMenuProps) {
                 className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors ${
                   item.variant === "danger"
                     ? "text-red-600 hover:bg-red-50"
-                    : "text-gray-700 hover:bg-gray-50"
+                    : "text-fg-2 hover:bg-subtle"
                 }`}
               >
                 <item.icon size={13} />

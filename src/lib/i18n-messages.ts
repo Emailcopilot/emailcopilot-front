@@ -21,6 +21,10 @@ const nl: Messages = {
   "Manage Plan": "Abonnement beheren",
   Profile: "Profiel",
   Language: "Taal",
+  Theme: "Thema",
+  Light: "Licht",
+  Dark: "Donker",
+  System: "Systeem",
   "Sign Out": "Uitloggen",
   // Page headers
   "Welcome back!👋": "Welkom terug!👋",
@@ -992,6 +996,10 @@ const de: Messages = {
   "Manage Plan": "Tarif verwalten",
   Profile: "Profil",
   Language: "Sprache",
+  Theme: "Design",
+  Light: "Hell",
+  Dark: "Dunkel",
+  System: "System",
   "Sign Out": "Abmelden",
   "Welcome back!👋": "Willkommen zurück!👋",
   "Here's what's happening with your outreach today":
@@ -1979,6 +1987,10 @@ const fr: Messages = {
   "Manage Plan": "Gérer l'abonnement",
   Profile: "Profil",
   Language: "Langue",
+  Theme: "Thème",
+  Light: "Clair",
+  Dark: "Sombre",
+  System: "Système",
   "Sign Out": "Se déconnecter",
   "Welcome back!👋": "Bon retour !👋",
   "Here's what's happening with your outreach today":
@@ -2963,6 +2975,10 @@ const es: Messages = {
   "Manage Plan": "Gestionar plan",
   Profile: "Perfil",
   Language: "Idioma",
+  Theme: "Tema",
+  Light: "Claro",
+  Dark: "Oscuro",
+  System: "Sistema",
   "Sign Out": "Cerrar sesión",
   "Welcome back!👋": "¡Bienvenido de nuevo!👋",
   "Here's what's happening with your outreach today":

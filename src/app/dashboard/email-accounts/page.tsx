@@ -57,11 +57,11 @@ export default function EmailProfilesPage() {
       />
 
       {isLoading ? (
-        <div className="flex items-center justify-center h-48 text-gray-400">
+        <div className="flex items-center justify-center h-48 text-fg-subtle">
           {t("Loading...")}
         </div>
       ) : showProvders ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-5">
+        <div className="bg-surface border border-line rounded-xl p-5">
           <ProvidersOption
             setShowOtherProviderPopUp={() => {
               setEditingAccount(null);
@@ -72,7 +72,7 @@ export default function EmailProfilesPage() {
           />
           <button
             onClick={() => setShowProviders(false)}
-            className="inline-flex items-center gap-2 mt-4 border border-gray-200 text-gray-700 px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 mt-4 border border-line text-fg-2 px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors"
           >
             <ChevronLeft size={15} />
             {t("Go Back")}

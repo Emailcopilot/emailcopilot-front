@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@/globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import {Toaster} from "sonner"
+import ThemedToaster from "@/components/layout/ThemedToaster";
 
 export const metadata: Metadata = {
   title: "Emailcopilot.io",
@@ -18,7 +18,7 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning>
         <body>
           {children}
-             <Toaster theme="light" position="top-right" closeButton={true} richColors={true} />
+          <ThemedToaster />
         </body>
       </html>
     </ClerkProvider>

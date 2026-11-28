@@ -44,12 +44,12 @@ export default function PlanSelector({
     attemptedPlanId == null;
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
+    <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-4 flex items-center gap-1 text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+          className="mb-4 flex items-center gap-1 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
         >
           <ChevronLeft size={16} />
           {t("Back to billing")}
@@ -57,10 +57,10 @@ export default function PlanSelector({
       )}
 
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h2 className="text-2xl font-bold text-fg">
           {hasPreselection ? t("Review your plan") : t("Choose your plan")}
         </h2>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-fg-muted">
           {hasPreselection
             ? t(
                 "Your plan and billing interval are ready. Continue to checkout when you are ready.",

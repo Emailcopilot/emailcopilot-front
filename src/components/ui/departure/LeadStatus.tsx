@@ -3,14 +3,14 @@ import { useI18n } from "@/lib/i18n";
 type LeadStatusType = "new" | "sent" | "replied" | "failed" | "suppressed" | "skipped";
 
 const STATUS_STYLES: Record<string, { bg: string; text: string }> = {
-  new: { bg: "#F5F7FF", text: "#2563EB" },
-  sent: { bg: "#E3FCEF", text: "#1D8A68" },
-  failed: { bg: "#FFF6F7", text: "#D9485F" },
-  suppressed: { bg: "#FFF4E9", text: "#E97A1C" },
-  skipped: { bg: "#F5F7FF", text: "#64748B" },
+  new: { bg: "var(--chip-info-bg)", text: "var(--chip-info-fg)" },
+  sent: { bg: "var(--chip-success-bg)", text: "var(--chip-success-fg)" },
+  failed: { bg: "var(--chip-error-bg)", text: "var(--chip-error-fg)" },
+  suppressed: { bg: "var(--chip-warning-bg)", text: "var(--chip-warning-fg)" },
+  skipped: { bg: "var(--chip-info-bg)", text: "var(--chip-neutral-fg)" },
 };
 
-const DEFAULT_STYLE = { bg: "#F1F5F9", text: "#64748B" };
+const DEFAULT_STYLE = { bg: "var(--chip-neutral-bg)", text: "var(--chip-neutral-fg)" };
 
 /** Shown instead of the raw status where the wording differs. */
 const STATUS_LABELS: Record<string, string> = {

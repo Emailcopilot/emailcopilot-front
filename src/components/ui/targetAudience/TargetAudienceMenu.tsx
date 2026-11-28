@@ -51,12 +51,12 @@ function TargetAudienceMenu({
   return (
     <div
       role="menu"
-      className={`w-44 bg-white absolute top-10 mt-1 right-10 z-20 rounded-xl shadow-lg border border-gray-200 py-1 overflow-hidden ${className}`}
+      className={`w-44 bg-surface absolute top-10 mt-1 right-10 z-20 rounded-xl shadow-lg border border-line py-1 overflow-hidden ${className}`}
     >
       {items.map((item) => (
         <React.Fragment key={item.key}>
           {item.variant === "danger" && (
-            <div className="my-1 border-t border-gray-100" />
+            <div className="my-1 border-t border-line-subtle" />
           )}
           <button
             role="menuitem"
@@ -65,7 +65,7 @@ function TargetAudienceMenu({
             className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left transition-colors ${
               item.variant === "danger"
                 ? "text-red-600 hover:bg-red-50"
-                : "text-gray-700 hover:bg-gray-50"
+                : "text-fg-2 hover:bg-subtle"
             }`}
           >
             {item.icon}

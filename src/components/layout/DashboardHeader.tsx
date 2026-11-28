@@ -34,7 +34,7 @@ export default function DashboardHeader({
   // secondary affordance and stays inline in the header at every size.
   const actionClassName =
     actionVariant === "outline"
-      ? "flex shrink-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-gray-900 hover:bg-gray-50 transition-colors"
+      ? "flex shrink-0 items-center gap-2 rounded-lg border border-line bg-surface px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-fg hover:bg-subtle transition-colors"
       : "flex shrink-0 fixed right-6 bottom-6 md:static items-center gap-2 btn-cta z-41 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-700 transition-colors";
 
   const actionContent = (
@@ -50,12 +50,12 @@ export default function DashboardHeader({
     <div className="flex items-center justify-between gap-4 mb-8">
       {/* Title */}
       <div className="min-w-0">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">
+        <h1 className="text-xl sm:text-2xl font-bold text-fg truncate">
           {t(title)}
         </h1>
 
         {description && (
-          <p className="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">
+          <p className="text-fg-muted text-xs sm:text-sm mt-1 line-clamp-2">
             {typeof description === "string" ? t(description) : description}
           </p>
         )}

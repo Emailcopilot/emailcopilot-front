@@ -60,19 +60,19 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
   return (
     <div className="w-full ">
-      <h2 className="text-[15px] font-bold text-gray-900 mb-10">
+      <h2 className="text-[15px] font-bold text-fg mb-10">
         {t("Copilot Summary")}
       </h2>
 
       <div className="flex flex-col gap-8 mt-5">
         {/* Copilot name */}
         <div className="flex items-start gap-6">
-          <Navigation size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <Navigation size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">
+            <p className="text-[13px] font-bold text-fg mb-1">
               {t("Copilot name")}
             </p>
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] text-fg-muted">
               {copilotData.name || t("Not set yet")}
             </p>
           </div>
@@ -80,12 +80,12 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
         {/* Email Account */}
         <div className="flex items-start gap-6">
-          <Mail size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <Mail size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">
+            <p className="text-[13px] font-bold text-fg mb-1">
               {t("Email Account")}
             </p>
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] text-fg-muted">
               {selectedEmailProfile?.profileName ||
                 selectedEmailProfile?.email ||
                 t("N/A")}
@@ -95,12 +95,12 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
         {/* Target Audience */}
         <div className="flex items-start gap-6">
-          <Users size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <Users size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">
+            <p className="text-[13px] font-bold text-fg mb-1">
               {t("Target Audience")}
             </p>
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] text-fg-muted">
               {selectedAudience?.name ||
                 (copilotData.targetProfile?.industries?.length
                   ? copilotData.targetProfile.industries.join(", ")
@@ -111,12 +111,12 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
         {/* Email Template */}
         <div className="flex items-start gap-6">
-          <FileText size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <FileText size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">
+            <p className="text-[13px] font-bold text-fg mb-1">
               {t("Email Template")}
             </p>
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] text-fg-muted">
               {selectedTemplate?.name || t("N/A")}
             </p>
           </div>
@@ -124,21 +124,21 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
         {/* Schedule */}
         <div className="flex items-start gap-6">
-          <CalendarDays size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <CalendarDays size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">
+            <p className="text-[13px] font-bold text-fg mb-1">
               {t("Flight Schedule")}
             </p>
-            <p className="text-[13px] text-gray-500">{scheduleSummary}</p>
+            <p className="text-[13px] text-fg-muted">{scheduleSummary}</p>
           </div>
         </div>
 
         {/* Status */}
         <div className="flex items-start gap-6 mb-5">
-          <ShieldCheck size={20} className="text-gray-700 mt-0.5 shrink-0" />
+          <ShieldCheck size={20} className="text-fg-2 mt-0.5 shrink-0" />
           <div>
-            <p className="text-[13px] font-bold text-gray-900 mb-1">{t("Status")}</p>
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] font-bold text-fg mb-1">{t("Status")}</p>
+            <p className="text-[13px] text-fg-muted">
               {readyAll
                 ? isRelaunch
                   ? t("Ready to re-launch")
@@ -151,11 +151,11 @@ export default function LaunchSideBar({ draftId }: LaunchSideBarProps) {
 
       {/* Draft status card */}
       {draftId && (
-        <div className="bg-white border border-gray-200 rounded-xl p-4">
-          <p className="text-xs font-medium text-gray-900 mb-0.5">
+        <div className="bg-surface border border-line rounded-xl p-4">
+          <p className="text-xs font-medium text-fg mb-0.5">
             {isRelaunch ? t("Paused while editing") : t("Draft saved")}
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-fg-subtle">
             {isRelaunch
               ? t("Your changes are saved. Re-launch to start sending again.")
               : t("Your progress is saved. Come back anytime to finish.")}

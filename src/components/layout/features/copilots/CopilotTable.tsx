@@ -203,10 +203,10 @@ function StepColumn({
         router.push(`/dashboard/copilots/new?edit=${copilotId}`)
       )}
       title={`${index + 1}. ${t(step.title)}: ${t(step.label)}`}
-      className="flex items-center gap-1.5 group hover:bg-primary/5 border border-gray-100 hover:border-primary rounded-lg px-2 py-1"
+      className="flex items-center gap-1.5 group hover:bg-primary/5 border border-line-subtle hover:border-primary rounded-lg px-2 py-1"
     >
       <StepIcon state={step.state} />
-      <span className="text-[12px] font-medium group-hover:text-primary text-gray-700 whitespace-nowrap">
+      <span className="text-[12px] font-medium group-hover:text-primary text-fg-2 whitespace-nowrap">
         {t(SHORT_STEP_TITLES[step.title] ?? step.title)}
       </span>
     </div>
@@ -314,8 +314,8 @@ function CopilotTable({
 
   if (!copilots || copilots.length === 0) {
     return (
-      <div className="w-full relative rounded-lg border border-[#E2E8F0] bg-white">
-        <div className="py-16 text-center text-sm text-gray-400">
+      <div className="w-full relative rounded-lg border border-line bg-surface">
+        <div className="py-16 text-center text-sm text-fg-subtle">
           {t("No copilots yet.")}
         </div>
       </div>
@@ -324,7 +324,7 @@ function CopilotTable({
 
   return (
     <div
-      className={`w-full overflow-hidden xl:overflow-visible rounded-lg bg-white border border-[#E2E8F0] [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col ${className}`}
+      className={`w-full overflow-hidden xl:overflow-visible rounded-lg bg-surface border border-line [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col ${className}`}
     >
       {/* On wide screens (xl+) the page itself scrolls, so the header row can stick to the top of the screen.
           On smaller screens the table keeps its own scroll area (needed for horizontal scrolling). */}
@@ -333,9 +333,9 @@ function CopilotTable({
           <thead>
             {/* Content columns shrink to fit (w-px); the four empty w-1/4 spacer columns share the leftover width,
                 so the gaps between Copilots, Workflow status, Sent, Status and Actions are equal. */}
-            <tr className="border-b border-[#E2E8F0] bg-white">
+            <tr className="border-b border-line bg-surface">
               {selectable && (
-                <th className="sticky top-0 z-40 w-px rounded-tl-lg bg-white shadow-[inset_0_-1px_0_#E2E8F0] py-2.5 pl-5 pr-0 text-left">
+                <th className="sticky top-0 z-40 w-px rounded-tl-lg bg-surface shadow-[inset_0_-1px_0_var(--color-line)] py-2.5 pl-5 pr-0 text-left">
                   <input
                     type="checkbox"
                     aria-label={t("Select all copilots on this page")}
@@ -349,23 +349,23 @@ function CopilotTable({
                   />
                 </th>
               )}
-              <th className="sticky top-0 z-40 w-px rounded-tl-lg bg-white shadow-[inset_0_-1px_0_#E2E8F0] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-[#94A3B8]">
+              <th className="sticky top-0 z-40 w-px rounded-tl-lg bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Copilots")}
               </th>
-              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-white p-0 shadow-[inset_0_-1px_0_#E2E8F0]" />
-              <th className="sticky top-0 z-40 w-px bg-white shadow-[inset_0_-1px_0_#E2E8F0] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-[#94A3B8]">
+              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
+              <th className="sticky top-0 z-40 w-px bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Workflow status")}
               </th>
-              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-white p-0 shadow-[inset_0_-1px_0_#E2E8F0]" />
-              <th className="sticky top-0 z-40 w-px bg-white shadow-[inset_0_-1px_0_#E2E8F0] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-[#94A3B8]">
+              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
+              <th className="sticky top-0 z-40 w-px bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Sent")}
               </th>
-              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-white p-0 shadow-[inset_0_-1px_0_#E2E8F0]" />
-              <th className="w-px whitespace-nowrap sticky right-22 top-0 z-50 bg-white shadow-[inset_0_-1px_0_#E2E8F0] px-5 py-2.5 text-left font-normal text-xs leading-5 text-[#94A3B8]">
+              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
+              <th className="w-px whitespace-nowrap sticky right-22 top-0 z-50 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Status")}
               </th>
-              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-white p-0 shadow-[inset_0_-1px_0_#E2E8F0]" />
-              <th className="sticky right-0 top-0 z-50 rounded-tr-lg bg-white shadow-[inset_0_-1px_0_#E2E8F0] w-22 min-w-22 px-5 py-2.5 text-center font-normal text-xs leading-5 text-[#94A3B8]">
+              <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
+              <th className="sticky right-0 top-0 z-50 rounded-tr-lg bg-surface shadow-[inset_0_-1px_0_var(--color-line)] w-22 min-w-22 px-5 py-2.5 text-center font-normal text-xs leading-5 text-fg-subtle">
                 {t("Actions")}
               </th>
             </tr>
@@ -388,7 +388,7 @@ function CopilotTable({
                     }
                   }}
                   tabIndex={0}
-                  className="group/row cursor-pointer border-b border-[#E2E8F0] align-top last:border-b-0 hover:bg-gray-50 transition-colors focus-visible:outline-2 focus-visible:outline-primary/40"
+                  className="group/row cursor-pointer border-b border-line align-top last:border-b-0 hover:bg-subtle transition-colors focus-visible:outline-2 focus-visible:outline-primary/40"
                 >
                   {selectable && (
                     <td
@@ -412,11 +412,11 @@ function CopilotTable({
                   )}
                   <td className="w-px px-5 py-4 align-middle">
                     <div className="w-max max-w-55">
-                      <p className="text-sm font-semibold text-[#0F172A]">
+                      <p className="text-sm font-semibold text-fg">
                         {copilot.name}
                       </p>
                       {copilot.description && (
-                        <p className="mt-0.5 line-clamp-2 font-light text-xs text-[#59637C]">
+                        <p className="mt-0.5 line-clamp-2 font-light text-xs text-fg-muted">
                           {copilot.description}
                         </p>
                       )}
@@ -435,17 +435,17 @@ function CopilotTable({
                     <WorkflowStepper steps={steps} copilotId={copilot.id} />
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
-                  <td className="w-px whitespace-nowrap px-5 py-4 text-sm align-middle text-[#0F172A]">
+                  <td className="w-px whitespace-nowrap px-5 py-4 text-sm align-middle text-fg">
                     {copilot.emailsSent}
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
-                  <td className="w-px whitespace-nowrap sticky right-22 bg-white group-hover/row:bg-gray-50 z-40 shadow-[inset_0_-1px_0_#E2E8F0] [tr:last-child>&]:shadow-none px-5 py-4 align-middle">
+                  <td className="w-px whitespace-nowrap sticky right-22 bg-surface group-hover/row:bg-subtle z-40 shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 align-middle">
                     {/* <StatusBadge status={copilot.status} /> */}
                     <CopilotStatus status={copilot.status} />
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td
-                    className="sticky right-0 z-40 w-22 min-w-22 bg-white group-hover/row:bg-gray-50 shadow-[inset_0_-1px_0_#E2E8F0] [tr:last-child>&]:shadow-none px-5 py-4 text-center align-middle"
+                    className="sticky right-0 z-40 w-22 min-w-22 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 text-center align-middle"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -468,7 +468,7 @@ function CopilotTable({
                         });
                         setMenuCopilotId(copilot.id);
                       }}
-                      className="text-gray-300 transition-colors hover:text-gray-500"
+                      className="text-fg-faint transition-colors hover:text-fg-muted"
                       aria-label="Copilot actions"
                     >
                       {menuCopilotId === copilot.id ? (

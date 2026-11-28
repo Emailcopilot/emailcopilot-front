@@ -49,7 +49,7 @@ function SearchInput({
     <div className="relative w-full sm:w-80">
       <Search
         size={20}
-        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#59637C]"
+        className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted"
       />
       <input
         type="text"
@@ -57,8 +57,8 @@ function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={t("Search target audiences by name")}
-        className="w-full h-10 border border-[#E2E8F0] rounded-lg pl-10 pr-4 text-sm bg-white focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]"
-        style={{ color: "#59637C" }}
+        className="w-full h-10 border border-line rounded-lg pl-10 pr-4 text-sm bg-surface focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)]"
+        style={{ color: "var(--color-fg-muted)" }}
       />
     </div>
   );
@@ -88,7 +88,7 @@ function AudienceRow({
         onClick={() =>
           setOpenMenuId(openMenuId === audience.id ? null : audience.id)
         }
-        className="text-gray-300 transition-colors hover:text-gray-500"
+        className="text-fg-faint transition-colors hover:text-fg-muted"
         aria-haspopup="menu"
         aria-expanded={openMenuId === audience.id}
         aria-label={t("Row actions")}
@@ -124,37 +124,37 @@ function AudienceRow({
     <>
       {/* Desktop Row */}
       <div
-        className="hidden lg:grid items-center px-5 py-6 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors"
+        className="hidden lg:grid items-center px-5 py-6 border-b border-line hover:bg-subtle transition-colors"
         style={{ gridTemplateColumns: COLUMNS }}
       >
-        <span className="font-semibold truncate pr-4 text-sm text-[#0F172A]">
+        <span className="font-semibold truncate pr-4 text-sm text-fg">
           {audience.name || "—"}
         </span>
 
-        <span className="min-w-0 truncate text-sm text-[#0F172A]">
+        <span className="min-w-0 truncate text-sm text-fg">
           {audience.searchQuery || "—"}
         </span>
 
-        <span className="text-sm text-[#0F172A]">{audience.country || "—"}</span>
+        <span className="text-sm text-fg">{audience.country || "—"}</span>
 
-        <span className="text-sm text-[#0F172A]">
+        <span className="text-sm text-fg">
           {audience.city || t("All cities")}
         </span>
 
         {AUDIENCE_SIZE_LIVE ? (
-          <span className="text-sm text-[#0F172A]">
+          <span className="text-sm text-fg">
             {formatCount(audience.resultsCount)}
           </span>
         ) : (
           <span
-            className="text-xs text-gray-300"
+            className="text-xs text-fg-faint"
             title={t("Audience size isn't live yet")}
           >
             {t("Coming soon")}
           </span>
         )}
 
-        <span className="text-sm text-[#0F172A]">
+        <span className="text-sm text-fg">
           {formatDate(audience.updatedAt, dateLocale)}
         </span>
 
@@ -162,18 +162,18 @@ function AudienceRow({
       </div>
 
       {/* Mobile Row */}
-      <div className="lg:hidden px-4 py-5 border-b border-[#E2E8F0] hover:bg-gray-50 transition-colors">
+      <div className="lg:hidden px-4 py-5 border-b border-line hover:bg-subtle transition-colors">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-semibold truncate text-sm text-[#0F172A]">
+              <span className="font-semibold truncate text-sm text-fg">
                 {audience.name || "—"}
               </span>
             </div>
-            <div className="truncate text-xs text-[#59637C]">
+            <div className="truncate text-xs text-fg-muted">
               {audience.searchQuery || "—"}
             </div>
-            <div className="mt-0.5 text-xs text-[#59637C]">
+            <div className="mt-0.5 text-xs text-fg-muted">
               {[audience.country, audience.city || t("All cities")]
                 .filter(Boolean)
                 .join(" · ")}
@@ -186,7 +186,7 @@ function AudienceRow({
                   </>
               )}
             </div>
-            <div className="mt-0.5 text-xs text-[#59637C]">
+            <div className="mt-0.5 text-xs text-fg-muted">
               {formatDate(audience.updatedAt, dateLocale)}
             </div>
           </div>
@@ -216,10 +216,10 @@ function EmptyState({ onCreateNew }: { onCreateNew?: () => void }) {
           style={{ color: "var(--color-primary)" }}
         />
       </div>
-      <h3 className="font-bold mb-2 text-center text-lg leading-7 text-[#0F172A]">
+      <h3 className="font-bold mb-2 text-center text-lg leading-7 text-fg">
         {t("No Target Audiences Found")}
       </h3>
-      <p className="mb-6 text-center text-sm leading-5 font-light text-[#59637C]">
+      <p className="mb-6 text-center text-sm leading-5 font-light text-fg-muted">
         {t("Create a target audience for easier access later")}
       </p>
       {onCreateNew && (
@@ -267,10 +267,10 @@ function TargetAudienceTable({
 
   return (
     <>
-      <div className="bg-white border border-[#E2E8F0] rounded-lg">
+      <div className="bg-surface border border-line rounded-lg">
         {/* Card Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-[#E2E8F0]">
-          <h2 className="font-bold text-lg leading-6 text-[#0F172A]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-line">
+          <h2 className="font-bold text-lg leading-6 text-fg">
             {t("Your Target Audiences ({count})", { count: filtered.length })}
           </h2>
           <SearchInput value={query} onChange={handleSearchChange} />
@@ -278,7 +278,7 @@ function TargetAudienceTable({
 
         {/* Desktop Table Header */}
         <div
-          className="hidden lg:grid sticky top-0 z-30 bg-white px-5 py-3 border-b border-[#E2E8F0]"
+          className="hidden lg:grid sticky top-0 z-30 bg-surface px-5 py-3 border-b border-line"
           style={{ gridTemplateColumns: COLUMNS }}
         >
           {TABLE_HEADERS.map((col) => (
@@ -286,8 +286,8 @@ function TargetAudienceTable({
               key={col}
               className={`font-normal text-xs leading-5 ${
                 col === "Est. Audience Size" && !AUDIENCE_SIZE_LIVE
-                  ? "text-gray-300"
-                  : "text-[#94A3B8]"
+                  ? "text-fg-faint"
+                  : "text-fg-subtle"
               }`}
             >
               {t(col)}

@@ -2,11 +2,15 @@ import Sidebar from "@/components/layout/Sidebar";
 import MobileMenu from "@/components/layout/MobileMenu";
 import EmailLimitBanner from "@/components/ui/limits/EmailLimitBanner";
 import { DashboardProviders } from "@/lib/providers";
+import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
 
 
   return (
+    <>
+    {/* Apply a saved dark theme before the dashboard paints. */}
+    <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
     <DashboardProviders>
       <div className="flex flex-col md:flex-row h-screen overflow-hidden">
         {/* Desktop Sidebar - Hidden on mobile */}
@@ -16,11 +20,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {/* Mobile Menu */}
         <MobileMenu />
         {/* Main Content */}
-        <main id="dashboard-main" className="flex-1 min-h-0 overflow-y-auto bg-gray-50 w-full md:w-auto pb-20 md:pb-0">
+        <main id="dashboard-main" className="flex-1 min-h-0 overflow-y-auto bg-canvas w-full md:w-auto pb-20 md:pb-0">
           <EmailLimitBanner />
           {children}
         </main>
       </div>
     </DashboardProviders>
+    </>
   );
 }

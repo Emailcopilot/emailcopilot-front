@@ -116,10 +116,10 @@ function TagInput({
   return (
     <div ref={containerRef} className="w-full relative">
       <div
-        className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2.5 min-h-10.5 flex-wrap cursor-text"
+        className="flex items-center gap-2 border border-line rounded-lg px-3 py-2.5 min-h-10.5 flex-wrap cursor-text"
         onClick={() => inputRef.current?.focus()}
       >
-        <span className="text-gray-400 shrink-0">{icon}</span>
+        <span className="text-fg-subtle shrink-0">{icon}</span>
 
         {selected.map((tag) => (
           <span
@@ -146,7 +146,7 @@ function TagInput({
           type="text"
           value={query}
           placeholder={selected.length === 0 ? t(placeholder) : ""}
-          className="no-focus-ring flex-1 min-w-20 outline-none focus:outline-none focus:ring-0 focus:border-none text-sm bg-transparent placeholder:text-gray-400"
+          className="no-focus-ring flex-1 min-w-20 outline-none focus:outline-none focus:ring-0 focus:border-none text-sm bg-transparent placeholder:text-fg-subtle"
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -164,7 +164,7 @@ function TagInput({
         {selected.length > 0 && (
           <button
             type="button"
-            className="ml-auto text-gray-300 hover:text-gray-400 transition-colors shrink-0"
+            className="ml-auto text-fg-faint hover:text-fg-subtle transition-colors shrink-0"
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
@@ -178,11 +178,11 @@ function TagInput({
 
       {/* Dropdown */}
       {open && !allowCustom && filtered.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg py-1">
+        <ul className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-line bg-surface shadow-lg py-1">
           {filtered.map((option) => (
             <li
               key={option}
-              className="px-3 py-2 text-sm text-gray-700 hover:bg-primary-light hover:text-primary cursor-pointer transition-colors"
+              className="px-3 py-2 text-sm text-fg-2 hover:bg-primary-light hover:text-primary cursor-pointer transition-colors"
               onMouseDown={(e) => {
                 e.preventDefault();
                 handleSelect(option);
@@ -195,7 +195,7 @@ function TagInput({
       )}
 
       {open && query.length > 0 && filtered.length === 0 && !allowCustom && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg py-3 px-3 text-sm text-gray-400 text-center">
+        <div className="absolute z-50 mt-1 w-full rounded-lg border border-line bg-surface shadow-lg py-3 px-3 text-sm text-fg-subtle text-center">
           {t(emptyMessage)}
         </div>
       )}
@@ -338,9 +338,9 @@ export default function TargetAudienceForm({
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+    <div className="bg-surface rounded-2xl shadow-xl w-full max-w-lg p-6">
       <h2 className="text-lg font-bold mb-1">{t("Define your Target Audience")}</h2>
-      <p className="text-sm text-gray-500 mb-8">
+      <p className="text-sm text-fg-muted mb-8">
         {t(
           "Tell your copilot who you want to reach and we’ll find the best matches.",
         )}
@@ -350,13 +350,13 @@ export default function TargetAudienceForm({
           <label className="text-lg font-bold mb-1">
             {t("Target Audience Name")} <span className="text-red-500">*</span>
           </label>
-          <p className="text-sm text-gray-500 mb-2 ">
+          <p className="text-sm text-fg-muted mb-2 ">
             {t("Give your target a name so you can easily identify it later")}
           </p>
-          <label className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2.5 min-h-10.5 cursor-text">
-            <LocateFixed size={15} className="text-gray-400 shrink-0" />
+          <label className="flex items-center gap-2 border border-line rounded-lg px-3 py-2.5 min-h-10.5 cursor-text">
+            <LocateFixed size={15} className="text-fg-subtle shrink-0" />
             <input
-              className="no-focus-ring flex-1 outline-none focus:outline-none focus:ring-0 text-sm bg-transparent placeholder:text-gray-400"
+              className="no-focus-ring flex-1 outline-none focus:outline-none focus:ring-0 text-sm bg-transparent placeholder:text-fg-subtle"
               placeholder={t("E.g. Tech Leads in Amsterdam")}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -368,7 +368,7 @@ export default function TargetAudienceForm({
           <label className="text-lg font-bold  mb-1">
             {t("Industry")} <span className="text-red-500">*</span>
           </label>
-          <p className="text-sm text-gray-500 mb-2">
+          <p className="text-sm text-fg-muted mb-2">
             {t("Choose the industry of your target companies.")}
           </p>
           <TagInput
@@ -384,7 +384,7 @@ export default function TargetAudienceForm({
 
         <div>
           <label className="text-lg font-bold  mb-1">{t("Country")}</label>
-          <p className="text-sm text-gray-500 mb-2">
+          <p className="text-sm text-fg-muted mb-2">
             {t("In which countries are your target companies located?")}
           </p>
           <TagInput
@@ -400,21 +400,21 @@ export default function TargetAudienceForm({
 
         <div>
           <label className="text-lg font-bold mb-1">{t("City")}</label>
-          <p className="text-sm text-gray-500 mb-2">
+          <p className="text-sm text-fg-muted mb-2">
             {t("In which cities are your target companies located?")}
           </p>
 
           {/* The switch sits inside the card and is labelled, so it's clear
               that OFF = all cities, ON = only the cities picked below. */}
-          <div className="rounded-xl border border-gray-200 p-4">
+          <div className="rounded-xl border border-line p-4">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <MapIcon size={15} className="text-gray-400 shrink-0 mt-0.5" />
+                <MapIcon size={15} className="text-fg-subtle shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-fg">
                     {t("Target specific cities")}
                   </p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-fg-muted mt-0.5">
                     {enableCity
                       ? t("Only companies in the cities you pick below.")
                       : t("All cities within the selected countries are included.")}
@@ -457,7 +457,7 @@ export default function TargetAudienceForm({
         <button
           onClick={onCancel}
           disabled={saving}
-          className="flex-1 border border-gray-200 rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition-colors"
+          className="flex-1 border border-line rounded-lg py-2.5 text-sm font-medium hover:bg-subtle transition-colors"
         >
           {t("Cancel")}
         </button>

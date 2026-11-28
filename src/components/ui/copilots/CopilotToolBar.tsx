@@ -49,11 +49,11 @@ export const DEFAULT_TAG_OPTIONS: TagOption[] = [
     label: "Healthcare",
     iconClassName: "text-emerald-400",
   },
-  { value: "dental", label: "Dental", iconClassName: "text-gray-300" },
+  { value: "dental", label: "Dental", iconClassName: "text-fg-faint" },
   {
     value: "chiropractors",
     label: "Chiropractors",
-    iconClassName: "text-gray-400",
+    iconClassName: "text-fg-subtle",
   },
   {
     value: "orthodontics",
@@ -107,16 +107,16 @@ export function StatusDropdown({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+        className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
       >
         {t(selected.label)}
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`text-fg-subtle transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-60 mt-1.5 w-44 rounded-lg border border-gray-100 bg-white py-1.5 shadow-lg">
+        <div className="absolute left-0 top-full z-60 mt-1.5 w-44 rounded-lg border border-line-subtle bg-surface py-1.5 shadow-lg">
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
@@ -130,7 +130,7 @@ export function StatusDropdown({
                 className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                   isSelected
                     ? "bg-blue-50 text-blue-600"
-                    : "text-gray-700 hover:bg-gray-50"
+                    : "text-fg-2 hover:bg-subtle"
                 }`}
               >
                 <span
@@ -172,16 +172,16 @@ function TagsDropdown({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+        className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
       >
         {selected.label}
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`text-fg-subtle transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-60 mt-1.5 w-48 rounded-lg border border-gray-100 bg-white py-1.5 shadow-lg">
+        <div className="absolute left-0 top-full z-60 mt-1.5 w-48 rounded-lg border border-line-subtle bg-surface py-1.5 shadow-lg">
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
@@ -195,12 +195,12 @@ function TagsDropdown({
                 className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                   isSelected
                     ? "bg-blue-50 text-blue-600"
-                    : "text-gray-700 hover:bg-gray-50"
+                    : "text-fg-2 hover:bg-subtle"
                 }`}
               >
                 <Tag
                   size={14}
-                  className={opt.iconClassName ?? "text-gray-400"}
+                  className={opt.iconClassName ?? "text-fg-subtle"}
                 />
                 {opt.label}
               </button>
@@ -208,16 +208,16 @@ function TagsDropdown({
           })}
           {onAddCustomTag && (
             <>
-              <div className="my-1 border-t border-gray-100" />
+              <div className="my-1 border-t border-line-subtle" />
               <button
                 type="button"
                 onClick={() => {
                   onAddCustomTag();
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] font-medium text-fg-2 hover:bg-subtle transition-colors"
               >
-                <Plus size={14} className="text-gray-400" />
+                <Plus size={14} className="text-fg-subtle" />
                 Custom Tag...
               </button>
             </>
@@ -239,7 +239,7 @@ interface ViewModeToggleProps {
 
 function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
   return (
-    <div className="hidden md:flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1">
+    <div className="hidden md:flex items-center gap-1 rounded-lg border border-line bg-surface p-1">
       <button
         type="button"
         onClick={() => onChange("list")}
@@ -247,8 +247,8 @@ function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
         aria-pressed={value === "list"}
         className={`rounded-md p-1.5 transition-colors ${
           value === "list"
-            ? "bg-gray-100 text-gray-700"
-            : "text-gray-400 hover:text-gray-600"
+            ? "bg-muted text-fg-2"
+            : "text-fg-subtle hover:text-fg-soft"
         }`}
       >
         <List size={16} />
@@ -260,8 +260,8 @@ function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
         aria-pressed={value === "grid"}
         className={`rounded-md p-1.5 transition-colors ${
           value === "grid"
-            ? "bg-gray-100 text-gray-700"
-            : "text-gray-400 hover:text-gray-600"
+            ? "bg-muted text-fg-2"
+            : "text-fg-subtle hover:text-fg-soft"
         }`}
       >
         <LayoutGrid size={16} />
@@ -311,10 +311,10 @@ function CopilotToolbar({
       <div className="relative min-w-48 flex-1">
         <Search
           size={14}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
         />
         <input
-          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-gray-300 focus:ring-2 focus:ring-gray-100"
+          className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-line-strong focus:ring-2 focus:ring-line-subtle"
           placeholder={t(searchPlaceholder)}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}

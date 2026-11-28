@@ -171,7 +171,7 @@ export default function BillingPage() {
 
   if (loading) {
     return (
-      <div className="flex h-48 items-center justify-center text-gray-400">
+      <div className="flex h-48 items-center justify-center text-fg-subtle">
         <Loader2 size={24} className="animate-spin" />
       </div>
     );
@@ -209,7 +209,7 @@ export default function BillingPage() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="shrink-0 rounded-lg border border-warning/30 bg-white px-3 py-1.5 text-xs font-semibold text-warning transition-colors hover:bg-warning/5"
+            className="shrink-0 rounded-lg border border-warning/30 bg-surface px-3 py-1.5 text-xs font-semibold text-warning transition-colors hover:bg-warning/5"
           >
             {t("Refresh status")}
           </button>

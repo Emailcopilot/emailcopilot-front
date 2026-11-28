@@ -108,8 +108,8 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload || !payload.length) return null;
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 shadow-md text-sm">
-      <div className="font-semibold text-gray-900 mb-1">{label}</div>
+    <div className="bg-surface border border-line rounded-lg px-3 py-2 shadow-md text-sm">
+      <div className="font-semibold text-fg mb-1">{label}</div>
       {payload.map((p) => (
         <div key={p.dataKey} style={{ color: p.stroke ?? p.color }}>
           {p.name}: {p.value}
@@ -164,18 +164,18 @@ export default function PerformanceChart({
   if (comingSoon) {
     return (
       <div
-        className="bg-gray-50 border mb-8 border-gray-200 rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full"
+        className="bg-subtle border mb-8 border-line rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full"
         title={t("This metric isn't live yet")}
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-2">
-          <h2 className="text-base font-semibold text-gray-400 flex-1">
+          <h2 className="text-base font-semibold text-fg-subtle flex-1">
             {t("Performance")}
           </h2>
-          <span className="rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-500">
+          <span className="rounded-md bg-muted px-2 py-1 text-xs font-medium text-fg-muted">
             {t("Coming soon")}
           </span>
         </div>
-        <div className="flex h-70 items-center justify-center rounded-lg border border-dashed border-gray-200 px-6 text-center text-sm text-gray-400">
+        <div className="flex h-70 items-center justify-center rounded-lg border border-dashed border-line px-6 text-center text-sm text-fg-subtle">
           {t("Emails sent and replies per day will appear here soon.")}
         </div>
       </div>
@@ -183,24 +183,24 @@ export default function PerformanceChart({
   }
 
   return (
-    <div className="bg-white border mb-8 border-gray-200 rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full">
+    <div className="bg-surface border mb-8 border-line rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-2">
-        <h2 className="text-base font-semibold text-gray-900 flex-1">
+        <h2 className="text-base font-semibold text-fg flex-1">
           {t("Performance")}
         </h2>
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex gap-2 items-center justify-center whitespace-nowrap">
             <div className="w-5 border-b-2 border-primary" />
-            <p className="text-gray-800 text-xs">{t("Emails Sent")}</p>
+            <p className="text-fg text-xs">{t("Emails Sent")}</p>
             <div className="w-5 border-b-2 border-dashed border-success" />
-            <p className="text-gray-800 text-xs">{t("Replies")}</p>
+            <p className="text-fg text-xs">{t("Replies")}</p>
           </div>
 
           <select
             value={activeRange}
             onChange={(e) => handleRangeChange(e.target.value as DateRange)}
-            className="text-xs text-gray-700 border border-gray-200 rounded-md px-2 py-1 bg-white cursor-pointer"
+            className="text-xs text-fg-2 border border-line rounded-md px-2 py-1 bg-surface cursor-pointer"
           >
             <option value="Last 7 days">{t("Last 7 days")}</option>
             <option value="Last 14 days">{t("Last 14 days")}</option>
@@ -221,7 +221,7 @@ export default function PerformanceChart({
             </linearGradient>
           </defs>
 
-          <CartesianGrid vertical={false} stroke="#f0f0f0" />
+          <CartesianGrid vertical={false} stroke="var(--color-line)" />
 
           <XAxis
             dataKey="date"
