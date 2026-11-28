@@ -254,17 +254,24 @@ export default function ScheduleStep() {
       </div>
 
       <div className="flex flex-col gap-8 w-full max-w-4xl">
-        <div className="border-b border-line-subtle pb-8">
-          <h3 className="text-sm font-bold text-fg mb-2">
-            {t("Schedule Name (if creating new)")}
-          </h3>
-          <input
-            type="text"
-            value={schedule.name}
-            onChange={(e) => updateFlightSchedule({ name: e.target.value })}
-            placeholder={t("e.g. My Custom Schedule")}
-            className="w-full max-w-md px-4 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface"
-          />
+        <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 border-b border-line-subtle pb-8">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="text-sm font-bold text-fg mb-1">
+              {t("Schedule Name (if creating new)")}
+            </h3>
+            <p className="text-xs text-fg-muted">
+              {t("Give this schedule a name so you can reuse it for other copilots.")}
+            </p>
+          </div>
+          <div className="col-span-1 lg:col-span-4 pt-1">
+            <input
+              type="text"
+              value={schedule.name}
+              onChange={(e) => updateFlightSchedule({ name: e.target.value })}
+              placeholder={t("e.g. My Custom Schedule")}
+              className="w-full max-w-md px-4 py-2 border border-line rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-surface"
+            />
+          </div>
         </div>
 
         {/* Daily send limit */}
