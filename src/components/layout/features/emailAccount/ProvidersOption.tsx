@@ -50,6 +50,10 @@ interface ProvidersOptionProps {
   setSelectedProfileName: (name: string) => void;
   selectedProfileName: string;
   returnTo?: string;
+  /** Replaces the default title, e.g. when existing accounts are shown above. */
+  heading?: string;
+  /** Preselect no tile (e.g. when an existing account is already chosen above). */
+  noDefault?: boolean;
 }
 
 function ProvidersOption({
@@ -57,28 +61,34 @@ function ProvidersOption({
   setSelectedProfileName,
   selectedProfileName,
   returnTo,
+  heading,
+  noDefault = false,
 }: ProvidersOptionProps) {
   const { t } = useI18n();
   const { oauthConnecting, oauthConnect } = useEmailAccountStore();
   // Gmail is preselected so there is always one clear next step.
   // Selection is kept here so the tiles also work where the parent doesn't track it.
-  const [current, setCurrent] = useState<ProviderId>(
+  const [current, setCurrent] = useState<ProviderId | null>(
     selectedProfileName === "outlook" || selectedProfileName === "other"
       ? selectedProfileName
-      : "gmail",
+      : noDefault
+        ? null
+        : "gmail",
   );
-  const selected = PROVIDERS.find((p) => p.id === current)!;
+  const selected = PROVIDERS.find((p) => p.id === current);
   return (
     <div>
       <div className="space-y-6">
         {/* Header */}
         <div>
           <h2 className="text-xl font-bold text-fg">
-            {t("Connect your email account")}
+            {heading ?? t("Connect your email account")}
           </h2>
-          <p className="text-sm text-fg-muted mt-1">
-            {t("Choose the email account your copilot will use to send emails.")}
-          </p>
+          {!heading && (
+            <p className="text-sm text-fg-muted mt-1">
+              {t("Choose the email account your copilot will use to send emails.")}
+            </p>
+          )}
         </div>
 
         {/* Provider tiles: pick one, then read what it means and continue below */}
@@ -118,6 +128,7 @@ function ProvidersOption({
         </div>
 
         {/* What this choice means + the one action for it */}
+        {selected && (
         <div className="rounded-xl border border-line bg-subtle p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
             {t("Choose this if")}
@@ -143,6 +154,7 @@ function ProvidersOption({
             {t(selected.cta)}
           </button>
         </div>
+        )}
       </div>
     </div>
   );
