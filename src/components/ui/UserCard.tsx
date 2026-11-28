@@ -172,9 +172,9 @@ export default function UserCard({
                 })}
               </div>
             )}
-            <div className="px-4 py-2">
-              <div className="mb-2 text-xs font-medium text-fg-muted">{t("Theme")}</div>
-              <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="radiogroup" aria-label={t("Theme")}>
+            <div className="px-2 py-2">
+              <div className="mb-2 px-2 text-xs font-medium text-fg-muted">{t("Theme")}</div>
+              <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-muted p-1" role="radiogroup" aria-label={t("Theme")}>
                 {themeOptions.map(({ value, label, icon: Icon }) => {
                   const active = theme === value;
                   return (
@@ -184,12 +184,12 @@ export default function UserCard({
                       role="radio"
                       aria-checked={active}
                       onClick={() => setTheme(value)}
-                      className={`flex min-w-0 items-center justify-center gap-1 rounded-md px-1 py-1.5 text-xs font-medium transition-colors ${
+                      className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-md px-0.5 py-2 text-[11px] font-medium leading-none transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                         active ? "bg-surface text-fg shadow-sm" : "text-fg-muted hover:text-fg"
                       }`}
                     >
-                      <Icon size={13} className="shrink-0" />
-                      {label}
+                      <Icon size={15} className="shrink-0" />
+                      <span className="max-w-full truncate">{label}</span>
                     </button>
                   );
                 })}
