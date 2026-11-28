@@ -8,8 +8,10 @@ import { useI18n } from "@/lib/i18n";
 
 export default function EmailAccountList({
     setSelectedProfileName,
+    className = "mt-6",
 }: {
     setSelectedProfileName: (name: string) => void;
+    className?: string;
 }) {
     const { copilotData, updateCopilotData } = useCopilotStore();
     const { accounts, isLoading, deleteAccount, setEditingAccount, setShowModal } = useEmailAccountStore();
@@ -36,14 +38,14 @@ export default function EmailAccountList({
     if (accounts.length === 0) return null;
 
     return (
-        <div className="mt-6">
+        <div className={className}>
             <div className="space-y-3">
                 {accounts.map((profile) => (
                     <div key={profile.id} className="flex gap-2 items-center">
                         <button
                             type="button"
                             className={`flex-1 flex items-center justify-between gap-4 p-4 rounded-xl border ${copilotData.emailAccountId === profile.id
-                                    ? "border-primary/20 bg-primary-light"
+                                    ? "border-primary bg-primary-light ring-1 ring-primary"
                                     : "border-line hover:border-primary/20 hover:bg-primary/5"
                                 } transition-colors text-left`}
                             onClick={() => {
