@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useI18n } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import {
   AreaChart,
   Area,
@@ -126,6 +127,11 @@ export default function PerformanceChart({
   comingSoon = false,
 }: PerformanceChartProps) {
   const { t, locale } = useI18n();
+  const { isDark } = useTheme();
+  // Recharts draws SVG attributes, so pick concrete colors per theme.
+  const chartColors = isDark
+    ? { grid: "#263042", tick: "#6f7b8e", sent: "#60a5fa", replies: "#34d399", activeDotStroke: "#121a26" }
+    : { grid: "#f0f0f0", tick: "#9ca3af", sent: "#3b82f6", replies: "#1d8a68", activeDotStroke: "#ffffff" };
   const [internalRange, setInternalRange] =
     React.useState<DateRange>("Last 7 days");
 
@@ -216,23 +222,23 @@ export default function PerformanceChart({
         >
           <defs>
             <linearGradient id="emailGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+              <stop offset="5%" stopColor={chartColors.sent} stopOpacity={isDark ? 0.3 : 0.35} />
+              <stop offset="95%" stopColor={chartColors.sent} stopOpacity={0} />
             </linearGradient>
           </defs>
 
-          <CartesianGrid vertical={false} stroke="var(--color-line)" />
+          <CartesianGrid vertical={false} stroke={chartColors.grid} />
 
           <XAxis
             dataKey="date"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12, fill: "#9ca3af" }}
+            tick={{ fontSize: 12, fill: chartColors.tick }}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12, fill: "#9ca3af" }}
+            tick={{ fontSize: 12, fill: chartColors.tick }}
           />
 
           <Tooltip content={<CustomTooltip />} />
@@ -241,22 +247,22 @@ export default function PerformanceChart({
             type="monotone"
             dataKey="emailsSent"
             name={t("Emails Sent")}
-            stroke="#3b82f6"
+            stroke={chartColors.sent}
             strokeWidth={2}
             fill="url(#emailGradient)"
-            dot={{ r: 3, fill: "#3b82f6", strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
+            dot={{ r: 3, fill: chartColors.sent, strokeWidth: 0 }}
+            activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
           />
 
           <Line
             type="monotone"
             dataKey="replies"
             name={t("Replies")}
-            stroke="#1d8a68"
+            stroke={chartColors.replies}
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            dot={{ r: 3, fill: "#1d8a68", strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
+            dot={{ r: 3, fill: chartColors.replies, strokeWidth: 0 }}
+            activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
           />
         </AreaChart>
       </ResponsiveContainer>
