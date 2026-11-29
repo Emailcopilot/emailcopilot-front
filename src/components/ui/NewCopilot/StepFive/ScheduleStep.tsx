@@ -22,7 +22,6 @@ import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
 import { useUser } from "@clerk/nextjs";
 import { useDemoMode } from "@/lib/demo/demo-mode";
-import { useTour } from "@/components/tour";
 
 const DAYS = [
   { value: 1, label: "Mon" },
@@ -88,9 +87,6 @@ export default function ScheduleStep() {
   const [scheduleSearch, setScheduleSearch] = useState("");
   const [saveAsDefault, setSaveAsDefault] = useState(true);
   const { isDemo } = useDemoMode();
-  const { prepareAction } = useTour();
-  // Open by default when nothing is linked yet (edit mode hydrates later).
-  const [listOpen, setListOpen] = useState(!copilotData.flightScheduleId);
   useEffect(() => {
     flightSchedulesApi
       .getAll()
@@ -102,12 +98,6 @@ export default function ScheduleStep() {
   const filteredSchedules = savedSchedules.filter((s) =>
     (s.name ?? "").toLowerCase().includes(scheduleSearch.trim().toLowerCase()),
   );
-
-  useEffect(() => {
-    if (prepareAction === "schedule-list-open") {
-      setListOpen(true);
-    }
-  }, [prepareAction]);
 
   // A brand-new (unlinked) schedule starts on the visitor's own zone instead
   // of the hardcoded default, so the picker opens where the user actually is.

@@ -476,7 +476,7 @@ function NewCopilotPageContent() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <TourTriggerButton className="flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors" />
+          <TourTriggerButton />
           {/* Kebab — discard */}
           <div className="relative group">
             <button className="w-9 h-9 border border-line-strong rounded-lg flex items-center justify-center hover:bg-subtle transition-colors">
@@ -490,7 +490,7 @@ function NewCopilotPageContent() {
                     isDemo ? "/dashboard/copilots?demo=true" : "/dashboard/copilots",
                   );
                 }}
-                className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                className="w-full text-left px-3 py-2 text-sm text-error hover:bg-muted-strong transition-colors"
               >
                 {t("Discard & exit")}
               </button>
@@ -502,9 +502,9 @@ function NewCopilotPageContent() {
       {mode === "edit" && editingLive && (
         <div
           data-tour="tour-step6-relaunch"
-          className="flex items-start gap-2.5 mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          className="flex items-start gap-2.5 mb-4 rounded-lg border border-demo-border bg-demo-bg px-4 py-3 text-sm text-demo-text-strong"
         >
-          <PauseCircle size={18} className="mt-px shrink-0 text-amber-500" />
+          <PauseCircle size={18} className="mt-px shrink-0 text-demo-text" />
           <span>{t("Editing pauses this copilot until you launch it again.")}</span>
         </div>
       )}

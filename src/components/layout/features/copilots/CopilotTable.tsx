@@ -190,10 +190,12 @@ function StepColumn({
   step,
   index,
   copilotId,
+  readOnly = false,
 }: {
   step: WorkflowStep;
   index: number;
   copilotId: string | number;
+  readOnly?: boolean;
 }) {
   const router = useRouter();
   const { t } = useI18n();
@@ -220,9 +222,11 @@ function StepColumn({
 function WorkflowStepper({
   steps,
   copilotId,
+  readOnly = false,
 }: {
   steps: WorkflowStep[];
   copilotId: string | number;
+  readOnly?: boolean;
 }) {
   return (
     // One row: the icon shows each step's state, details are in the tooltip.
@@ -233,6 +237,7 @@ function WorkflowStepper({
           step={step}
           index={index}
           copilotId={copilotId}
+          readOnly={readOnly}
         />
       ))}
     </div>

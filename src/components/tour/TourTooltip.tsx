@@ -76,7 +76,7 @@ export function TourTooltip({
       role="dialog"
       aria-modal="false"
       aria-label={copy.title}
-      className="fixed z-[80] w-[min(336px,calc(100vw-28px))] rounded-2xl bg-white px-[18px] pt-[17px] pb-[15px] shadow-[0_20px_48px_-18px_rgba(15,23,42,0.42),0_0_0_1px_rgba(15,23,42,0.08)] transition-[left,top] duration-300 ease-out motion-reduce:transition-none"
+      className="fixed z-[80] w-[min(336px,calc(100vw-28px))] rounded-2xl bg-surface px-[18px] pt-[17px] pb-[15px] shadow-[0_20px_48px_-18px_rgba(15,23,42,0.42),0_0_0_1px_rgba(15,23,42,0.08)] transition-[left,top] duration-300 ease-out motion-reduce:transition-none"
       style={{
         left: placement.left,
         top: placement.top,
@@ -85,7 +85,7 @@ export function TourTooltip({
       {arrowStyle && (
         <span
           aria-hidden
-          className="absolute h-[13px] w-[13px] rotate-45 bg-white"
+          className="absolute h-[13px] w-[13px] rotate-45 bg-surface"
           style={arrowStyle}
         />
       )}
@@ -94,7 +94,7 @@ export function TourTooltip({
         type="button"
         onClick={onClose}
         aria-label={ui.close}
-        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg"
       >
         <X size={15} />
       </button>
@@ -117,20 +117,20 @@ export function TourTooltip({
         </span>
       </div>
 
-      <h3 className="mb-1.5 text-[17px] font-bold leading-snug tracking-[-0.01em] text-slate-900">
+      <h3 className="mb-1.5 text-[17px] font-bold leading-snug tracking-[-0.01em] text-fg">
         {copy.title}
       </h3>
-      <p className="break-words text-[13.5px] leading-[1.55] text-slate-600">
+      <p className="break-words text-[13.5px] leading-[1.55] text-fg-2">
         {copy.body}
       </p>
 
-      <div className="mt-2.5 flex items-baseline gap-1.5 text-xs text-slate-500">
-        <span aria-hidden>→</span>
-        <span className="font-medium text-slate-700">{copy.anchor}</span>
+      <div className="mt-2.5 flex items-baseline gap-1.5 text-xs text-fg-muted">
+        <span aria-hidden>&#8217;+</span>
+        <span className="font-medium text-fg-subtle">{copy.anchor}</span>
       </div>
 
-      <div className="mt-3.5 flex items-center gap-2 border-t border-slate-100 pt-3">
-        <span className="mr-auto text-xs tabular-nums text-slate-400">
+      <div className="mt-3.5 flex items-center gap-2 border-t border-line pt-3">
+        <span className="mr-auto text-xs tabular-nums text-fg-faint">
           {ui.stepOf(sameScreenIndex + 1, sameScreenTotal)}
         </span>
 
@@ -138,7 +138,7 @@ export function TourTooltip({
           type="button"
           onClick={onBack}
           disabled={stepIndex <= 0}
-          className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium text-fg-2 transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
         >
           {ui.back}
         </button>

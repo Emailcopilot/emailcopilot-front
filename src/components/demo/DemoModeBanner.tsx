@@ -19,7 +19,7 @@ export function DemoModeBanner() {
     (pathname === "/dashboard" || pathname.startsWith("/dashboard/copilots"));
 
   return (
-    <div className="flex w-full items-center justify-between gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-amber-900 sm:px-6">
+    <div className="flex w-full items-center justify-between gap-3 border-b border-demo-border bg-demo-bg px-4 py-2.5 text-demo-text sm:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
         <FlaskConical size={16} className="shrink-0" />
         <p className="truncate text-xs font-medium sm:text-sm">
@@ -33,7 +33,7 @@ export function DemoModeBanner() {
           <button
             type="button"
             onClick={() => startTour({ mode: "essentials" })}
-            className="flex shrink-0 items-center gap-1.5 rounded-md border border-amber-300/80 bg-white/70 px-2.5 py-1 text-xs font-semibold text-amber-950 transition-colors hover:bg-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-md border border-demo-border/80 bg-surface/70 px-2.5 py-1 text-xs font-semibold text-demo-text-strong transition-colors hover:bg-surface"
           >
             <Compass size={14} />
             <span>{translations.ui.takeTour}</span>
@@ -42,7 +42,7 @@ export function DemoModeBanner() {
         <button
           type="button"
           onClick={() => clearDemoPending()}
-          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold transition-colors hover:bg-amber-100"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold transition-colors hover:bg-demo-hover"
         >
           <span className="hidden sm:inline">{t("Exit demo")}</span>
           <X size={15} />
