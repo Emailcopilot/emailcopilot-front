@@ -114,7 +114,11 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
     <div className="bg-surface border border-line rounded-lg px-3 py-2 shadow-md text-sm">
       <div className="font-semibold text-fg mb-1">{label}</div>
       {payload.map((p) => (
-        <div key={p.dataKey} style={{ color: p.stroke ?? p.color }}>
+        // A value of 0 is shown neutral (grey) instead of in the series colour.
+        <div
+          key={p.dataKey}
+          style={{ color: Number(p.value) === 0 ? "#9ca3af" : (p.stroke ?? p.color) }}
+        >
           {p.name}: {p.value}
         </div>
       ))}
