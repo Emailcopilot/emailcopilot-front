@@ -168,6 +168,9 @@ export const leadsApi = {
   }) => api.get("/leads", { params }),
 
   getById: (id: number) => api.get(`/leads/${id}`),
+  // GET /leads/export?format=csv|pdf&from=YYYY-MM-DD&to=YYYY-MM-DD (dates optional)
+  export: (params: { format: "csv" | "pdf"; from?: string; to?: string }) =>
+    api.get("/leads/export", { params, responseType: "blob", timeout: 120000 }),
   updateDoNotContact: (id: number, doNotContact: boolean) =>
     api.patch(`/leads/${id}`, { doNotContact }),
 };
