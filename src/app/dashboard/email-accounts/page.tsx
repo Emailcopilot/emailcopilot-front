@@ -61,6 +61,7 @@ export default function EmailProfilesPage() {
         title="Email Accounts"
         description="Manage the email accounts used for outreach."
         actionLabel="Add Email Account"
+        actionDemoExit
         onAction={() => {
           if (isDemo) {
             exitDemo();

@@ -141,6 +141,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     target: "tour-step3-saved",
     kind: "info",
     essential: true,
+    prepare: "saved-audiences-open",
   },
   {
     id: "step3-continue",
@@ -204,12 +205,21 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     essential: true,
   },
   {
+    id: "step4-toast",
+    screen: "step4",
+    wizardStep: 4,
+    target: "tour-step4-toast",
+    kind: "opt",
+    essential: false,
+  },
+  {
     id: "step4-saved",
     screen: "step4",
     wizardStep: 4,
     target: "tour-step4-saved",
     kind: "info",
     essential: true,
+    prepare: "saved-templates-open",
   },
   {
     id: "step4-continue",
@@ -254,7 +264,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     essential: false,
   },
   {
-    id: "step5-saved",
+    id: "step5-presets",
     screen: "step5",
     wizardStep: 5,
     target: "tour-step5-saved",
@@ -304,6 +314,87 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     kind: "info",
     essential: true,
     onlyWhenLiveEdit: true,
+  },
+
+  // AFTER THE COPILOT — Dashboard results (KPIs, chart, cards, quick start)
+  {
+    id: "dash-sent",
+    screen: "dashboard",
+    target: "tour-dash-emails-sent",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "dash-replies",
+    screen: "dashboard",
+    target: "tour-dash-replies",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-reply-rate",
+    screen: "dashboard",
+    target: "tour-dash-reply-rate",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-copilots-kpi",
+    screen: "dashboard",
+    target: "tour-dash-copilots",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-performance",
+    screen: "dashboard",
+    target: "tour-dash-performance",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "dash-copilots-card",
+    screen: "dashboard",
+    target: "tour-dash-copilots-card",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-departure-card",
+    screen: "dashboard",
+    target: "tour-dash-departure-card",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-quick-start",
+    screen: "dashboard",
+    target: "tour-dash-quickstart",
+    kind: "info",
+    essential: true,
+  },
+
+  // AFTER THE RESULTS — Departure (who was actually contacted)
+  {
+    id: "dep-table",
+    screen: "departure",
+    target: "tour-dep-table",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "dep-actions",
+    screen: "departure",
+    target: "tour-dep-actions-menu",
+    kind: "opt",
+    essential: true,
+  },
+  {
+    id: "dep-replies",
+    screen: "departure",
+    target: "tour-dep-replies",
+    kind: "info",
+    essential: true,
   },
 ];
 

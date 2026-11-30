@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { sortCopilotsArchivedLast } from "@/lib/sort-copilots";
 import type { Copilot } from "@/components/layout/features/copilots/CopilotTable";
+import type { CopilotData } from "@/store/copilotStore";
 
 export default function CopilotsCard({
   copilots: demoCopilots,
@@ -20,7 +21,7 @@ export default function CopilotsCard({
   const visibleCopilots = sortCopilotsArchivedLast(copilots).slice(0, 3);
 
   return (
-    <div className="bg-surface border border-line rounded-lg p-5  w-full ">
+    <div data-tour="tour-dash-copilots-card" className="bg-surface border border-line rounded-lg p-5  w-full ">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold text-fg">Copilots</h2>
         {copilots.length > 0 && (

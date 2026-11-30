@@ -195,6 +195,7 @@ export default function CopilotsPage() {
         description="Manage your automated outreach campaigns."
         actionLabel="Create New Copilot"
         actionDataTour="copilots-create"
+        actionDemoExit
         secondaryAction={<TourTriggerButton fromBeginning />}
         onAction={handleCreate}
       />

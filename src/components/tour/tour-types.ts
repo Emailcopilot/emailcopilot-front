@@ -1,11 +1,13 @@
-export type TourLocale = "en" | "nl" | "de" | "fr" | "es";
+export type TourLocale = "en" | "fr";
 
 export type TourMode = "essentials" | "full";
 
 export type TourKind = "req" | "opt" | "info";
 
 export type TourScreen =
+  | "dashboard"
   | "copilots"
+  | "departure"
   | "step1"
   | "step2"
   | "step3"
@@ -18,9 +20,22 @@ export type TourWizardStep = 1 | 2 | 3 | 4 | 5 | 6;
 export type TourPrepareAction =
   | "template-tabs-steps"
   | "template-tabs-variables"
-  | "schedule-list-open";
+  | "schedule-list-open"
+  | "saved-audiences-open"
+  | "saved-templates-open";
 
 export type TourStepId =
+  | "dash-sent"
+  | "dash-replies"
+  | "dash-reply-rate"
+  | "dash-copilots-kpi"
+  | "dash-performance"
+  | "dash-copilots-card"
+  | "dash-departure-card"
+  | "dash-quick-start"
+  | "dep-table"
+  | "dep-actions"
+  | "dep-replies"
   | "copilots-create"
   | "copilots-workflow"
   | "step1-name"
@@ -30,8 +45,8 @@ export type TourStepId =
   | "step1-continue"
   | "step2-oauth"
   | "step2-smtp"
-  | "step2-saved"
   | "step2-why"
+  | "step2-saved"
   | "step2-continue"
   | "step3-industry"
   | "step3-country"
@@ -45,13 +60,14 @@ export type TourStepId =
   | "step4-body"
   | "step4-variables"
   | "step4-test"
+  | "step4-toast"
   | "step4-saved"
   | "step4-continue"
   | "step5-name"
   | "step5-limit"
   | "step5-days"
   | "step5-hours"
-  | "step5-saved"
+  | "step5-presets"
   | "step5-volume"
   | "step5-continue"
   | "step6-review"
@@ -86,6 +102,8 @@ export interface TourLocaleUi {
   close: string;
   stepOf: (current: number, total: number) => string;
   beforeStart: string;
+  results: string;
+  after: string;
   wizardStep: (step: number) => string;
   kinds: Record<TourKind, string>;
   legend: Record<TourKind, string>;

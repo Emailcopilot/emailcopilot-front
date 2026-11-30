@@ -31,6 +31,7 @@ import { useI18n } from "@/lib/i18n";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 import { getDemoTemplateById } from "@/lib/demo/demo-data";
 import { useTour } from "@/components/tour";
+import { useTourTypewriter } from "@/components/tour/useTourTypewriter";
 
 const initialEmailBody = `
 <p>Hi,</p>
@@ -237,6 +238,37 @@ export default function EmailTemplateStep() {
         console.error("Failed to load linked template:", err);
       });
   }, [editor, copilotData.templateId, isDemo]);
+
+  // Tour typewriter: writes the demo template's name/subject/body in as the
+  // tour reaches each field (same effect as the HTML tour's typeInto).
+  const demoTemplateFill = isDemo
+    ? getDemoTemplateById(copilotData.templateId ?? -501)
+    : null;
+  useTourTypewriter(
+    demoTemplateFill
+      ? [
+          {
+            stepId: "step4-name",
+            value: demoTemplateFill.name ?? "",
+            getValue: () => templateName,
+            setValue: setTemplateName,
+          },
+          {
+            stepId: "step4-subject",
+            value: demoTemplateFill.subject ?? "",
+            getValue: () => subjectInput,
+            setValue: setSubjectInput,
+          },
+          {
+            stepId: "step4-body",
+            value: demoTemplateFill.body ?? "",
+            getValue: () => editor?.getHTML() ?? "",
+            setValue: (v) => editor?.commands.setContent(toEditorContent(v)),
+          },
+        ]
+      : [],
+    isDemo && !!demoTemplateFill && !!editor,
+  );
 
   const insertVariable = (variableName: string) => {
     if (lastFocusedField === "body") {
@@ -885,6 +917,7 @@ export default function EmailTemplateStep() {
         onSearchChange={setTemplateSearch}
         searchPlaceholder="Search by name or subject…"
         noMatches={templates.length > 0 && filteredTemplates.length === 0}
+        openOnPrepare="saved-templates-open"
       >
         <div data-tour="tour-step4-saved" className="max-h-[70vh] overflow-y-auto">
           {/* Loading */}

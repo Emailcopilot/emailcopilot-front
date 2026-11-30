@@ -48,7 +48,7 @@ export default function QuickStart() {
   const { isDemo, exitDemo } = useDemoMode();
 
   return (
-    <div className="bg-surface border border-line-subtle rounded-lg p-5  w-full col-span-1 lg:col-span-2 xl:col-span-1 ">
+    <div data-tour="tour-dash-quickstart" className="bg-surface border border-line-subtle rounded-lg p-5  w-full col-span-1 lg:col-span-2 xl:col-span-1 ">
       <h2 className="text-lg font-bold text-fg mb-3">{t("Quick start")}</h2>
 
       <ul className="">
@@ -56,6 +56,7 @@ export default function QuickStart() {
           <li key={label}>
             <Link
               href={href}
+              data-demo-exit="true"
               onClick={(event) => {
                 if (!isDemo) return;
                 event.preventDefault();

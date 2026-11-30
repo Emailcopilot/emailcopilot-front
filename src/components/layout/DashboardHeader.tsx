@@ -14,6 +14,8 @@ interface DashboardHeaderProps {
   actionIcon?: LucideIcon;
   actionVariant?: "primary" | "outline";
   actionDataTour?: string;
+  /** Marks the action as a real creation button: clicking it leaves demo mode. */
+  actionDemoExit?: boolean;
   secondaryAction?: ReactNode;
   onAction?: () => void;
   showAction?: boolean;
@@ -29,6 +31,7 @@ export default function DashboardHeader({
   actionIcon: ActionIcon = Plus,
   actionVariant = "primary",
   actionDataTour,
+  actionDemoExit = false,
   secondaryAction,
 
   onAction,
@@ -74,6 +77,7 @@ export default function DashboardHeader({
                 href={actionHref}
                 onClick={onAction}
                 data-tour={actionDataTour}
+                data-demo-exit={actionDemoExit ? "true" : undefined}
                 className={actionClassName}
               >
                 {actionContent}
@@ -82,6 +86,7 @@ export default function DashboardHeader({
               <button
                 onClick={onAction}
                 data-tour={actionDataTour}
+                data-demo-exit={actionDemoExit ? "true" : undefined}
                 className={actionClassName}
               >
                 {actionContent}

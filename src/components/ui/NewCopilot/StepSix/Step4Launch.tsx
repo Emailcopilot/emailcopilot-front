@@ -552,17 +552,18 @@ export default function Step4Launch({
           <ArrowLeft size={15} /> {t("Back")}
         </button>
 
-        <div
-          data-tour="tour-step6-actions"
-          className="flex items-center gap-2 flex-wrap ml-auto"
-        >
-          <button
-            type="button"
-            onClick={(event) => { if (event.detail <= 1) void sendTestEmail(); }}
-            disabled={sendingTestEmail}
-            title={t("Send a test email to your connected account")}
-            className="flex items-center gap-2 px-4 py-2.5 border border-line-strong rounded-lg text-sm font-medium text-fg-soft hover:bg-subtle disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
+<div
+           data-tour="tour-step6-actions"
+           className="flex items-center gap-2 flex-wrap ml-auto"
+         >
+           <button
+             type="button"
+             onClick={(event) => { if (event.detail <= 1) void sendTestEmail(); }}
+             disabled={sendingTestEmail}
+             title={t("Test emails go only to your connected inbox, never to prospects")}
+             className="flex items-center gap-2 px-4 py-2.5 border border-line-strong rounded-lg text-sm font-medium text-fg-soft hover:bg-subtle disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+             data-tour="tour-step6-test-email"
+           >
             <Mail size={14} />{" "}
             {sendingTestEmail ? t("Sending...") : t("Send test email")}
           </button>
@@ -590,12 +591,14 @@ export default function Step4Launch({
               </>
             )}
           </button>
-          <span className="group/tip relative inline-flex">
-            <button
-              onClick={handleLaunch}
-              disabled={launching || loadingTakeoff || loadingTestStatus || !readyAll}
-              className="flex items-center gap-2 px-6 py-2.5 btn-cta border border-transparent text-white rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+<span className="group/tip relative inline-flex">
+             <button
+               onClick={handleLaunch}
+               disabled={launching || loadingTakeoff || loadingTestStatus || !readyAll}
+               title={t("Test mode: emails go only to your inbox until you launch")}
+               className="flex items-center gap-2 px-6 py-2.5 btn-cta border border-transparent text-white rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+               data-tour="tour-step6-launch"
+             >
               <Rocket size={15} />{" "}
               {launching
                 ? isRelaunch

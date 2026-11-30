@@ -29,7 +29,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
-
 # env files (can opt-in for committing if needed)
 .env*
 
@@ -53,5 +52,5 @@ AGENTS.md
 
 # repository-local Codex skills and handoffs
 /.agents/
-
+TOUR_RESTORATION_PLAN.md
 certificates

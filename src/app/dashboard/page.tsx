@@ -46,7 +46,7 @@ export default function OverviewPage() {
   const { t, locale } = useI18n();
 
   const [period, setPeriod] = useState<DateRange>("Last 7 days");
-  const { withFailures, totalFailed } = useSendFailures(copilots);
+  const { withFailures, totalFailed } = useSendFailures(isDemo ? [] : copilots);
   const [displayUsername, setDisplayUsername] = useState("");
 
   useEffect(() => {
@@ -156,6 +156,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: Send,
       footnote: live ? undefined : t("All time"),
+      dataTour: "tour-dash-emails-sent",
     },
     {
       label: "Replies",
@@ -164,6 +165,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: BarChart3,
       comingSoon: !live && !isDemo,
+      dataTour: "tour-dash-replies",
     },
     {
       label: "Reply Rate",
@@ -172,6 +174,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: Users,
       comingSoon: !live && !isDemo,
+      dataTour: "tour-dash-reply-rate",
     },
     {
       label: "Copilots",
@@ -179,6 +182,7 @@ export default function OverviewPage() {
       change: 0,
       comparisonLabel,
       icon: Bot,
+      dataTour: "tour-dash-copilots",
     },
   ];
 
@@ -193,6 +197,7 @@ export default function OverviewPage() {
         description={`Here's what's happening with your outreach today`}
         actionLabel="Create New Copilot"
         actionDataTour="copilots-create"
+        actionDemoExit
         secondaryAction={<TourTriggerButton fromBeginning />}
         onAction={() => {
           if (isDemo) {
@@ -216,6 +221,7 @@ export default function OverviewPage() {
             comparisonLabel={s.comparisonLabel}
             comingSoon={"comingSoon" in s && s.comingSoon}
             footnote={"footnote" in s ? s.footnote : undefined}
+            dataTour={"dataTour" in s ? s.dataTour : undefined}
           />
         ))}
       </div>

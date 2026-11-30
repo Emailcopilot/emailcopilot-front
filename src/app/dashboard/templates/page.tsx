@@ -174,6 +174,7 @@ export default function TemplatesPage() {
         title="Email Templates"
         description="Create and manage reusable email templates for your campaigns."
         actionLabel="Create New Email Template"
+        actionDemoExit
         onAction={openCreate}
       />
 

@@ -193,6 +193,7 @@ export default function PerformanceChart({
       <div
         className="bg-subtle border mb-8 border-line rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full"
         title={t("This metric isn't live yet")}
+        data-tour="tour-dash-performance"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-2">
           <h2 className="text-base font-semibold text-fg-subtle flex-1">
@@ -210,7 +211,10 @@ export default function PerformanceChart({
   }
 
   return (
-    <div className="bg-surface border mb-8 border-line rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full">
+    <div
+      className="bg-surface border mb-8 border-line rounded-xl px-4 sm:px-6 py-5 font-sans w-full max-w-full"
+      data-tour="tour-dash-performance"
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-2">
         <h2 className="text-base font-semibold text-fg flex-1">
           {t("Performance")}

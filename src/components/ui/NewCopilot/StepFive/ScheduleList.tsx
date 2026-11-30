@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import FlightScheduleCard from "@/components/ui/flightSchedule/FlightScheduleCard";
 import type { Schedule } from "@/components/ui/flightSchedule/FlightScheduleCard";
@@ -39,7 +39,7 @@ function ScheduleList({
       ) : schedules.length === 0 ? (
         <div className="text-center text-fg-muted text-sm">
           {t(
-            "No flight schedules available yet — use the form above to create one.",
+            "No flight schedules available yet ΓÇö use the form above to create one.",
           )}
         </div>
       ) : (

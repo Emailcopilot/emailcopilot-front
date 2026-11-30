@@ -6,12 +6,17 @@ import { Ban, MailCheck, Printer, Trash2, MoreVertical, X } from "lucide-react";
 import { toast } from "sonner";
 import { leadsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { isDemoMutationBlocked } from "@/lib/demo/demo-storage";
 import type { Lead } from "@/lib/types";
 
 interface LeadMenuProps {
   lead: Lead;
   onDeleted: (id: number) => void;
   onSuppressionChange: (id: number, suppressed: boolean) => void;
+  /** Tour: keep the menu open while the "actions" step is active. */
+  forceOpen?: boolean;
+  /** Tour: anchor key placed on the open menu panel. */
+  dataTour?: string;
 }
 
 // "Delete" hides a lead from the overview only (the back-end keeps it, so
@@ -82,39 +87,66 @@ export default function LeadMenu({
   lead,
   onDeleted,
   onSuppressionChange,
+  forceOpen = false,
+  dataTour,
 }: LeadMenuProps) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = forceOpen || internalOpen;
   const ref = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [positioned, setPositioned] = useState(false);
+
+  // Glue the panel to its trigger on open and keep it there while the page
+  // scrolls. A hidden trigger (the off-screen mobile/desktop twin) yields a
+  // zero rect, so `positioned` stays false and no panel is portalled.
+  useEffect(() => {
+    if (!open) {
+      setPositioned(false);
+      return;
+    }
+    const update = () => {
+      const rect = ref.current?.getBoundingClientRect();
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+      setPosition({ top: rect.bottom + 4, left: rect.right - 176 });
+      setPositioned(true);
+    };
+    update();
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+  }, [open]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       const clickedButton = ref.current?.contains(e.target as Node);
       const clickedMenu = menuRef.current?.contains(e.target as Node);
       if (!clickedButton && !clickedMenu) {
-        setOpen(false);
+        setInternalOpen(false);
       }
     }
     if (open) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open ]);
+  }, [open]);
 
   function handleToggle() {
-    if (!open && ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setPosition({
-        top: rect.bottom + 4,
-        left: rect.right - 176,
-      });
-    }
-    setOpen(!open);
+    setInternalOpen(!open);
+  }
+
+  function blockDemoAction() {
+    if (!isDemoMutationBlocked()) return false;
+    toast.error(t("Demo mode is read only. Create your own item to start."));
+    return true;
   }
 
   async function handleNeverEmailAgain() {
+    if (blockDemoAction()) return;
     try {
       await leadsApi.updateDoNotContact(lead.id, true);
       onSuppressionChange(lead.id, true);
@@ -126,11 +158,12 @@ export default function LeadMenu({
     } catch {
       toast.error(t("Failed to update lead."));
     } finally {
-      setOpen(false);
+      setInternalOpen(false);
     }
   }
 
   async function handleEmailAgain() {
+    if (blockDemoAction()) return;
     try {
       await leadsApi.updateDoNotContact(lead.id, false);
       onSuppressionChange(lead.id, false);
@@ -138,17 +171,18 @@ export default function LeadMenu({
     } catch {
       toast.error(t("Failed to update lead."));
     } finally {
-      setOpen(false);
+      setInternalOpen(false);
     }
   }
 
   function handleExport() {
     exportLeadCsv(lead);
     toast.success(t("Lead exported as CSV."));
-    setOpen(false);
+    setInternalOpen(false);
   }
 
   function handleDelete() {
+    if (blockDemoAction()) return;
     if (
       !confirm(t("Remove {email} from your overview?", { email: lead.email }))
     )
@@ -156,7 +190,7 @@ export default function LeadMenu({
     hideLead(lead.id);
     onDeleted(lead.id);
     toast.success(t("Lead removed from the overview."));
-    setOpen(false);
+    setInternalOpen(false);
   }
 
   return (
@@ -168,14 +202,16 @@ export default function LeadMenu({
         aria-label={t("Lead actions")}
         className="text-fg-faint transition-colors hover:text-fg-muted"
       >
-        {open ? <X size={18} /> : <MoreVertical size={18} />}
+        {open && !forceOpen ? <X size={18} /> : <MoreVertical size={18} />}
       </button>
 
       {open &&
+        positioned &&
         createPortal(
           <div
             ref={menuRef}
             role="menu"
+            data-tour={dataTour}
             className="fixed w-44 bg-surface border border-line rounded-xl shadow-lg z-[9999] py-1 overflow-hidden"
             style={{ top: position.top, left: position.left }}
           >

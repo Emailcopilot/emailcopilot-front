@@ -37,6 +37,7 @@ import { useI18n } from "@/lib/i18n";
 import { clearDemoPending } from "@/lib/demo/demo-storage";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 import { TourTriggerButton } from "@/components/tour";
+import { useTourTypewriter } from "@/components/tour/useTourTypewriter";
 import {
   getDemoCopilotById,
   isDemoCopilotId,
@@ -63,6 +64,8 @@ function NewCopilotPageContent() {
     setEditingLive,
     relaunchRequested,
     clearRelaunchRequest,
+    updateCopilotData,
+    updateFlightSchedule,
   } = useCopilotStore();
 
   const [launching, setLaunching] = useState(false);
@@ -86,6 +89,44 @@ function NewCopilotPageContent() {
     document.getElementById("dashboard-main")?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [currentStep]);
+
+  // Tour typewriter: writes the demo copilot's fields in as the tour reaches
+  // each step (the React port of the HTML tour's typeInto/applyFills).
+  const demoFillData = (() => {
+    const c = getDemoCopilotById(draftId ?? -101);
+    return c ? toDemoCopilotStoreData(c) : null;
+  })();
+  useTourTypewriter(
+    demoFillData
+      ? [
+          {
+            stepId: "step1-name",
+            value: demoFillData.name ?? "",
+            getValue: () => copilotData.name,
+            setValue: (v) => updateCopilotData({ name: v }),
+          },
+          {
+            stepId: "step1-desc",
+            value: demoFillData.description ?? "",
+            getValue: () => copilotData.description,
+            setValue: (v) => updateCopilotData({ description: v }),
+          },
+          {
+            stepId: "step1-goal",
+            value: demoFillData.goal ?? "",
+            getValue: () => copilotData.goal,
+            setValue: (v) => updateCopilotData({ goal: v }),
+          },
+          {
+            stepId: "step5-name",
+            value: demoFillData.flightSchedule.name,
+            getValue: () => copilotData.flightSchedule.name,
+            setValue: (v) => updateFlightSchedule({ name: v }),
+          },
+        ]
+      : [],
+    isDemo,
+  );
 
   // Define steps with their respective components and sidebar content
   const STEPS = [
@@ -170,7 +211,16 @@ function NewCopilotPageContent() {
         setEditingLive(
           demoCopilot.status === "active" || demoCopilot.status === "running",
         );
-        loadCopilot(toDemoCopilotStoreData(demoCopilot), id, "edit");
+        const storeData = toDemoCopilotStoreData(demoCopilot);
+        loadCopilot(
+          // Tour entry (?step=) starts the text fields empty so the typewriter
+          // can write them in as the tour reaches each field.
+          requestedStep
+            ? { ...storeData, name: "", description: "", goal: "" }
+            : storeData,
+          id,
+          "edit",
+        );
         setDraftId(id);
         if (requestedStep) {
           setStep(requestedStep);

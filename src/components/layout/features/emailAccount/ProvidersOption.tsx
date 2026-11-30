@@ -100,12 +100,7 @@ function ProvidersOption({
         </div>
 
         {/* Provider tiles: pick one, then read what it means and continue below */}
-        <div
-          data-tour="tour-step2-oauth"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-3"
-          role="radiogroup"
-          aria-label={t("Email provider")}
-        >
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("Email provider")}>
           {PROVIDERS.map((p) => {
             const active = current === p.id;
             return (
@@ -124,6 +119,7 @@ function ProvidersOption({
                     ? "border-primary bg-primary-light ring-1 ring-primary"
                     : "border-line hover:border-primary hover:bg-primary-light"
                 }`}
+                data-tour={p.id === "gmail" || p.id === "outlook" ? "tour-step2-oauth" : "tour-step2-smtp"}
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface">
                   {p.id === "other" ? (

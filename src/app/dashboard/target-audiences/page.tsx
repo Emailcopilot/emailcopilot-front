@@ -140,6 +140,7 @@ export default function ScrapeProfilesPage() {
         description="Define who you want to reach with your copilot."
         actionLabel="Create New Target Audience"
         mobileActionLabel="Add"
+        actionDemoExit
         onAction={openCreate}
       />
 
