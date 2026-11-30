@@ -33,6 +33,8 @@ export type SchedulePayload = Omit<Schedule, "id">;
 
 interface FlightScheduleFormModalProps {
   schedule: Schedule | null;
+  /** Timezone for a new schedule (the user's last chosen one). */
+  defaultTimezone?: string;
   onClose: () => void;
   onSave: (data: SchedulePayload) => Promise<void>;
 }
@@ -41,6 +43,7 @@ interface FlightScheduleFormModalProps {
 
 export default function FlightScheduleFormModal({
   schedule,
+  defaultTimezone,
   onClose,
   onSave,
 }: FlightScheduleFormModalProps) {
@@ -67,7 +70,7 @@ export default function FlightScheduleFormModal({
     schedule?.sendingHoursActive ?? false,
   );
   const [timezone, setTimezone] = useState(
-    schedule?.timezone || getBrowserTimeZone(),
+    schedule?.timezone || defaultTimezone || getBrowserTimeZone(),
   );
 
   const [saving, setSaving] = useState(false);
