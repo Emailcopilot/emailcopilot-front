@@ -104,6 +104,52 @@ const nl: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots konden niet worden gearchiveerd. Probeer het opnieuw.",
   "Loading...": "Laden...",
+  "Back to Overview":
+    "Terug naar Overzicht",
+  "Companies queued":
+    "Bedrijven in de wachtrij",
+  "Copilot launched":
+    "Copilot gelanceerd",
+  "Go to Copilots":
+    "Naar Copilots",
+  "Replies land in your own inbox":
+    "Reacties komen in je eigen inbox",
+  "Searching…":
+    "Zoeken…",
+  "Sending pace":
+    "Verzendtempo",
+  "Status":
+    "Status",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "De copilot staat klaar en begint met versturen zodra je tegoed wordt vernieuwd of je je abonnement upgradet.",
+  "View Departure":
+    "Bekijk Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Je kunt deze copilot altijd pauzeren, bewerken of stoppen via Copilots. Niets ligt vast.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Je copilot is live. Je kunt hem volgen via Copilots en Departure.",
+  "Your monthly email allowance is used up":
+    "Je maandelijkse e-mailtegoed is op",
+  "at any time of day":
+    "op elk moment van de dag",
+  "between {start} and {end}":
+    "tussen {start} en {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "is nu live. De eerste e-mails gaan {when} weg vanaf {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "is nu live. De eerste e-mails gaan {when} weg, {pace}, {window}.",
+  "on {date}":
+    "op {date}",
+  "today":
+    "vandaag",
+  "tomorrow":
+    "morgen",
+  "without a daily limit":
+    "zonder daglimiet",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. De copilot begint het gesprek; antwoorden doe je zelf.",
+  "{n} a day":
+    "{n} per dag",
   "Export leads": "Leads exporteren",
   "All leads of all copilots, optionally within a date range.": "Alle leads van alle copilots, eventueel binnen een periode.",
   "This month": "Deze maand",
@@ -1130,6 +1176,52 @@ const de: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} Copilots konnten nicht archiviert werden. Bitte versuche es erneut.",
   "Loading...": "Wird geladen...",
+  "Back to Overview":
+    "Zurück zur Übersicht",
+  "Companies queued":
+    "Unternehmen in der Warteschlange",
+  "Copilot launched":
+    "Copilot gestartet",
+  "Go to Copilots":
+    "Zu den Copilots",
+  "Replies land in your own inbox":
+    "Antworten landen in deinem eigenen Posteingang",
+  "Searching…":
+    "Suche läuft…",
+  "Sending pace":
+    "Versandtempo",
+  "Status":
+    "Status",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "Der Copilot ist bereit und beginnt mit dem Versand, sobald dein Kontingent erneuert wird oder du deinen Tarif upgradest.",
+  "View Departure":
+    "Departure ansehen",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Du kannst diesen Copilot jederzeit unter Copilots pausieren, bearbeiten oder stoppen. Nichts ist festgelegt.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Dein Copilot ist live. Du kannst ihn unter Copilots und Departure verfolgen.",
+  "Your monthly email allowance is used up":
+    "Dein monatliches E-Mail-Kontingent ist aufgebraucht",
+  "at any time of day":
+    "zu jeder Tageszeit",
+  "between {start} and {end}":
+    "zwischen {start} und {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "ist jetzt live. Die ersten E-Mails gehen {when} von {email} raus, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "ist jetzt live. Die ersten E-Mails gehen {when} raus, {pace}, {window}.",
+  "on {date}":
+    "am {date}",
+  "today":
+    "heute",
+  "tomorrow":
+    "morgen",
+  "without a daily limit":
+    "ohne Tageslimit",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. Der Copilot beginnt das Gespräch; antworten musst du selbst.",
+  "{n} a day":
+    "{n} pro Tag",
   "Export leads": "Leads exportieren",
   "All leads of all copilots, optionally within a date range.": "Alle Leads aller Copilots, optional in einem Zeitraum.",
   "This month": "Dieser Monat",
@@ -2174,6 +2266,50 @@ const fr: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots n'ont pas pu être archivés. Veuillez réessayer.",
   "Loading...": "Chargement...",
+  "Back to Overview":
+    "Retour à l’aperçu",
+  "Companies queued":
+    "Entreprises en attente",
+  "Copilot launched":
+    "Copilot lancé",
+  "Go to Copilots":
+    "Aller aux Copilots",
+  "Replies land in your own inbox":
+    "Les réponses arrivent dans votre propre boîte",
+  "Searching…":
+    "Recherche…",
+  "Sending pace":
+    "Rythme d’envoi",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "Le copilot est prêt et commencera à envoyer dès que votre quota sera renouvelé ou que vous changerez d’offre.",
+  "View Departure":
+    "Voir Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Vous pouvez mettre en pause, modifier ou arrêter ce copilot à tout moment depuis Copilots. Rien n’est figé.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Votre copilot est en ligne. Vous pouvez le suivre depuis Copilots et Departure.",
+  "Your monthly email allowance is used up":
+    "Votre quota mensuel d’e-mails est épuisé",
+  "at any time of day":
+    "à toute heure de la journée",
+  "between {start} and {end}":
+    "entre {start} et {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "est maintenant en ligne. Les premiers e-mails partent {when} depuis {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "est maintenant en ligne. Les premiers e-mails partent {when}, {pace}, {window}.",
+  "on {date}":
+    "le {date}",
+  "today":
+    "aujourd’hui",
+  "tomorrow":
+    "demain",
+  "without a daily limit":
+    "sans limite quotidienne",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. Le copilot lance la conversation ; c’est à vous de répondre.",
+  "{n} a day":
+    "{n} par jour",
   "Export leads": "Exporter les leads",
   "All leads of all copilots, optionally within a date range.": "Tous les leads de tous les copilots, éventuellement sur une période.",
   "This month": "Ce mois-ci",
@@ -3215,6 +3351,50 @@ const es: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "No se pudieron archivar {count} copilots. Inténtalo de nuevo.",
   "Loading...": "Cargando...",
+  "Back to Overview":
+    "Volver al resumen",
+  "Companies queued":
+    "Empresas en cola",
+  "Copilot launched":
+    "Copilot lanzado",
+  "Go to Copilots":
+    "Ir a Copilots",
+  "Replies land in your own inbox":
+    "Las respuestas llegan a tu propia bandeja",
+  "Searching…":
+    "Buscando…",
+  "Sending pace":
+    "Ritmo de envío",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "El copilot está listo y empezará a enviar en cuanto se renueve tu cuota o mejores tu plan.",
+  "View Departure":
+    "Ver Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Puedes pausar, editar o detener este copilot en cualquier momento desde Copilots. Nada queda fijo.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Tu copilot está activo. Puedes seguirlo desde Copilots y Departure.",
+  "Your monthly email allowance is used up":
+    "Has agotado tu cuota mensual de correos",
+  "at any time of day":
+    "a cualquier hora del día",
+  "between {start} and {end}":
+    "entre {start} y {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "ya está activo. Los primeros correos salen {when} desde {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "ya está activo. Los primeros correos salen {when}, {pace}, {window}.",
+  "on {date}":
+    "el {date}",
+  "today":
+    "hoy",
+  "tomorrow":
+    "mañana",
+  "without a daily limit":
+    "sin límite diario",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. El copilot inicia la conversación; responder te toca a ti.",
+  "{n} a day":
+    "{n} al día",
   "Export leads": "Exportar leads",
   "All leads of all copilots, optionally within a date range.": "Todos los leads de todos los copilots, opcionalmente en un rango de fechas.",
   "This month": "Este mes",
