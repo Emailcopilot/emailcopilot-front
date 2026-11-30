@@ -7,6 +7,7 @@ export type TourKind = "req" | "opt" | "info";
 export type TourScreen =
   | "dashboard"
   | "copilots"
+  | "launched"
   | "departure"
   | "step1"
   | "step2"
@@ -33,6 +34,9 @@ export type TourStepId =
   | "dash-copilots-card"
   | "dash-departure-card"
   | "dash-quick-start"
+  | "launched-summary"
+  | "launched-stats"
+  | "launched-departure-btn"
   | "dep-table"
   | "dep-actions"
   | "dep-replies"

@@ -316,6 +316,29 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     onlyWhenLiveEdit: true,
   },
 
+  // LAUNCH CONFIRMATION — Copilot Launched Page
+  {
+    id: "launched-summary",
+    screen: "launched",
+    target: "tour-launched-summary",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "launched-stats",
+    screen: "launched",
+    target: "tour-launched-stats",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "launched-departure-btn",
+    screen: "launched",
+    target: "tour-launched-departure-btn",
+    kind: "req",
+    essential: true,
+  },
+
   // AFTER THE COPILOT — Dashboard results (KPIs, chart, cards, quick start)
   {
     id: "dash-sent",
