@@ -253,6 +253,21 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
         body: "Opening an active or running copilot pauses sending while you edit so half-finished changes never go out. Click Re-launch Copilot when ready to fly again.",
         anchor: "Editing pauses this copilot until you launch it again.",
       },
+      "launched-summary": {
+        title: "Your copilot is live",
+        body: "Congratulations! Your copilot has taken off. Here you can see a summary of when first emails leave and which mailbox will send them.",
+        anchor: "Copilot launched",
+      },
+      "launched-stats": {
+        title: "Launch parameters at a glance",
+        body: "Review status, queued target companies, daily send pace, and active sending days for this copilot.",
+        anchor: "Launch metrics",
+      },
+      "launched-departure-btn": {
+        title: "Follow every sent email",
+        body: "Click View Departure to see real-time delivery, contacts, and response logs for this copilot.",
+        anchor: "View Departure",
+      },
       "dep-table": {
         title: "Who got what, and when",
         body: "This is where you come to see who has been contacted. Sent means it left, New is still queued, Failed means it did not go through, and Excluded means you set that company aside yourself.",
@@ -522,6 +537,21 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
         title: "Modifier arrête les envois",
         body: "Ouvrir un copilot actif le met automatiquement en pause pendant l'édition. Cliquez sur Relancer le copilot quand vos changements sont prêts.",
         anchor: "La modification met ce copilot en pause jusqu'à ce que vous le relanciez.",
+      },
+      "launched-summary": {
+        title: "Votre copilot est lancé",
+        body: "Félicitations ! Votre copilot a décollé. Retrouvez ici le résumé du premier envoi et de la boîte d'expédition.",
+        anchor: "Copilot lancé",
+      },
+      "launched-stats": {
+        title: "Paramètres de lancement",
+        body: "Vérifiez en un coup d'œil le statut, les entreprises en file d'attente, la cadence quotidienne et les jours d'activité.",
+        anchor: "Métrique de lancement",
+      },
+      "launched-departure-btn": {
+        title: "Suivez chaque e-mail envoyé",
+        body: "Cliquez sur Voir Departure pour suivre en temps réel les envois, contacts et réponses de ce copilot.",
+        anchor: "Voir Departure",
       },
       "dep-table": {
         title: "Qui a reçu quoi, et quand",

@@ -41,19 +41,19 @@ export default function SavedListSection({
 }: SavedListSectionProps) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const [openedByTour, setOpenedByTour] = useState(false);
   const { prepareAction } = useTour();
-  const openedByTourRef = useRef(false);
 
   useEffect(() => {
     if (!openOnPrepare) return;
     if (prepareAction === openOnPrepare) {
       setOpen(true);
-      openedByTourRef.current = true;
-    } else if (openedByTourRef.current) {
+      setOpenedByTour(true);
+    } else if (openedByTour) {
       setOpen(false);
-      openedByTourRef.current = false;
+      setOpenedByTour(false);
     }
-  }, [openOnPrepare, prepareAction]);
+  }, [openOnPrepare, prepareAction, openedByTour]);
 
   return (
     <div className="pt-8 pb-4">
@@ -93,7 +93,7 @@ export default function SavedListSection({
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
               />
               <input
-                autoFocus
+                autoFocus={!openedByTour}
                 className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-line-strong focus:ring-2 focus:ring-line-subtle"
                 placeholder={t(searchPlaceholder)}
                 value={search}

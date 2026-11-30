@@ -154,6 +154,16 @@ export function TourProvider({ children }: { children: ReactNode }) {
         }
         return;
       }
+      if (step.screen === "launched") {
+        if (!pathname.startsWith("/dashboard/copilots/launched")) {
+          router.push(
+            demoActive
+              ? "/dashboard/copilots/launched?id=-101&demo=true"
+              : "/dashboard/copilots/launched?id=-101",
+          );
+        }
+        return;
+      }
       if (step.screen === "departure") {
         if (pathname !== "/dashboard/departure") {
           router.push(

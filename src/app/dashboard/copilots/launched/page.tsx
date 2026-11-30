@@ -133,6 +133,25 @@ function LaunchedContent() {
   }, []);
 
   useEffect(() => {
+    if (params.get("demo") === "true" || id === -101) {
+      setCopilot({
+        id: -101,
+        name: "Enterprise Saas Outreach Demo",
+        status: "active",
+        emailAccount: { email: "alex.growth@acme-corp.com" },
+        targetAudience: { resultsCount: 450 },
+        flightSchedule: {
+          sendLimit: 30,
+          sendLimitActive: true,
+          activeDays: [1, 2, 3, 4, 5],
+          sendingHours: { start: "09:00", end: "17:00" },
+          sendingHoursActive: true,
+          timezone: "UTC",
+        },
+      });
+      setQueued(450);
+      return;
+    }
     if (!Number.isSafeInteger(id) || id < 1) {
       setFailed(true);
       return;
@@ -252,7 +271,10 @@ function LaunchedContent() {
         <span className="font-medium text-primary">{copilot.name}</span>
       </nav>
 
-      <div className="mx-auto max-w-[860px] rounded-2xl border border-line bg-surface px-6 py-9 text-center sm:px-10">
+      <div
+        data-tour="tour-launched-summary"
+        className="mx-auto max-w-[860px] rounded-2xl border border-line bg-surface px-6 py-9 text-center sm:px-10"
+      >
         <div className="mx-auto mb-5 grid h-[74px] w-[74px] place-items-center rounded-full bg-emerald-50">
           <PlaneTakeoff size={34} strokeWidth={1.7} className="text-emerald-700" />
         </div>
@@ -275,7 +297,7 @@ function LaunchedContent() {
               })}
         </p>
 
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div data-tour="tour-launched-stats" className="mt-7 flex flex-wrap gap-3">
           <Stat
             value={live ? t("Live") : t(copilot.status ?? "—")}
             label={t("Status")}
@@ -351,6 +373,7 @@ function LaunchedContent() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href={departureHref}
+            data-tour="tour-launched-departure-btn"
             className="btn-cta flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
           >
             <Users size={16} />
