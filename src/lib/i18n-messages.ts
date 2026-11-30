@@ -242,6 +242,14 @@ const nl: Messages = {
   "Reply Rate": "Antwoordpercentage",
   "This metric isn't live yet": "Deze statistiek is nog niet live",
   "Coming soon": "Binnenkort",
+  "Sent this month":
+    "Verzonden deze maand",
+  "{count} sent this month":
+    "{count} verzonden deze maand",
+  "Emails sent from this address this month.":
+    "E-mails die deze maand vanaf dit adres zijn verzonden.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "E-mails die deze maand vanaf dit adres zijn verzonden. Je abonnement staat {max} e-mails per maand toe, voor alle adressen samen.",
   "View all": "Bekijk alles",
   Performance: "Prestaties",
   "Last 7 days": "Laatste 7 dagen",
@@ -1256,6 +1264,14 @@ const de: Messages = {
   "Reply Rate": "Antwortrate",
   "This metric isn't live yet": "Diese Kennzahl ist noch nicht live",
   "Coming soon": "Demnächst",
+  "Sent this month":
+    "Diesen Monat gesendet",
+  "{count} sent this month":
+    "{count} diesen Monat gesendet",
+  "Emails sent from this address this month.":
+    "Diesen Monat von dieser Adresse gesendete E-Mails.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "Diesen Monat von dieser Adresse gesendete E-Mails. Dein Tarif erlaubt {max} E-Mails pro Monat für alle Adressen zusammen.",
   "View all": "Alle ansehen",
   Performance: "Leistung",
   "Last 7 days": "Letzte 7 Tage",
@@ -2284,6 +2300,14 @@ const fr: Messages = {
   "Reply Rate": "Taux de réponse",
   "This metric isn't live yet": "Cette statistique n'est pas encore disponible",
   "Coming soon": "Bientôt",
+  "Sent this month":
+    "Envoyés ce mois-ci",
+  "{count} sent this month":
+    "{count} envoyés ce mois-ci",
+  "Emails sent from this address this month.":
+    "E-mails envoyés depuis cette adresse ce mois-ci.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "E-mails envoyés depuis cette adresse ce mois-ci. Votre offre autorise {max} e-mails par mois pour l’ensemble des adresses.",
   "View all": "Tout voir",
   Performance: "Performances",
   "Last 7 days": "7 derniers jours",
@@ -3310,6 +3334,14 @@ const es: Messages = {
   "Reply Rate": "Tasa de respuesta",
   "This metric isn't live yet": "Esta métrica aún no está disponible",
   "Coming soon": "Próximamente",
+  "Sent this month":
+    "Enviados este mes",
+  "{count} sent this month":
+    "{count} enviados este mes",
+  "Emails sent from this address this month.":
+    "Correos enviados desde esta dirección este mes.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "Correos enviados desde esta dirección este mes. Tu plan permite {max} correos al mes entre todas las direcciones.",
   "View all": "Ver todo",
   Performance: "Rendimiento",
   "Last 7 days": "Últimos 7 días",
