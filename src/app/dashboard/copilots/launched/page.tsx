@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Inbox,
   Loader2,
+  MailCheck,
   PlaneTakeoff,
   TriangleAlert,
   Users,
@@ -121,6 +122,7 @@ function LaunchedContent() {
 
   const [copilot, setCopilot] = useState<LaunchedCopilot | null>(null);
   const [queued, setQueued] = useState<number | null>(null);
+  const [lastTest, setLastTest] = useState<{ toEmail?: string; createdAt?: string } | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -145,6 +147,16 @@ function LaunchedContent() {
       .catch(() => {
         if (!cancelled) setQueued(0);
       });
+    copilotsApi
+      .testEmailStatus(id)
+      .then((res) => {
+        const latest = res.data?.latestTest as
+          | { status?: string; toEmail?: string; createdAt?: string }
+          | null
+          | undefined;
+        if (!cancelled && latest?.status === "success") setLastTest(latest);
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -289,7 +301,30 @@ function LaunchedContent() {
           </div>
         )}
 
-        {email && (
+        {lastTest ? (
+          <div className="mt-4 flex items-center gap-3.5 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3.5 text-left">
+            <MailCheck size={22} strokeWidth={1.7} className="shrink-0 text-emerald-700" />
+            <div>
+              <b className="block text-[13.5px] font-bold text-fg">
+                {t("Your test email is in your inbox")}
+              </b>
+              <span className="mt-0.5 block text-xs text-fg-2">
+                {t(
+                  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.",
+                  {
+                    email: lastTest.toEmail || email,
+                    date: lastTest.createdAt
+                      ? new Date(lastTest.createdAt).toLocaleDateString(
+                          locale === "en" ? "en-US" : locale,
+                          { day: "numeric", month: "short" },
+                        )
+                      : "",
+                  },
+                )}
+              </span>
+            </div>
+          </div>
+        ) : email && (
           <div className="mt-4 flex items-center gap-3.5 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3.5 text-left">
             <Inbox size={22} strokeWidth={1.7} className="shrink-0 text-emerald-700" />
             <div>
