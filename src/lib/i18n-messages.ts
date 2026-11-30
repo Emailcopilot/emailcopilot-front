@@ -104,6 +104,14 @@ const nl: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots konden niet worden gearchiveerd. Probeer het opnieuw.",
   "Loading...": "Laden...",
+  "Export leads": "Leads exporteren",
+  "All leads of all copilots, optionally within a date range.": "Alle leads van alle copilots, eventueel binnen een periode.",
+  "This month": "Deze maand",
+  "The end date must be on or after the start date.": "De einddatum moet op of na de startdatum liggen.",
+  "Format": "Formaat",
+  "Exporting…": "Exporteren…",
+  "Export downloaded.": "Export gedownload.",
+  "Export failed. Please try again.": "Exporteren mislukt. Probeer het opnieuw.",
   "No copilots yet": "Nog geen copilots",
   "No copilots yet.": "Nog geen copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -1122,6 +1130,14 @@ const de: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} Copilots konnten nicht archiviert werden. Bitte versuche es erneut.",
   "Loading...": "Wird geladen...",
+  "Export leads": "Leads exportieren",
+  "All leads of all copilots, optionally within a date range.": "Alle Leads aller Copilots, optional in einem Zeitraum.",
+  "This month": "Dieser Monat",
+  "The end date must be on or after the start date.": "Das Enddatum muss am oder nach dem Startdatum liegen.",
+  "Format": "Format",
+  "Exporting…": "Wird exportiert…",
+  "Export downloaded.": "Export heruntergeladen.",
+  "Export failed. Please try again.": "Export fehlgeschlagen. Bitte versuche es erneut.",
   "No copilots yet": "Noch keine Copilots",
   "No copilots yet.": "Noch keine Copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -2158,6 +2174,14 @@ const fr: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots n'ont pas pu être archivés. Veuillez réessayer.",
   "Loading...": "Chargement...",
+  "Export leads": "Exporter les leads",
+  "All leads of all copilots, optionally within a date range.": "Tous les leads de tous les copilots, éventuellement sur une période.",
+  "This month": "Ce mois-ci",
+  "The end date must be on or after the start date.": "La date de fin doit être égale ou postérieure à la date de début.",
+  "Format": "Format",
+  "Exporting…": "Export en cours…",
+  "Export downloaded.": "Export téléchargé.",
+  "Export failed. Please try again.": "L’export a échoué. Veuillez réessayer.",
   "No copilots yet": "Aucun copilot pour l'instant",
   "No copilots yet.": "Aucun copilot pour l'instant.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -3191,6 +3215,14 @@ const es: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "No se pudieron archivar {count} copilots. Inténtalo de nuevo.",
   "Loading...": "Cargando...",
+  "Export leads": "Exportar leads",
+  "All leads of all copilots, optionally within a date range.": "Todos los leads de todos los copilots, opcionalmente en un rango de fechas.",
+  "This month": "Este mes",
+  "The end date must be on or after the start date.": "La fecha final debe ser igual o posterior a la inicial.",
+  "Format": "Formato",
+  "Exporting…": "Exportando…",
+  "Export downloaded.": "Exportación descargada.",
+  "Export failed. Please try again.": "La exportación ha fallado. Inténtalo de nuevo.",
   "No copilots yet": "Aún no hay copilots",
   "No copilots yet.": "Aún no hay copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
