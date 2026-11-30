@@ -23,6 +23,14 @@ import CopilotToolbar, {
   type StatusOption,
   type ViewMode,
 } from "@/components/ui/copilots/CopilotToolBar";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import {
+  DEMO_LEADS,
+  DEMO_TEMPLATES,
+  DEMO_EMAIL_PREVIEW,
+  DEMO_POPUP_COPILOTS,
+} from "@/lib/demo/demo-data";
+import type { DemoPopupCopilot } from "@/lib/demo/demo-data";
 
 /** Lead status filter. "excluded" = suppressed leads (any status). */
 const LEAD_STATUS_OPTIONS: StatusOption[] = [
@@ -170,6 +178,7 @@ function LeadsPageContent() {
   const [copilotName, setCopilotName] = useState<string | null>("All Copilots");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const searchParams = useSearchParams();
+  const { isDemo } = useDemoMode();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [viewMode, setViewMode] = useState<ViewMode>("list");
@@ -195,6 +204,11 @@ function LeadsPageContent() {
     abortControllerRef.current = abortController;
 
     if (lead.templateId) {
+      if (isDemo) {
+        setTemplateData(getDemoTemplateById(lead.templateId) ?? DEMO_EMAIL_PREVIEW);
+        return;
+      }
+
       try {
         const res = await templatesApi.getById(lead.templateId, {
           signal: abortController.signal,
@@ -297,6 +311,42 @@ function LeadsPageContent() {
     try {
       setLoading(true);
 
+      if (isDemo) {
+        let data = DEMO_LEADS;
+
+        if (targetCopilotId != null) {
+          data = data.filter(
+            (lead) =>
+              lead.id === targetCopilotId ||
+              lead.copilotName === String(targetCopilotId),
+          );
+        }
+
+        const trimmedSearch = targetSearch.trim();
+        if (trimmedSearch) {
+          const lower = trimmedSearch.toLowerCase();
+          data = data.filter(
+            (lead) =>
+              lead.companyName.toLowerCase().includes(lower) ||
+              lead.email.toLowerCase().includes(lower) ||
+              lead.copilotName?.toLowerCase().includes(lower),
+          );
+        }
+
+        if (seq !== requestSeqRef.current) return;
+
+        const start = (targetPage - 1) * targetLimit;
+        setLeads(data.slice(start, start + targetLimit));
+        setMeta({
+          total: data.length,
+          page: targetPage,
+          limit: targetLimit,
+          totalPages: Math.max(1, Math.ceil(data.length / targetLimit)),
+        });
+        setLoading(false);
+        return;
+      }
+
       const trimmedSearch = targetSearch.trim();
       const hidden = getHiddenLeadIds();
 
@@ -345,7 +395,7 @@ function LeadsPageContent() {
   useEffect(() => {
     fetchLeads(page, effectiveLimit, copilotId, debouncedSearchTerm, statusFilter);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, effectiveLimit, copilotId, debouncedSearchTerm, statusFilter]);
+  }, [page, effectiveLimit, copilotId, debouncedSearchTerm, statusFilter, isDemo]);
 
   // When the viewport-derived size changes and the user hasn't picked a
   // manual size, restart from page 1 so the new size applies from the top.
@@ -362,6 +412,14 @@ function LeadsPageContent() {
     if (!url) return "#";
 
     return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+  };
+
+  const getDemoTemplateById = (id: number | null) => {
+    if (!id) return null;
+    const template = DEMO_TEMPLATES.find((t) => t.id === id);
+    return template
+      ? { subject: template.subject, body: template.body }
+      : null;
   };
 
   const handleLimitChange = (newLimit: number) => {
@@ -763,11 +821,13 @@ function LeadsPageContent() {
                       </td>
                       <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] transition-colors">
                         <div className="flex items-center justify-center">
-                          <LeadMenu
-                            lead={lead}
-                            onDeleted={handleDeleteLead}
-                            onSuppressionChange={handleSuppressionChange}
-                          />
+                          {!isDemo && (
+                            <LeadMenu
+                              lead={lead}
+                              onDeleted={handleDeleteLead}
+                              onSuppressionChange={handleSuppressionChange}
+                            />
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -805,6 +865,7 @@ function LeadsPageContent() {
 
       <CopilotsPopup
         isOpen={isSidebarOpen}
+        demoCopilots={isDemo ? DEMO_POPUP_COPILOTS : undefined}
         onClose={(selectedId, selectedName) => {
           setIsSidebarOpen(false);
           if (selectedId) {

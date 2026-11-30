@@ -2,11 +2,15 @@
 
 import React, { useState } from "react";
 import { X, Clock, Minus, Plus, ChevronDown, CircleAlert } from "lucide-react";
-import { getBrowserTimeZone } from "@/lib/helpers";
+import {
+  getBrowserTimeZone,
+  getStoredDefaultTimeZone,
+} from "@/lib/helpers";
 import TimeZoneSelect from "@/components/ui/TimeZoneSelect";
 import type { Schedule } from "./FlightScheduleCard";
 import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
+import { useUser } from "@clerk/nextjs";
 import SendVolumeNotice from "./SendVolumeNotice";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -50,6 +54,7 @@ export default function FlightScheduleFormModal({
 }: FlightScheduleFormModalProps) {
   const { t } = useI18n();
   const isEditing = !!schedule;
+  const { user } = useUser();
 
   // ── Form state (pre-populated when editing) ────────────────────────────────
 
@@ -71,7 +76,10 @@ export default function FlightScheduleFormModal({
     schedule?.sendingHoursActive ?? false,
   );
   const [timezone, setTimezone] = useState(
-    schedule?.timezone || defaultTimezone || getBrowserTimeZone(),
+    schedule?.timezone ||
+      getStoredDefaultTimeZone(user?.id) ||
+      defaultTimezone ||
+      getBrowserTimeZone(),
   );
 
   const [saving, setSaving] = useState(false);

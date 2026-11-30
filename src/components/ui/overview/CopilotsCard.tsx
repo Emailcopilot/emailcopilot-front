@@ -6,10 +6,16 @@ import NoData from "./NoData";
 import { useI18n } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { sortCopilotsArchivedLast } from "@/lib/sort-copilots";
+import type { Copilot } from "@/components/layout/features/copilots/CopilotTable";
 
-export default function CopilotsCard() {
+export default function CopilotsCard({
+  copilots: demoCopilots,
+}: {
+  copilots?: Copilot[];
+}) {
   const { t } = useI18n();
-  const { copilots } = useCopilotStore();
+  const { copilots: storeCopilots } = useCopilotStore();
+  const copilots = (demoCopilots ?? storeCopilots) as Copilot[];
   const router = useRouter();
   const visibleCopilots = sortCopilotsArchivedLast(copilots).slice(0, 3);
 

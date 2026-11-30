@@ -7,6 +7,7 @@ import StepsActions from "../StepsActions";
 import { copilotsApi } from "@/lib/api";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
+import { useDemoMode } from "@/lib/demo/demo-mode";
 
 const GOAL_OPTIONS = [
   "Book meetings",
@@ -38,7 +39,17 @@ export default function Step1Settings() {
   const submittingRef = useRef(false);
   const router = useRouter();
   const { t } = useI18n();
+  const { isDemo } = useDemoMode();
   const handleSubmit = async () => {
+    if (isDemo) {
+      updateCopilotData({
+        name: copilotData.name,
+        description: copilotData.description,
+        goal: copilotData.goal,
+      });
+      setStep(2);
+      return;
+    }
     if (submittingRef.current) return;
     submittingRef.current = true;
     setIsLoading(true);
@@ -90,7 +101,10 @@ export default function Step1Settings() {
 
       <div className="space-y-10">
         {/* Name */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
+        <div
+          data-tour="tour-step1-name"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6"
+        >
           <div>
             <label
               className="block text-sm font-semibold relative text-fg mb-1.5"
@@ -125,7 +139,10 @@ export default function Step1Settings() {
         </div>
 
         {/* Description */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
+        <div
+          data-tour="tour-step1-desc"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6"
+        >
           <div>
             <label
               className="block text-sm font-semibold text-fg mb-1.5"
@@ -159,7 +176,10 @@ export default function Step1Settings() {
         </div>
 
         {/* Goal */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
+        <div
+          data-tour="tour-step1-goal"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6"
+        >
           <div>
             <label
               className="block text-sm font-semibold text-fg mb-1.5"

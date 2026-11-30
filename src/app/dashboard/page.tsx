@@ -4,9 +4,13 @@ import { BarChart3, Bot, Send, Users } from "lucide-react";
 
 import DashboardHeader from "@/components/layout/DashboardHeader";
 import { useRouter } from "next/navigation";
-import Chart, { DateRange } from "@/components/ui/overview/Chart";
+import Chart, {
+  DateRange,
+  buildLeadChartItems,
+} from "@/components/ui/overview/Chart";
 import StatCard from "@/components/ui/overview/StatCard";
 
+import { getPeriodStats, getDateRange, periodToDays } from "@/lib/helpers";
 import QuickStart from "@/components/ui/overview/QuickStart";
 import { useState, useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -19,6 +23,11 @@ import { useCopilotStore } from "@/store/copilotStore";
 import { useI18n } from "@/lib/i18n";
 import { useSendFailures } from "@/lib/useSendFailures";
 import SendFailuresBanner from "@/components/ui/overview/SendFailuresBanner";
+import { useAuth, useUser } from "@clerk/nextjs";
+import { decodeJwtPayload, getDisplayUsername } from "@/lib/userDisplay";
+import { useDemoMode } from "@/lib/demo/demo-mode";
+import { DEMO_COPILOTS, DEMO_LEADS } from "@/lib/demo/demo-data";
+import { TourTriggerButton } from "@/components/tour";
 
 const PERIOD_PARAM: Record<DateRange, AnalyticsPeriod> = {
   "Last 7 days": "7d",
@@ -27,34 +36,101 @@ const PERIOD_PARAM: Record<DateRange, AnalyticsPeriod> = {
 };
 
 export default function OverviewPage() {
-  const { getAllLeads } = useLeadStore();
+  const { leads, getAllLeads } = useLeadStore();
   const { copilots, getAllCopilots } = useCopilotStore();
+  const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
+  const { isDemo, exitDemo } = useDemoMode();
 
   const router = useRouter();
   const { t, locale } = useI18n();
 
   const [period, setPeriod] = useState<DateRange>("Last 7 days");
   const { withFailures, totalFailed } = useSendFailures(copilots);
+  const [displayUsername, setDisplayUsername] = useState("");
 
   useEffect(() => {
-    // Leads feed the Departure card; copilots feed the Copilots card.
+    if (!isLoaded) return;
+
+    let cancelled = false;
+
+    const loadUsername = async () => {
+      try {
+        const token = await getToken();
+        const claims = token ? decodeJwtPayload(token) : null;
+        if (!cancelled) setDisplayUsername(getDisplayUsername(claims, user));
+      } catch {
+        if (!cancelled) setDisplayUsername(getDisplayUsername(null, user));
+      }
+    };
+
+    void loadUsername();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [getToken, isLoaded, user]);
+
+  useEffect(() => {
+    if (isDemo) return;
     getAllLeads();
     getAllCopilots();
-  }, []);
+  }, [getAllCopilots, getAllLeads, isDemo]);
+
+  const displayLeads = isDemo ? DEMO_LEADS : leads;
+  const displayCopilots = isDemo ? DEMO_COPILOTS : copilots;
+
+  const leadChartItems = useMemo(
+    () => buildLeadChartItems(displayLeads, 60),
+    [displayLeads],
+  );
 
   // Period numbers + chart come from GET /analytics/dashboard (dates in UTC).
   const analytics = useQuery({
     queryKey: ["analytics-dashboard", PERIOD_PARAM[period]],
     queryFn: () =>
       analyticsApi.dashboard(PERIOD_PARAM[period]).then((r) => r.data),
+    enabled: !isDemo,
   });
   const summary = analytics.data?.summary;
-  const live = !!summary;
+  const live = !!summary && !isDemo;
   const dateLocale = locale === "en" ? "en-US" : locale;
+
+  const sentStats = useMemo(
+    () =>
+      getPeriodStats(
+        leadChartItems.map((item) => ({
+          date: item.date,
+          value: item.emailsSent,
+        })),
+        period,
+      ),
+    [leadChartItems, period],
+  );
+  const replyStats = useMemo(
+    () =>
+      getPeriodStats(
+        leadChartItems.map((item) => ({
+          date: item.date,
+          value: item.replies,
+        })),
+        period,
+      ),
+    [leadChartItems, period],
+  );
+  const replyRate =
+    sentStats.total > 0 ? (replyStats.total / sentStats.total) * 100 : 0;
 
   const comparisonLabel = useMemo(() => {
     const prev = analytics.data?.previous;
-    if (!prev) return "";
+    if (!prev) {
+      return t("vs {range}", {
+        range: getDateRange(
+          periodToDays(period),
+          locale === "en" ? "en-US" : locale,
+        ),
+      });
+    }
     const fmt = (d: string) =>
       new Date(`${d}T12:00:00Z`).toLocaleDateString(dateLocale, {
         day: "numeric",
@@ -62,11 +138,11 @@ export default function OverviewPage() {
         timeZone: "UTC",
       });
     return t("vs {range}", { range: `${fmt(prev.from)} - ${fmt(prev.to)}` });
-  }, [analytics.data, dateLocale, t]);
+  }, [analytics.data, dateLocale, locale, period, t]);
 
   // Fallback while the analytics call is loading or failed: all-time total
   // over all copilots, period metrics greyed out.
-  const totalSent = (copilots ?? []).reduce(
+  const totalSent = (displayCopilots ?? []).reduce(
     (sum, c) => sum + (Number(c.emailsSent) || 0),
     0,
   );
@@ -83,23 +159,23 @@ export default function OverviewPage() {
     },
     {
       label: "Replies",
-      value: live ? num(summary.replies.value) : 0,
-      change: live ? summary.replies.changePercent : 0,
+      value: live ? num(summary.replies.value) : replyStats.total,
+      change: live ? summary.replies.changePercent : replyStats.percentageChange,
       comparisonLabel,
       icon: BarChart3,
-      comingSoon: !live,
+      comingSoon: !live && !isDemo,
     },
     {
       label: "Reply Rate",
-      value: live ? `${summary.replyRate.value.toFixed(1)}%` : "0%",
+      value: live ? `${summary.replyRate.value.toFixed(1)}%` : `${replyRate.toFixed(1)}%`,
       change: live ? summary.replyRate.changePercent : 0,
       comparisonLabel,
       icon: Users,
-      comingSoon: !live,
+      comingSoon: !live && !isDemo,
     },
     {
       label: "Copilots",
-      value: live ? summary.copilots.value : (copilots?.length ?? 0),
+      value: live ? summary.copilots.value : (displayCopilots?.length ?? 0),
       change: 0,
       comparisonLabel,
       icon: Bot,
@@ -109,10 +185,22 @@ export default function OverviewPage() {
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-8 py-4 sm:py-5">
       <DashboardHeader
-        title="Welcome back!👋"
+        title={
+          displayUsername
+            ? `Welcome back, ${displayUsername}!👋`
+            : "Welcome back!👋"
+        }
         description={`Here's what's happening with your outreach today`}
         actionLabel="Create New Copilot"
-        onAction={() => router.push("/dashboard/copilots/new")}
+        actionDataTour="copilots-create"
+        secondaryAction={<TourTriggerButton fromBeginning />}
+        onAction={() => {
+          if (isDemo) {
+            exitDemo("/dashboard/copilots/new");
+            return;
+          }
+          router.push("/dashboard/copilots/new");
+        }}
       />
 
       <SendFailuresBanner withFailures={withFailures} totalFailed={totalFailed} />
@@ -132,14 +220,15 @@ export default function OverviewPage() {
         ))}
       </div>
       <Chart
-        daily={analytics.data?.daily}
+        leads={displayLeads}
+        daily={live ? analytics.data?.daily : undefined}
         range={period}
         onRangeChange={(newRange) => setPeriod(newRange)}
-        comingSoon={analytics.isError}
+        comingSoon={!isDemo && analytics.isError}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-        <CopilotsCard />
-        <DepartureCard />
+        <CopilotsCard copilots={isDemo ? DEMO_COPILOTS : undefined} />
+        <DepartureCard leads={isDemo ? DEMO_LEADS : undefined} />
         <QuickStart />
       </div>
       <CopilotFooter />

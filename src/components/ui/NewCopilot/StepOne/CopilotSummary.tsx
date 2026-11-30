@@ -16,7 +16,7 @@ function CopilotSummary({ draftId }: { draftId?: string }) {
       </p>
     );
   return (
-    <div className="w-full ">
+    <div data-tour="tour-step1-summary" className="w-full ">
       <h2 className="text-lg font-bold mb-1">{t("Copilot Summary")}</h2>
       <p className="text-md text-fg-muted mb-5">
         {t("Here’s a summary of your copilot.")}
