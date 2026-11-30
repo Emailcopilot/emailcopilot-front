@@ -31,6 +31,8 @@ interface PerformanceChartProps {
   onRangeChange?: (range: DateRange) => void;
   /** Daily numbers aren't available yet: show a greyed-out placeholder. */
   comingSoon?: boolean;
+  /** Day-by-day numbers from the API (YYYY-MM-DD, UTC). Used instead of leads. */
+  daily?: { date: string; emailsSent: number; replies: number }[];
 }
 
 interface CustomTooltipPayloadItem {
@@ -125,6 +127,7 @@ export default function PerformanceChart({
   range: externalRange,
   onRangeChange,
   comingSoon = false,
+  daily,
 }: PerformanceChartProps) {
   const { t, locale } = useI18n();
   const { isDark } = useTheme();
@@ -151,6 +154,20 @@ export default function PerformanceChart({
   );
 
   const data: PerformanceDataPoint[] = React.useMemo(() => {
+    const dateLocale = locale === "en" ? "en-US" : locale;
+    if (daily) {
+      return daily.map((d) => ({
+        // API dates are calendar days in UTC: format them as such.
+        date: new Date(`${d.date}T12:00:00Z`).toLocaleDateString(dateLocale, {
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        }),
+        emailsSent: d.emailsSent,
+        replies: d.replies,
+      }));
+    }
+
     const days = periodToDays(activeRange);
 
     const items = chartItems.slice(-days);
@@ -165,7 +182,7 @@ export default function PerformanceChart({
         replies: item.replies,
       };
     });
-  }, [chartItems, activeRange, locale]);
+  }, [daily, chartItems, activeRange, locale]);
 
   if (comingSoon) {
     return (
