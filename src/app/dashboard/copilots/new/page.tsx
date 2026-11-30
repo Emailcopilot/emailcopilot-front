@@ -163,8 +163,8 @@ function NewCopilotPageContent() {
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {
                 name: "Default",
-                sendLimit: null,
-                sendLimitActive: false,
+                sendLimit: 30,
+                sendLimitActive: true,
                 activeDays: [1, 2, 3, 4, 5],
                 sendingHours: { start: "08:00", end: "17:00" },
                 sendingHoursActive: false,
@@ -230,8 +230,8 @@ function NewCopilotPageContent() {
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {
                 name: "Default",
-                sendLimit: null,
-                sendLimitActive: false,
+                sendLimit: 30,
+                sendLimitActive: true,
                 activeDays: [1, 2, 3, 4, 5],
                 sendingHours: { start: "08:00", end: "17:00" },
                 sendingHoursActive: false,
