@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { copilotsApi, type CopilotTestEmailStatus } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/helpers";
 import { currentPlanId, emailQuota, higherTiers } from "@/lib/limits";
+import SendVolumeNotice from "@/components/ui/flightSchedule/SendVolumeNotice";
 import { useBilling } from "@/lib/useBilling";
 import { useSetupFeedbackActions } from "@/lib/SetupFeedbackProvider";
 import EmailLimitDialog from "@/components/ui/limits/EmailLimitDialog";
@@ -529,6 +530,14 @@ export default function Step4Launch({
                     total: 5,
                   })}
                 </p>
+                {readySchedule && sched && (
+                  <SendVolumeNotice
+                    className="mt-3"
+                    sendLimitActive={!!sched.sendLimitActive}
+                    sendLimit={sched.sendLimit}
+                    activeDays={sched.activeDays}
+                  />
+                )}
               </div>
             </div>
           </div>

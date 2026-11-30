@@ -14,7 +14,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     {/* Apply a saved dark theme before the dashboard paints. */}
     <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
     <DashboardProviders>
-      <div className="flex flex-col md:flex-row h-dvh overflow-hidden">
+      <div className="flex flex-col md:flex-row min-h-dvh md:h-dvh md:overflow-hidden">
         {/* Desktop Sidebar - Hidden on mobile */}
         <div className="hidden md:block">
           <Sidebar />
@@ -22,7 +22,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {/* Mobile Menu */}
         <MobileMenu />
         {/* Main Content */}
-        <main id="dashboard-main" className="flex-1 min-h-0 overflow-y-auto bg-canvas w-full md:w-auto pb-20 md:pb-0">
+        <main id="dashboard-main" className="flex-1 md:min-h-0 md:overflow-y-auto bg-canvas w-full md:w-auto pb-20 md:pb-0">
           <DemoModeBanner />
           <EmailLimitBanner />
           {children}

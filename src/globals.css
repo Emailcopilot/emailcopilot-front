@@ -51,27 +51,34 @@
   --color-light: #06b6d4;
   --color-primary-hover: #4338ca;
   --color-primary-active: #3730a3;
-  --color-primary-light: #f5f3ff;
+  --color-primary-light: #f5f7ff;
   --color-primary-dark: #3730a3;
   --color-warning: #e97a1c;
   --color-error: #d9485f;
   --color-success: #1d8a68;
 
+  /* Demo mode banner colors */
+  --color-demo-border: #fde68a;
+  --color-demo-bg: #fffbeb;
+  --color-demo-text: #92400e;
+  --color-demo-text-strong: #78350f;
+  --color-demo-hover: #fde68a;
+
   /* Semantic app colors (light values). Dark values are set in .dark below. */
-  --color-canvas: #f9fafb;        /* page background */
-  --color-surface: #ffffff;       /* cards, tables, modals, sidebar */
-  --color-subtle: #f9fafb;        /* subtle fill inside a surface (table header, hover) */
-  --color-muted: #f3f4f6;         /* chips, inputs, hover */
-  --color-muted-strong: #e5e7eb;  /* stronger fill, progress track */
-  --color-line-subtle: #f3f4f6;   /* row dividers */
-  --color-line: #e5e7eb;          /* default borders */
-  --color-line-strong: #d1d5db;   /* input borders, strong dividers */
-  --color-fg: #111827;            /* headings, primary text */
-  --color-fg-2: #374151;          /* body text */
-  --color-fg-soft: #4b5563;       /* secondary text */
-  --color-fg-muted: #6b7280;      /* labels, meta */
-  --color-fg-subtle: #9ca3af;     /* placeholders, icons */
-  --color-fg-faint: #d1d5db;      /* disabled, decorative */
+  --color-canvas: #f9fafb;
+  --color-surface: #ffffff;
+  --color-subtle: #f9fafb;
+  --color-muted: #f3f4f6;
+  --color-muted-strong: #e5e7eb;
+  --color-line-subtle: #f3f4f6;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-fg: #111827;
+  --color-fg-2: #374151;
+  --color-fg-soft: #4b5563;
+  --color-fg-muted: #6b7280;
+  --color-fg-subtle: #9ca3af;
+  --color-fg-faint: #d1d5db;
 }
 
 /* Dark theme */
@@ -100,6 +107,13 @@
   --chip-error-bg: #33161c;   --chip-error-fg: #fda4af;
   --chip-warning-bg: #33210f; --chip-warning-fg: #fdba74;
   --chip-neutral-bg: #1c2533; --chip-neutral-fg: #a3aec0;
+
+  /* Demo mode banner dark colors */
+  --color-demo-border: #78350f;
+  --color-demo-bg: #29200d;
+  --color-demo-text: #fde047;
+  --color-demo-text-strong: #fbbf24;
+  --color-demo-hover: #422006;
 
   /* Colored tints (status chips, alerts): dark backgrounds, lighter text. */
   --color-red-50: #2a1418; --color-red-100: #3a1a1f; --color-red-200: #5b2630; --color-red-700: #fca5a5; --color-red-800: #fecaca;

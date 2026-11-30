@@ -16,7 +16,7 @@ export default function CopilotsCard({
 }) {
   const { t } = useI18n();
   const { copilots: storeCopilots } = useCopilotStore();
-  const copilots = (demoCopilots ?? storeCopilots) as CopilotData[];
+  const copilots = (demoCopilots ?? storeCopilots) as Copilot[];
   const router = useRouter();
   const visibleCopilots = sortCopilotsArchivedLast(copilots).slice(0, 3);
 

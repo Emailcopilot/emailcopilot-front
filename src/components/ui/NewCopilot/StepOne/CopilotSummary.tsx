@@ -7,6 +7,14 @@ function CopilotSummary({ draftId }: { draftId?: string }) {
   const { copilotData, mode, editingLive } = useCopilotStore();
   const isRelaunch = mode === "edit" && editingLive;
   const { t } = useI18n();
+  const value = (text: string) =>
+    text?.trim() ? (
+      <p className="mt-1.5 text-xs text-fg-muted">{text}</p>
+    ) : (
+      <p className="mt-1.5 text-xs italic text-fg-subtle">
+        {t("Not filled in yet")}
+      </p>
+    );
   return (
     <div data-tour="tour-step1-summary" className="w-full ">
       <h2 className="text-lg font-bold mb-1">{t("Copilot Summary")}</h2>
@@ -18,27 +26,19 @@ function CopilotSummary({ draftId }: { draftId?: string }) {
           <p className="block text-sm font-semibold text-fg mb-1.5">
             {t("Copilot Name")}
           </p>
-          <p className="mt-1.5 text-xs text-fg-muted">
-            {copilotData.name || t("Private Jet Operators")}
-          </p>
+          {value(copilotData.name)}
         </div>
         <div className="py-2">
           <p className="block text-sm font-semibold text-fg mb-1.5">
             {t("Description")}
           </p>
-          <p className="mt-1.5 text-xs text-fg-muted">
-            {copilotData.description ||
-              t("Book more appointments and generate qualified leads")}
-          </p>
+          {value(copilotData.description)}
         </div>
         <div className="py-2">
           <p className="block text-sm font-semibold text-fg mb-1.5">
             {t("Goal")}
           </p>
-          <p className="mt-1.5 text-xs text-fg-muted">
-            {copilotData.goal ||
-              t("Book more appointments and generate qualified leads")}
-          </p>
+          {value(copilotData.goal)}
         </div>
         <div className="p-4 mt-5 border border-primary flex gap-2 bg-primary/5 rounded-xl">
           <Shield size={24} className="text-primary" />

@@ -4,11 +4,12 @@ import { test } from "node:test";
 import { SETUP_FEEDBACK_VERSION, SetupFeedbackController } from "../src/lib/setup-feedback.ts";
 import { applyFeedbackCommand, createFeedbackRecord, createPreviewFeedbackTransport, feedbackState, FEEDBACK_SNOOZE_MS } from "../src/lib/setup-feedback-state.ts";
 
-test("popup preview qualifies after two tests and resets with a fresh dashboard session", async () => {
+test("popup preview never qualifies on test emails, only on launch, and resets with a fresh dashboard session", async () => {
   const transport = createPreviewFeedbackTransport("preview-user", SETUP_FEEDBACK_VERSION);
   const event = (eventId) => ({ kind: "test-email", eventId, campaignId: "42" });
   assert.equal((await transport.record(event("one"))).offerId, null);
-  const { offerId } = await transport.record(event("two"));
+  assert.equal((await transport.record(event("two"))).offerId, null);
+  const { offerId } = await transport.record({ kind: "launch", eventId: "launch", campaignId: "42" });
   assert.ok(offerId);
   assert.equal((await transport.claim(offerId)).claimed, true);
   await transport.snooze(offerId);
@@ -46,11 +47,13 @@ function account(owner = "user-a") {
   };
 }
 
-test("first test is quiet; second distinct accepted test offers feedback", () => {
+test("test emails never offer feedback, also after a launch", () => {
   const user = account();
   assert.equal(user.event("test-email", "one").offerId, null);
-  assert.ok(user.event("test-email", "two").offerId);
+  assert.equal(user.event("test-email", "two").offerId, null);
   assert.equal(user.state.successfulTests, 2);
+  assert.ok(user.event("launch", "first-launch").offerId);
+  assert.equal(user.event("test-email", "after-launch").offerId, null);
 });
 
 test("first accepted launch qualifies independently of test count", () => {
@@ -123,7 +126,8 @@ test("expiry alone and replayed old events cannot reoffer; the next success can"
   assert.equal(user.state.snoozed, false);
   assert.equal(user.event("launch", "first-launch").offerId, null);
   assert.equal(user.event("test-email", "during-snooze").offerId, null);
-  assert.ok(user.event("test-email", "after-snooze").offerId);
+  assert.equal(user.event("test-email", "after-snooze").offerId, null);
+  assert.ok(user.event("launch", "second-launch").offerId);
 });
 
 test("a newly loaded dashboard never manufactures a pending offer", async () => {

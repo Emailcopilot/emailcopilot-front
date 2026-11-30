@@ -154,6 +154,31 @@ export const billingApi = {
     api.put("/billing/payment-method", data),
 };
 
+// ─── Analytics ────────────────────────────────────────────────────────────────
+// GET /analytics/dashboard?period=7d|14d|30d → current vs previous period
+// (dates in UTC) plus a day-by-day list. Emails counted by sentAt, replies by
+// repliedAt; copilots = non-archived copilots of the signed-in user.
+
+export type AnalyticsPeriod = "7d" | "14d" | "30d";
+
+export type DashboardAnalytics = {
+  period: AnalyticsPeriod;
+  current: { from: string; to: string };
+  previous: { from: string; to: string; label?: string };
+  summary: {
+    emailsSent: { value: number; changePercent: number };
+    replies: { value: number; changePercent: number };
+    replyRate: { value: number; changePercent: number };
+    copilots: { value: number };
+  };
+  daily: { date: string; emailsSent: number; replies: number }[];
+};
+
+export const analyticsApi = {
+  dashboard: (period: AnalyticsPeriod) =>
+    api.get<DashboardAnalytics>("/analytics/dashboard", { params: { period } }),
+};
+
 // ─── Leads ────────────────────────────────────────────────────────────────────
 // Schema: leads — status: "sent"|"opened"|"replied"|"bounced"
 // GET /leads?status=sent&page=1&limit=20 → { data: Lead[], meta: PaginatedMeta }
@@ -168,6 +193,9 @@ export const leadsApi = {
   }) => api.get("/leads", { params }),
 
   getById: (id: number) => api.get(`/leads/${id}`),
+  // GET /leads/export?format=csv|pdf&from=YYYY-MM-DD&to=YYYY-MM-DD (dates optional)
+  export: (params: { format: "csv" | "pdf"; from?: string; to?: string }) =>
+    api.get("/leads/export", { params, responseType: "blob", timeout: 120000 }),
   updateDoNotContact: (id: number, doNotContact: boolean) =>
     api.patch(`/leads/${id}`, { doNotContact }),
 };

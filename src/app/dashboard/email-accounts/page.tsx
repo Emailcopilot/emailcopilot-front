@@ -13,6 +13,7 @@ import ProvidersOption from "@/components/layout/features/emailAccount/Providers
 import { useEmailAccountStore } from "@/store/emailAccountStore";
 import OtherProviderPopUp from "@/components/ui/NewCopilot/StepTwo/OtherProviderPopUp";
 import { useI18n } from "@/lib/i18n";
+
 import { useDemoMode } from "@/lib/demo/demo-mode";
 import { DEMO_EMAIL_ACCOUNTS } from "@/lib/demo/demo-data";
 

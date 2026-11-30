@@ -57,9 +57,15 @@ export default function StatCard({
   }
 
   const isNumericChange = typeof change === "number";
-  const isPositive = isNumericChange ? (change as number) >= 0 : true;
+  // No change (0%) is neutral: grey, no arrow. Green/up only for real growth.
+  const isFlat = isNumericChange && (change as number) === 0;
+  const isPositive = isNumericChange ? (change as number) > 0 : true;
   const TrendIcon = isPositive ? ArrowUp : ArrowDown;
-  const trendColor = isPositive ? "text-emerald-500" : "text-red-500";
+  const trendColor = isFlat
+    ? "text-fg-muted"
+    : isPositive
+      ? "text-emerald-500"
+      : "text-red-500";
 
   return (
     <div data-tour={dataTour} className="bg-surface border border-line rounded-lg p-5 w-full">
@@ -85,7 +91,9 @@ export default function StatCard({
           <span className="text-fg-muted">{footnote}</span>
         ) : label !== "Copilots" ? (
           <>
-            <TrendIcon size={14} className={trendColor} strokeWidth={2.5} />
+            {!isFlat && (
+              <TrendIcon size={14} className={trendColor} strokeWidth={2.5} />
+            )}
             <span className={`font-semibold ${trendColor}`}>
               {Math.abs(change as number)}%
             </span>

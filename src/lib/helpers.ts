@@ -323,6 +323,27 @@ export function getBrowserTimeZone(): string {
   }
 }
 
+/**
+ * Timezone a new flight schedule should start with: the one the user picked
+ * most recently (latest updated/created saved schedule with a valid zone),
+ * otherwise the browser's own zone.
+ */
+export function preferredTimeZone(
+  schedules: {
+    id?: number;
+    timezone?: string | null;
+    createdAt?: string;
+    updatedAt?: string;
+  }[] = [],
+): string {
+  const time = (s: { createdAt?: string; updatedAt?: string }) =>
+    Date.parse(s.updatedAt ?? s.createdAt ?? "") || 0;
+  const latest = schedules
+    .filter((s) => isValidTimeZone(s.timezone))
+    .sort((a, b) => time(b) - time(a) || (b.id ?? 0) - (a.id ?? 0))[0];
+  return latest?.timezone || getBrowserTimeZone();
+}
+
 /** True when the runtime's timezone data recognises this IANA name. */
 export function isValidTimeZone(timeZone?: string | null): boolean {
   if (!timeZone) return false;

@@ -20,7 +20,7 @@ export function TourTriggerButton({
       onClick={() => startTour({ fromBeginning })}
       className={
         className ??
-        "flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+        "flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs sm:text-sm font-medium text-fg-2 hover:bg-muted transition-colors"
       }
     >
       <Compass size={15} className="text-primary" />
