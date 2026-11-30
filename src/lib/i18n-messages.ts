@@ -8,6 +8,17 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Je copilot verstuurt elke dag zoveel mogelijk e-mails. Boven ongeveer {n} cold e-mails per dag per mailbox wordt de kans groter dat je in spam belandt of door je e-mailprovider wordt geblokkeerd. We raden 20–50 per dag aan.",
+  "Above the recommended {n} per day":
+    "Boven de aanbevolen {n} per dag",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Meer dan {n} cold e-mails per dag vanuit één mailbox vergroot de kans dat je in spam belandt of door je e-mailprovider wordt geblokkeerd.",
+  "More than your plan has left":
+    "Meer dan je abonnement nog over heeft",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Dit schema verstuurt ongeveer {volume} e-mails per maand, maar je abonnement heeft deze maand nog {remaining} over. Het versturen pauzeert zodra het tegoed op is.",
   // Navigation
   Overview: "Overzicht",
   Setup: "Instellen",
@@ -1088,6 +1099,17 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Dein Copilot sendet jeden Tag so viele E-Mails wie möglich. Ab etwa {n} Cold-E-Mails pro Tag und Postfach steigt das Risiko, im Spam zu landen oder von deinem E-Mail-Anbieter blockiert zu werden. Wir empfehlen 20–50 pro Tag.",
+  "Above the recommended {n} per day":
+    "Über den empfohlenen {n} pro Tag",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Mehr als {n} Cold-E-Mails pro Tag aus einem Postfach erhöhen das Risiko, im Spam zu landen oder von deinem E-Mail-Anbieter blockiert zu werden.",
+  "More than your plan has left":
+    "Mehr, als dein Tarif noch übrig hat",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Dieser Zeitplan sendet etwa {volume} E-Mails pro Monat, dein Tarif hat diesen Monat aber nur noch {remaining} übrig. Der Versand pausiert, sobald das Kontingent aufgebraucht ist.",
   Overview: "Übersicht",
   Setup: "Einrichtung",
   "Email Accounts": "E-Mail-Konten",
@@ -2182,6 +2204,17 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Votre copilot envoie chaque jour autant d'e-mails que possible. Au-delà d'environ {n} e-mails de prospection par jour et par boîte, le risque d'arriver en spam ou d'être bloqué par votre fournisseur augmente. Nous recommandons 20 à 50 par jour.",
+  "Above the recommended {n} per day":
+    "Au-delà des {n} par jour recommandés",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Envoyer plus de {n} e-mails de prospection par jour depuis une seule boîte augmente le risque d'arriver en spam ou d'être bloqué par votre fournisseur.",
+  "More than your plan has left":
+    "Plus que ce qu'il reste dans votre forfait",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Ce planning envoie environ {volume} e-mails par mois, mais il vous en reste {remaining} ce mois-ci. L'envoi se met en pause lorsque le quota est épuisé.",
   Overview: "Vue d'ensemble",
   Setup: "Configuration",
   "Email Accounts": "Comptes e-mail",
@@ -3271,6 +3304,17 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Tu copilot envía tantos correos como puede cada día. A partir de unos {n} correos en frío por día y buzón, aumenta el riesgo de acabar en spam o de que tu proveedor te bloquee. Recomendamos 20–50 al día.",
+  "Above the recommended {n} per day":
+    "Por encima de los {n} diarios recomendados",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Enviar más de {n} correos en frío al día desde un buzón aumenta el riesgo de acabar en spam o de que tu proveedor te bloquee.",
+  "More than your plan has left":
+    "Más de lo que le queda a tu plan",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Este horario envía unos {volume} correos al mes, pero a tu plan le quedan {remaining} este mes. El envío se pausa cuando se agota el saldo.",
   Overview: "Resumen",
   Setup: "Configuración",
   "Email Accounts": "Cuentas de correo",
