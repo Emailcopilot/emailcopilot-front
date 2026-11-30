@@ -154,6 +154,31 @@ export const billingApi = {
     api.put("/billing/payment-method", data),
 };
 
+// ─── Analytics ────────────────────────────────────────────────────────────────
+// GET /analytics/dashboard?period=7d|14d|30d → current vs previous period
+// (dates in UTC) plus a day-by-day list. Emails counted by sentAt, replies by
+// repliedAt; copilots = non-archived copilots of the signed-in user.
+
+export type AnalyticsPeriod = "7d" | "14d" | "30d";
+
+export type DashboardAnalytics = {
+  period: AnalyticsPeriod;
+  current: { from: string; to: string };
+  previous: { from: string; to: string; label?: string };
+  summary: {
+    emailsSent: { value: number; changePercent: number };
+    replies: { value: number; changePercent: number };
+    replyRate: { value: number; changePercent: number };
+    copilots: { value: number };
+  };
+  daily: { date: string; emailsSent: number; replies: number }[];
+};
+
+export const analyticsApi = {
+  dashboard: (period: AnalyticsPeriod) =>
+    api.get<DashboardAnalytics>("/analytics/dashboard", { params: { period } }),
+};
+
 // ─── Leads ────────────────────────────────────────────────────────────────────
 // Schema: leads — status: "sent"|"opened"|"replied"|"bounced"
 // GET /leads?status=sent&page=1&limit=20 → { data: Lead[], meta: PaginatedMeta }
