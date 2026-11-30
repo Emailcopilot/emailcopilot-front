@@ -13,6 +13,7 @@ import DashboardHeader from "@/components/layout/DashboardHeader";
 import DashboardContainer from "@/components/layout/DashboardContainer";
 import Pagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
+import { preferredTimeZone } from "@/lib/helpers";
 
 interface CopilotLite {
   id: number;
@@ -180,6 +181,7 @@ export default function FlightSchedulePage() {
       {isModalOpen && (
         <FlightScheduleFormModal
           schedule={editingSchedule}
+          defaultTimezone={preferredTimeZone(schedules)}
           onClose={closeModal}
           onSave={handleSave}
         />
