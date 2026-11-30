@@ -11,6 +11,7 @@ import type { Schedule } from "./FlightScheduleCard";
 import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
 import { useUser } from "@clerk/nextjs";
+import SendVolumeNotice from "./SendVolumeNotice";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -37,6 +38,8 @@ export type SchedulePayload = Omit<Schedule, "id">;
 
 interface FlightScheduleFormModalProps {
   schedule: Schedule | null;
+  /** Timezone for a new schedule (the user's last chosen one). */
+  defaultTimezone?: string;
   onClose: () => void;
   onSave: (data: SchedulePayload) => Promise<void>;
 }
@@ -45,6 +48,7 @@ interface FlightScheduleFormModalProps {
 
 export default function FlightScheduleFormModal({
   schedule,
+  defaultTimezone,
   onClose,
   onSave,
 }: FlightScheduleFormModalProps) {
@@ -57,7 +61,7 @@ export default function FlightScheduleFormModal({
   const [name, setName] = useState(schedule?.name ?? "Default");
   const [sendLimit, setSendLimit] = useState(schedule?.sendLimit ?? 30);
   const [sendLimitActive, setSendLimitActive] = useState(
-    schedule?.sendLimitActive ?? false,
+    schedule?.sendLimitActive ?? true,
   );
   const [activeDays, setActiveDays] = useState<number[]>(
     schedule?.activeDays ?? [1, 2, 3, 4, 5],
@@ -74,6 +78,7 @@ export default function FlightScheduleFormModal({
   const [timezone, setTimezone] = useState(
     schedule?.timezone ||
       getStoredDefaultTimeZone(user?.id) ||
+      defaultTimezone ||
       getBrowserTimeZone(),
   );
 
@@ -221,21 +226,13 @@ export default function FlightScheduleFormModal({
                     {t("Recommended: 20–50 per day")}
                   </span>
                 </div>
-              ) : (
-                <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
-                  <CircleAlert className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-sm font-bold text-fg mb-0.5">
-                      {t("Unlimited sending")}
-                    </h4>
-                    <p className="text-xs text-fg-2 font-medium leading-relaxed">
-                      {t(
-                        "Your copilot will send as many emails as possible within the active hours each day.",
-                      )}
-                    </p>
-                  </div>
-                </div>
-              )}
+              ) : null}
+              <SendVolumeNotice
+                className={sendLimitActive ? "mt-3" : ""}
+                sendLimitActive={sendLimitActive}
+                sendLimit={sendLimit}
+                activeDays={activeDays}
+              />
             </div>
 
             {/* ── Active days ───────────────────────────────────────────── */}

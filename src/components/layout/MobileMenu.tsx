@@ -27,7 +27,7 @@ export default function MobileMenu() {
   };
 
   return (
-    <div className="z-120 relative">
+    <div className="z-120 sticky top-0">
       {/* Mobile top bar: logo + menu button, so the button never covers page content */}
       <div className="md:hidden flex items-center justify-between h-14 pl-4 pr-2 bg-surface border-b border-line">
         <Link href="/dashboard" aria-label="Overview">

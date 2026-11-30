@@ -14,6 +14,7 @@ export interface Schedule {
   sendingHoursActive: boolean;
   timezone: string;
   createdAt?: string;
+  updatedAt?: string;
 }
 
 interface FlightScheduleCardProps {

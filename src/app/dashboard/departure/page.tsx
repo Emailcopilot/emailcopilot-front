@@ -18,6 +18,7 @@ import DashboardHeader from "@/components/layout/DashboardHeader";
 import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import ExportLeadsMenu from "@/components/ui/departure/ExportLeadsMenu";
 import CopilotToolbar, {
   type StatusOption,
   type ViewMode,
@@ -476,6 +477,7 @@ function LeadsPageContent() {
           viewMode={viewMode}
           onViewModeChange={setViewMode}
           searchPlaceholder="Search company, email, website or phone..."
+          actions={<ExportLeadsMenu />}
         />
       </div>
 

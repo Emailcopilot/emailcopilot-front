@@ -31,6 +31,8 @@ interface PerformanceChartProps {
   onRangeChange?: (range: DateRange) => void;
   /** Daily numbers aren't available yet: show a greyed-out placeholder. */
   comingSoon?: boolean;
+  /** Day-by-day numbers from the API (YYYY-MM-DD, UTC). Used instead of leads. */
+  daily?: { date: string; emailsSent: number; replies: number }[];
 }
 
 interface CustomTooltipPayloadItem {
@@ -112,7 +114,11 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
     <div className="bg-surface border border-line rounded-lg px-3 py-2 shadow-md text-sm">
       <div className="font-semibold text-fg mb-1">{label}</div>
       {payload.map((p) => (
-        <div key={p.dataKey} style={{ color: p.stroke ?? p.color }}>
+        // A value of 0 is shown neutral (grey) instead of in the series colour.
+        <div
+          key={p.dataKey}
+          style={{ color: Number(p.value) === 0 ? "#9ca3af" : (p.stroke ?? p.color) }}
+        >
           {p.name}: {p.value}
         </div>
       ))}
@@ -125,6 +131,7 @@ export default function PerformanceChart({
   range: externalRange,
   onRangeChange,
   comingSoon = false,
+  daily,
 }: PerformanceChartProps) {
   const { t, locale } = useI18n();
   const { isDark } = useTheme();
@@ -151,6 +158,20 @@ export default function PerformanceChart({
   );
 
   const data: PerformanceDataPoint[] = React.useMemo(() => {
+    const dateLocale = locale === "en" ? "en-US" : locale;
+    if (daily) {
+      return daily.map((d) => ({
+        // API dates are calendar days in UTC: format them as such.
+        date: new Date(`${d.date}T12:00:00Z`).toLocaleDateString(dateLocale, {
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        }),
+        emailsSent: d.emailsSent,
+        replies: d.replies,
+      }));
+    }
+
     const days = periodToDays(activeRange);
 
     const items = chartItems.slice(-days);
@@ -165,7 +186,7 @@ export default function PerformanceChart({
         replies: item.replies,
       };
     });
-  }, [chartItems, activeRange, locale]);
+  }, [daily, chartItems, activeRange, locale]);
 
   if (comingSoon) {
     return (

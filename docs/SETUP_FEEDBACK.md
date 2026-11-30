@@ -1,5 +1,12 @@
 # Automatic copilot setup feedback
 
+> **Update 2026-11-30 (Deborah/Kareem, Freedcamp Task 1):** the popup is now offered **only after a
+> successful launch** of a copilot — test emails no longer qualify (not even the second one). After the
+> wizard launch the user lands on `/dashboard/copilots/launched?id=…`; the popup can appear there about
+> 4 seconds after the confirmation renders (marker `[data-setup-feedback-launched]`), or on the
+> `/dashboard/copilots` list as before. Sections below that mention "second test" describe the old rule.
+
+
 ## Current popup-only preview
 
 The dashboard uses session-only feedback progress instead of `/api/feedback`.

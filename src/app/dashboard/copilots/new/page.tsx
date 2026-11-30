@@ -82,7 +82,9 @@ function NewCopilotPageContent() {
       firstRender.current = false;
       return;
     }
+    // Desktop scrolls inside <main>; phones scroll the page itself.
     document.getElementById("dashboard-main")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [currentStep]);
 
   // Define steps with their respective components and sidebar content
@@ -192,8 +194,10 @@ function NewCopilotPageContent() {
             {
               id: copilot.id,
               name: copilot.name,
-              description: copilot.description,
-              goal: copilot.goal,
+              // Optional fields can be null in the API; the form and the
+              // PUT validation expect strings.
+              description: copilot.description ?? "",
+              goal: copilot.goal ?? "",
               emailAccountId: EmailAccountId
                 ? parseInt(EmailAccountId, 10)
                 : copilot.emailAccountId,
@@ -208,8 +212,8 @@ function NewCopilotPageContent() {
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {
                 name: "Default",
-                sendLimit: null,
-                sendLimitActive: false,
+                sendLimit: 30,
+                sendLimitActive: true,
                 activeDays: [1, 2, 3, 4, 5],
                 sendingHours: { start: "08:00", end: "17:00" },
                 sendingHoursActive: false,
@@ -261,8 +265,10 @@ function NewCopilotPageContent() {
           loadCopilot(
             {
               name: t("Copy of {name}", { name: copilot.name }),
-              description: copilot.description,
-              goal: copilot.goal,
+              // Optional fields can be null in the API; the form and the
+              // PUT validation expect strings.
+              description: copilot.description ?? "",
+              goal: copilot.goal ?? "",
               emailAccountId: copilot.emailAccountId,
               targetAudienceId: copilot.targetAudienceId,
               templateId: copilot.templateId,
@@ -275,8 +281,8 @@ function NewCopilotPageContent() {
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {
                 name: "Default",
-                sendLimit: null,
-                sendLimitActive: false,
+                sendLimit: 30,
+                sendLimitActive: true,
                 activeDays: [1, 2, 3, 4, 5],
                 sendingHours: { start: "08:00", end: "17:00" },
                 sendingHoursActive: false,
@@ -397,11 +403,11 @@ function NewCopilotPageContent() {
         if (!Number.isSafeInteger(id) || id < 1) throw new Error("The launch response did not include a valid copilot ID.");
         clearDemoPending();
         return id;
-      }, () => {
+      }, (launchedId) => {
         clearDemoPending();
         toast.success(t("Copilot launch accepted."));
         resetStore();
-        router.push("/dashboard/copilots");
+        router.push(`/dashboard/copilots/launched?id=${launchedId}`);
       });
     } catch (error) {
       // Backend fallback for the copilot allowance: show the upgrade dialog

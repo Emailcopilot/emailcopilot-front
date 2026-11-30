@@ -6,6 +6,11 @@ export function canPlaceFeedback(document: Document, pathname: string, offer: Fe
       [...document.querySelectorAll<HTMLElement>("[data-setup-feedback-final-step]")]
         .some((element) => element.dataset.setupFeedbackFinalStep === offer.campaignId);
   }
+  // After a launch: on the "Copilot launched" page (its marker appears a few
+  // seconds after the confirmation is shown) or on the copilots list.
+  if (pathname === "/dashboard/copilots/launched") {
+    return document.querySelector("[data-setup-feedback-launched]") !== null;
+  }
   return pathname === "/dashboard/copilots" &&
     document.querySelector("[data-setup-feedback-copilots]") !== null;
 }

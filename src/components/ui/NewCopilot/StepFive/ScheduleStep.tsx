@@ -7,9 +7,9 @@ import { Clock, Minus, Plus, ChevronDown, CircleAlert } from "lucide-react";
 import { flightSchedulesApi } from "@/lib/api";
 import {
   baseScheduleName,
-  getBrowserTimeZone,
   getStoredDefaultTimeZone,
   isValidTimeZone,
+  preferredTimeZone,
   nextScheduleCopyName,
   saveStoredDefaultTimeZone,
 } from "@/lib/helpers";
@@ -22,6 +22,7 @@ import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
 import { useUser } from "@clerk/nextjs";
 import { useDemoMode } from "@/lib/demo/demo-mode";
+import SendVolumeNotice from "@/components/ui/flightSchedule/SendVolumeNotice";
 
 const DAYS = [
   { value: 1, label: "Mon" },
@@ -99,20 +100,23 @@ export default function ScheduleStep() {
     (s.name ?? "").toLowerCase().includes(scheduleSearch.trim().toLowerCase()),
   );
 
-  // A brand-new (unlinked) schedule starts on the visitor's own zone instead
-  // of the hardcoded default, so the picker opens where the user actually is.
+  // A brand-new (unlinked) schedule starts on the timezone the user chose
+  // last (latest saved schedule), or else the visitor's own zone, instead of
+  // the hardcoded default. Waits for the saved schedules to load.
   const preselectedTimeZone = useRef(false);
   useEffect(() => {
-    if (!isLoaded || preselectedTimeZone.current) return;
+    if (!isLoaded || schedulesLoading || preselectedTimeZone.current) return;
     preselectedTimeZone.current = true;
     if (selectedId || isDemo) return;
 
     const current = schedule.timezone;
-    if (current !== DEFAULT_TIMEZONE && isValidTimeZone(current)) return;
-
-    updateFlightSchedule({
-      timezone: getStoredDefaultTimeZone(user?.id) ?? getBrowserTimeZone(),
-    });
+    if (current === DEFAULT_TIMEZONE || !isValidTimeZone(current)) {
+      updateFlightSchedule({
+        timezone:
+          getStoredDefaultTimeZone(user?.id) ??
+          preferredTimeZone(savedSchedules),
+      });
+    }
   }, [
     isLoaded,
     selectedId,
@@ -120,6 +124,8 @@ export default function ScheduleStep() {
     schedule.timezone,
     updateFlightSchedule,
     user?.id,
+    schedulesLoading,
+    savedSchedules,
   ]);
 
   // Local text for the daily limit so the field can be cleared/typed freely.
@@ -386,21 +392,20 @@ export default function ScheduleStep() {
                 <div className="text-xs text-fg-subtle mt-2">
                   {t("Recommended: 20-50 per day for best deliverability")}
                 </div>
+                <SendVolumeNotice
+                  className="mt-3"
+                  sendLimitActive
+                  sendLimit={schedule.sendLimit}
+                  activeDays={schedule.activeDays}
+                />
               </div>
             ) : (
-              <div className=" w-full flex items-start gap-3 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
-                <CircleAlert className="w-6 h-6 text-blue-500 shrink-0" />
-                <div>
-                  <h3 className="text-sm font-bold text-fg mb-1">
-                    {t("Unlimited sending")}
-                  </h3>
-                  <p className="text-xs text-fg-2 font-medium leading-relaxed">
-                    {t(
-                      "Your copilot will send as many emails as possible within the active hours each day.",
-                    )}
-                  </p>
-                </div>
-              </div>
+              <SendVolumeNotice
+                className="w-full"
+                sendLimitActive={false}
+                sendLimit={schedule.sendLimit}
+                activeDays={schedule.activeDays}
+              />
             )}
             <div className="pt-2">
               <button

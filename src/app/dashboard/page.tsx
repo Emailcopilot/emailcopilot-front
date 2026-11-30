@@ -13,6 +13,8 @@ import StatCard from "@/components/ui/overview/StatCard";
 import { getPeriodStats, getDateRange, periodToDays } from "@/lib/helpers";
 import QuickStart from "@/components/ui/overview/QuickStart";
 import { useState, useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { analyticsApi, type AnalyticsPeriod } from "@/lib/api";
 import DepartureCard from "@/components/ui/overview/DepartureCard";
 import CopilotsCard from "@/components/ui/overview/CopilotsCard";
 import CopilotFooter from "@/components/ui/NewCopilot/CopilotFooter";
@@ -27,12 +29,11 @@ import { useDemoMode } from "@/lib/demo/demo-mode";
 import { DEMO_COPILOTS, DEMO_LEADS } from "@/lib/demo/demo-data";
 import { TourTriggerButton } from "@/components/tour";
 
-/**
- * The API has no per-day stats yet (GET /leads returns 20 leads and sentAt is
- * empty), so period numbers and the chart are greyed out. Flip to true once the
- * back-end delivers daily stats.
- */
-const DAILY_STATS_LIVE = false;
+const PERIOD_PARAM: Record<DateRange, AnalyticsPeriod> = {
+  "Last 7 days": "7d",
+  "Last 14 days": "14d",
+  "Last 30 days": "30d",
+};
 
 export default function OverviewPage() {
   const { leads, getAllLeads } = useLeadStore();
@@ -84,6 +85,17 @@ export default function OverviewPage() {
     [displayLeads],
   );
 
+  // Period numbers + chart come from GET /analytics/dashboard (dates in UTC).
+  const analytics = useQuery({
+    queryKey: ["analytics-dashboard", PERIOD_PARAM[period]],
+    queryFn: () =>
+      analyticsApi.dashboard(PERIOD_PARAM[period]).then((r) => r.data),
+    enabled: !isDemo,
+  });
+  const summary = analytics.data?.summary;
+  const live = !!summary && !isDemo;
+  const dateLocale = locale === "en" ? "en-US" : locale;
+
   const sentStats = useMemo(
     () =>
       getPeriodStats(
@@ -95,7 +107,6 @@ export default function OverviewPage() {
       ),
     [leadChartItems, period],
   );
-
   const replyStats = useMemo(
     () =>
       getPeriodStats(
@@ -107,57 +118,64 @@ export default function OverviewPage() {
       ),
     [leadChartItems, period],
   );
-
   const replyRate =
     sentStats.total > 0 ? (replyStats.total / sentStats.total) * 100 : 0;
 
-  const comparisonLabel = useMemo(
-    () =>
-      t("vs {range}", {
+  const comparisonLabel = useMemo(() => {
+    const prev = analytics.data?.previous;
+    if (!prev) {
+      return t("vs {range}", {
         range: getDateRange(
           periodToDays(period),
           locale === "en" ? "en-US" : locale,
         ),
-      }),
-    [period, t, locale],
-  );
+      });
+    }
+    const fmt = (d: string) =>
+      new Date(`${d}T12:00:00Z`).toLocaleDateString(dateLocale, {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      });
+    return t("vs {range}", { range: `${fmt(prev.from)} - ${fmt(prev.to)}` });
+  }, [analytics.data, dateLocale, locale, period, t]);
 
-  // Total over all copilots, accurate until daily stats exist.
-  const totalSent = (copilots ?? []).reduce(
+  // Fallback while the analytics call is loading or failed: all-time total
+  // over all copilots, period metrics greyed out.
+  const totalSent = (displayCopilots ?? []).reduce(
     (sum, c) => sum + (Number(c.emailsSent) || 0),
     0,
   );
+  const num = (n: number) => n.toLocaleString(dateLocale);
 
   const stats = [
     {
       label: "Emails Sent",
-      value: DAILY_STATS_LIVE
-        ? sentStats.total
-        : totalSent.toLocaleString(locale === "en" ? "en-US" : locale),
-      change: sentStats.percentageChange,
+      value: live ? num(summary.emailsSent.value) : num(totalSent),
+      change: live ? summary.emailsSent.changePercent : 0,
       comparisonLabel,
       icon: Send,
-      footnote: DAILY_STATS_LIVE ? undefined : t("All time"),
+      footnote: live ? undefined : t("All time"),
     },
     {
       label: "Replies",
-      value: replyStats.total,
-      change: replyStats.percentageChange,
+      value: live ? num(summary.replies.value) : replyStats.total,
+      change: live ? summary.replies.changePercent : replyStats.percentageChange,
       comparisonLabel,
       icon: BarChart3,
-      comingSoon: true,
+      comingSoon: !live && !isDemo,
     },
     {
       label: "Reply Rate",
-      value: `${replyRate.toFixed(1)}%`,
-      change: 0,
+      value: live ? `${summary.replyRate.value.toFixed(1)}%` : `${replyRate.toFixed(1)}%`,
+      change: live ? summary.replyRate.changePercent : 0,
       comparisonLabel,
       icon: Users,
-      comingSoon: true,
+      comingSoon: !live && !isDemo,
     },
     {
       label: "Copilots",
-      value: displayCopilots?.length ?? 0,
+      value: live ? summary.copilots.value : (displayCopilots?.length ?? 0),
       change: 0,
       comparisonLabel,
       icon: Bot,
@@ -203,9 +221,10 @@ export default function OverviewPage() {
       </div>
       <Chart
         leads={displayLeads}
+        daily={live ? analytics.data?.daily : undefined}
         range={period}
         onRangeChange={(newRange) => setPeriod(newRange)}
-        comingSoon={!DAILY_STATS_LIVE}
+        comingSoon={!isDemo && analytics.isError}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
         <CopilotsCard copilots={isDemo ? DEMO_COPILOTS : undefined} />

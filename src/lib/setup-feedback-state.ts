@@ -53,7 +53,9 @@ export function applyFeedbackCommand(current: FeedbackRecord, command: FeedbackC
   let offerId: string | null = null;
   let claimed = false;
   if (!record.submission) {
-    const eligible = () => record.successfulTests >= 2 || record.hasLaunched;
+    // Feedback is asked only after a copilot was really launched (not after
+    // test emails), so the user has lived the whole setup experience.
+    const eligible = () => record.hasLaunched;
     const snoozed = () => record.snoozedUntil !== null && now < record.snoozedUntil;
     if (command.operation === "success") {
       const key = `${command.event.kind}:${command.event.eventId}`;
@@ -61,7 +63,10 @@ export function applyFeedbackCommand(current: FeedbackRecord, command: FeedbackC
         if (command.event.kind === "test-email") record.successfulTests = Math.min(2, record.successfulTests + 1);
         else record.hasLaunched = true;
         record.sequence++;
-        record.events[key] = { sequence: record.sequence, offered: eligible() && !snoozed() };
+        record.events[key] = {
+          sequence: record.sequence,
+          offered: command.event.kind === "launch" && eligible() && !snoozed(),
+        };
         record.revision++;
       }
       const event = record.events[key];

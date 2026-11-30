@@ -8,6 +8,17 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Je copilot verstuurt elke dag zoveel mogelijk e-mails. Boven ongeveer {n} cold e-mails per dag per mailbox wordt de kans groter dat je in spam belandt of door je e-mailprovider wordt geblokkeerd. We raden 20–50 per dag aan.",
+  "Above the recommended {n} per day":
+    "Boven de aanbevolen {n} per dag",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Meer dan {n} cold e-mails per dag vanuit één mailbox vergroot de kans dat je in spam belandt of door je e-mailprovider wordt geblokkeerd.",
+  "More than your plan has left":
+    "Meer dan je abonnement nog over heeft",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Dit schema verstuurt ongeveer {volume} e-mails per maand, maar je abonnement heeft deze maand nog {remaining} over. Het versturen pauzeert zodra het tegoed op is.",
   // Navigation
   Overview: "Overzicht",
   Setup: "Instellen",
@@ -104,6 +115,64 @@ const nl: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots konden niet worden gearchiveerd. Probeer het opnieuw.",
   "Loading...": "Laden...",
+  "Your test email is in your inbox":
+    "Je testmail staat in je inbox",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Verstuurd naar {email} op {date}: precies wat je prospects ontvangen, met ingevulde variabelen.",
+  "Back to Overview":
+    "Terug naar Overzicht",
+  "Companies queued":
+    "Bedrijven in de wachtrij",
+  "Copilot launched":
+    "Copilot gelanceerd",
+  "Go to Copilots":
+    "Naar Copilots",
+  "Replies land in your own inbox":
+    "Reacties komen in je eigen inbox",
+  "Searching…":
+    "Zoeken…",
+  "Sending pace":
+    "Verzendtempo",
+  "Status":
+    "Status",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "De copilot staat klaar en begint met versturen zodra je tegoed wordt vernieuwd of je je abonnement upgradet.",
+  "View Departure":
+    "Bekijk Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Je kunt deze copilot altijd pauzeren, bewerken of stoppen via Copilots. Niets ligt vast.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Je copilot is live. Je kunt hem volgen via Copilots en Departure.",
+  "Your monthly email allowance is used up":
+    "Je maandelijkse e-mailtegoed is op",
+  "at any time of day":
+    "op elk moment van de dag",
+  "between {start} and {end}":
+    "tussen {start} en {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "is nu live. De eerste e-mails gaan {when} weg vanaf {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "is nu live. De eerste e-mails gaan {when} weg, {pace}, {window}.",
+  "on {date}":
+    "op {date}",
+  "today":
+    "vandaag",
+  "tomorrow":
+    "morgen",
+  "without a daily limit":
+    "zonder daglimiet",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. De copilot begint het gesprek; antwoorden doe je zelf.",
+  "{n} a day":
+    "{n} per dag",
+  "Export leads": "Leads exporteren",
+  "All leads of all copilots, optionally within a date range.": "Alle leads van alle copilots, eventueel binnen een periode.",
+  "This month": "Deze maand",
+  "The end date must be on or after the start date.": "De einddatum moet op of na de startdatum liggen.",
+  "Format": "Formaat",
+  "Exporting…": "Exporteren…",
+  "Export downloaded.": "Export gedownload.",
+  "Export failed. Please try again.": "Exporteren mislukt. Probeer het opnieuw.",
   "No copilots yet": "Nog geen copilots",
   "No copilots yet.": "Nog geen copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -242,6 +311,14 @@ const nl: Messages = {
   "Reply Rate": "Antwoordpercentage",
   "This metric isn't live yet": "Deze statistiek is nog niet live",
   "Coming soon": "Binnenkort",
+  "Sent this month":
+    "Verzonden deze maand",
+  "{count} sent this month":
+    "{count} verzonden deze maand",
+  "Emails sent from this address this month.":
+    "E-mails die deze maand vanaf dit adres zijn verzonden.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "E-mails die deze maand vanaf dit adres zijn verzonden. Je abonnement staat {max} e-mails per maand toe, voor alle adressen samen.",
   "View all": "Bekijk alles",
   Performance: "Prestaties",
   "Last 7 days": "Laatste 7 dagen",
@@ -793,6 +870,19 @@ const nl: Messages = {
   "Review your settings and finish the open steps before launching.":
     "Controleer je instellingen en rond de open stappen af voordat je lanceert.",
   "Not specified": "Niet opgegeven",
+  "Type a name…": "Typ een naam…",
+  "Example:": "Voorbeeld:",
+  "Optional": "Optioneel",
+  "Who is this copilot for, and what does it offer?": "Voor wie is deze copilot en wat biedt hij aan?",
+  "Who do you want to reach, and what do you offer?": "Wie wil je bereiken en wat bied je aan?",
+  "Reach out to private jet operators in Amsterdam and introduce our services": "Benader privéjetmaatschappijen in Amsterdam en introduceer onze diensten",
+  "What result do you want from these emails?": "Welk resultaat wil je met deze e-mails?",
+  "Pick a goal above or type your own…": "Kies hierboven een doel of typ je eigen doel…",
+  "Book meetings": "Afspraken boeken",
+  "Get replies": "Reacties krijgen",
+  "Generate leads": "Leads genereren",
+  "Sell a product": "Een product verkopen",
+  "Not filled in yet": "Nog niet ingevuld",
   "Sending as": "Verstuurd als",
   Location: "Locatie",
   "Est. audience size": "Geschatte grootte",
@@ -1009,6 +1099,17 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Dein Copilot sendet jeden Tag so viele E-Mails wie möglich. Ab etwa {n} Cold-E-Mails pro Tag und Postfach steigt das Risiko, im Spam zu landen oder von deinem E-Mail-Anbieter blockiert zu werden. Wir empfehlen 20–50 pro Tag.",
+  "Above the recommended {n} per day":
+    "Über den empfohlenen {n} pro Tag",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Mehr als {n} Cold-E-Mails pro Tag aus einem Postfach erhöhen das Risiko, im Spam zu landen oder von deinem E-Mail-Anbieter blockiert zu werden.",
+  "More than your plan has left":
+    "Mehr, als dein Tarif noch übrig hat",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Dieser Zeitplan sendet etwa {volume} E-Mails pro Monat, dein Tarif hat diesen Monat aber nur noch {remaining} übrig. Der Versand pausiert, sobald das Kontingent aufgebraucht ist.",
   Overview: "Übersicht",
   Setup: "Einrichtung",
   "Email Accounts": "E-Mail-Konten",
@@ -1101,6 +1202,64 @@ const de: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} Copilots konnten nicht archiviert werden. Bitte versuche es erneut.",
   "Loading...": "Wird geladen...",
+  "Your test email is in your inbox":
+    "Deine Test-E-Mail ist in deinem Posteingang",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Gesendet an {email} am {date}: genau das, was deine Interessenten erhalten, mit ausgefüllten Variablen.",
+  "Back to Overview":
+    "Zurück zur Übersicht",
+  "Companies queued":
+    "Unternehmen in der Warteschlange",
+  "Copilot launched":
+    "Copilot gestartet",
+  "Go to Copilots":
+    "Zu den Copilots",
+  "Replies land in your own inbox":
+    "Antworten landen in deinem eigenen Posteingang",
+  "Searching…":
+    "Suche läuft…",
+  "Sending pace":
+    "Versandtempo",
+  "Status":
+    "Status",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "Der Copilot ist bereit und beginnt mit dem Versand, sobald dein Kontingent erneuert wird oder du deinen Tarif upgradest.",
+  "View Departure":
+    "Departure ansehen",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Du kannst diesen Copilot jederzeit unter Copilots pausieren, bearbeiten oder stoppen. Nichts ist festgelegt.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Dein Copilot ist live. Du kannst ihn unter Copilots und Departure verfolgen.",
+  "Your monthly email allowance is used up":
+    "Dein monatliches E-Mail-Kontingent ist aufgebraucht",
+  "at any time of day":
+    "zu jeder Tageszeit",
+  "between {start} and {end}":
+    "zwischen {start} und {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "ist jetzt live. Die ersten E-Mails gehen {when} von {email} raus, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "ist jetzt live. Die ersten E-Mails gehen {when} raus, {pace}, {window}.",
+  "on {date}":
+    "am {date}",
+  "today":
+    "heute",
+  "tomorrow":
+    "morgen",
+  "without a daily limit":
+    "ohne Tageslimit",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. Der Copilot beginnt das Gespräch; antworten musst du selbst.",
+  "{n} a day":
+    "{n} pro Tag",
+  "Export leads": "Leads exportieren",
+  "All leads of all copilots, optionally within a date range.": "Alle Leads aller Copilots, optional in einem Zeitraum.",
+  "This month": "Dieser Monat",
+  "The end date must be on or after the start date.": "Das Enddatum muss am oder nach dem Startdatum liegen.",
+  "Format": "Format",
+  "Exporting…": "Wird exportiert…",
+  "Export downloaded.": "Export heruntergeladen.",
+  "Export failed. Please try again.": "Export fehlgeschlagen. Bitte versuche es erneut.",
   "No copilots yet": "Noch keine Copilots",
   "No copilots yet.": "Noch keine Copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -1243,6 +1402,14 @@ const de: Messages = {
   "Reply Rate": "Antwortrate",
   "This metric isn't live yet": "Diese Kennzahl ist noch nicht live",
   "Coming soon": "Demnächst",
+  "Sent this month":
+    "Diesen Monat gesendet",
+  "{count} sent this month":
+    "{count} diesen Monat gesendet",
+  "Emails sent from this address this month.":
+    "Diesen Monat von dieser Adresse gesendete E-Mails.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "Diesen Monat von dieser Adresse gesendete E-Mails. Dein Tarif erlaubt {max} E-Mails pro Monat für alle Adressen zusammen.",
   "View all": "Alle ansehen",
   Performance: "Leistung",
   "Last 7 days": "Letzte 7 Tage",
@@ -1809,6 +1976,19 @@ const de: Messages = {
   "Review your settings and finish the open steps before launching.":
     "Überprüfe deine Einstellungen und schließe die offenen Schritte vor dem Start ab.",
   "Not specified": "Nicht angegeben",
+  "Type a name…": "Namen eingeben…",
+  "Example:": "Beispiel:",
+  "Optional": "Optional",
+  "Who is this copilot for, and what does it offer?": "Für wen ist dieser Copilot und was bietet er an?",
+  "Who do you want to reach, and what do you offer?": "Wen möchtest du erreichen und was bietest du an?",
+  "Reach out to private jet operators in Amsterdam and introduce our services": "Privatjet-Betreiber in Amsterdam ansprechen und unsere Dienstleistungen vorstellen",
+  "What result do you want from these emails?": "Welches Ergebnis möchtest du mit diesen E-Mails erreichen?",
+  "Pick a goal above or type your own…": "Wähle oben ein Ziel oder gib dein eigenes ein…",
+  "Book meetings": "Termine buchen",
+  "Get replies": "Antworten erhalten",
+  "Generate leads": "Leads generieren",
+  "Sell a product": "Ein Produkt verkaufen",
+  "Not filled in yet": "Noch nicht ausgefüllt",
   "Sending as": "Senden als",
   Location: "Standort",
   "Est. audience size": "Geschätzte Größe",
@@ -2024,6 +2204,17 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Votre copilot envoie chaque jour autant d'e-mails que possible. Au-delà d'environ {n} e-mails de prospection par jour et par boîte, le risque d'arriver en spam ou d'être bloqué par votre fournisseur augmente. Nous recommandons 20 à 50 par jour.",
+  "Above the recommended {n} per day":
+    "Au-delà des {n} par jour recommandés",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Envoyer plus de {n} e-mails de prospection par jour depuis une seule boîte augmente le risque d'arriver en spam ou d'être bloqué par votre fournisseur.",
+  "More than your plan has left":
+    "Plus que ce qu'il reste dans votre forfait",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Ce planning envoie environ {volume} e-mails par mois, mais il vous en reste {remaining} ce mois-ci. L'envoi se met en pause lorsque le quota est épuisé.",
   Overview: "Vue d'ensemble",
   Setup: "Configuration",
   "Email Accounts": "Comptes e-mail",
@@ -2116,6 +2307,62 @@ const fr: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots n'ont pas pu être archivés. Veuillez réessayer.",
   "Loading...": "Chargement...",
+  "Your test email is in your inbox":
+    "Votre e-mail de test est dans votre boîte",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Envoyé à {email} le {date} : exactement ce que vos prospects reçoivent, variables remplies.",
+  "Back to Overview":
+    "Retour à l’aperçu",
+  "Companies queued":
+    "Entreprises en attente",
+  "Copilot launched":
+    "Copilot lancé",
+  "Go to Copilots":
+    "Aller aux Copilots",
+  "Replies land in your own inbox":
+    "Les réponses arrivent dans votre propre boîte",
+  "Searching…":
+    "Recherche…",
+  "Sending pace":
+    "Rythme d’envoi",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "Le copilot est prêt et commencera à envoyer dès que votre quota sera renouvelé ou que vous changerez d’offre.",
+  "View Departure":
+    "Voir Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Vous pouvez mettre en pause, modifier ou arrêter ce copilot à tout moment depuis Copilots. Rien n’est figé.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Votre copilot est en ligne. Vous pouvez le suivre depuis Copilots et Departure.",
+  "Your monthly email allowance is used up":
+    "Votre quota mensuel d’e-mails est épuisé",
+  "at any time of day":
+    "à toute heure de la journée",
+  "between {start} and {end}":
+    "entre {start} et {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "est maintenant en ligne. Les premiers e-mails partent {when} depuis {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "est maintenant en ligne. Les premiers e-mails partent {when}, {pace}, {window}.",
+  "on {date}":
+    "le {date}",
+  "today":
+    "aujourd’hui",
+  "tomorrow":
+    "demain",
+  "without a daily limit":
+    "sans limite quotidienne",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. Le copilot lance la conversation ; c’est à vous de répondre.",
+  "{n} a day":
+    "{n} par jour",
+  "Export leads": "Exporter les leads",
+  "All leads of all copilots, optionally within a date range.": "Tous les leads de tous les copilots, éventuellement sur une période.",
+  "This month": "Ce mois-ci",
+  "The end date must be on or after the start date.": "La date de fin doit être égale ou postérieure à la date de début.",
+  "Format": "Format",
+  "Exporting…": "Export en cours…",
+  "Export downloaded.": "Export téléchargé.",
+  "Export failed. Please try again.": "L’export a échoué. Veuillez réessayer.",
   "No copilots yet": "Aucun copilot pour l'instant",
   "No copilots yet.": "Aucun copilot pour l'instant.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -2258,6 +2505,14 @@ const fr: Messages = {
   "Reply Rate": "Taux de réponse",
   "This metric isn't live yet": "Cette statistique n'est pas encore disponible",
   "Coming soon": "Bientôt",
+  "Sent this month":
+    "Envoyés ce mois-ci",
+  "{count} sent this month":
+    "{count} envoyés ce mois-ci",
+  "Emails sent from this address this month.":
+    "E-mails envoyés depuis cette adresse ce mois-ci.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "E-mails envoyés depuis cette adresse ce mois-ci. Votre offre autorise {max} e-mails par mois pour l’ensemble des adresses.",
   "View all": "Tout voir",
   Performance: "Performances",
   "Last 7 days": "7 derniers jours",
@@ -2819,6 +3074,19 @@ const fr: Messages = {
   "Review your settings and finish the open steps before launching.":
     "Vérifiez vos paramètres et terminez les étapes restantes avant le lancement.",
   "Not specified": "Non renseigné",
+  "Type a name…": "Saisissez un nom…",
+  "Example:": "Exemple :",
+  "Optional": "Facultatif",
+  "Who is this copilot for, and what does it offer?": "À qui s’adresse ce copilot et que propose-t-il ?",
+  "Who do you want to reach, and what do you offer?": "Qui voulez-vous toucher et que proposez-vous ?",
+  "Reach out to private jet operators in Amsterdam and introduce our services": "Contacter les opérateurs de jets privés à Amsterdam et présenter nos services",
+  "What result do you want from these emails?": "Quel résultat attendez-vous de ces e-mails ?",
+  "Pick a goal above or type your own…": "Choisissez un objectif ci-dessus ou saisissez le vôtre…",
+  "Book meetings": "Obtenir des rendez-vous",
+  "Get replies": "Obtenir des réponses",
+  "Generate leads": "Générer des leads",
+  "Sell a product": "Vendre un produit",
+  "Not filled in yet": "Pas encore renseigné",
   "Sending as": "Envoi en tant que",
   Location: "Localisation",
   "Est. audience size": "Taille estimée",
@@ -3036,6 +3304,17 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // Send volume warnings
+  "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
+    "Tu copilot envía tantos correos como puede cada día. A partir de unos {n} correos en frío por día y buzón, aumenta el riesgo de acabar en spam o de que tu proveedor te bloquee. Recomendamos 20–50 al día.",
+  "Above the recommended {n} per day":
+    "Por encima de los {n} diarios recomendados",
+  "Sending more than {n} cold emails per day from one mailbox increases the chance of landing in spam or being blocked by your email provider.":
+    "Enviar más de {n} correos en frío al día desde un buzón aumenta el riesgo de acabar en spam o de que tu proveedor te bloquee.",
+  "More than your plan has left":
+    "Más de lo que le queda a tu plan",
+  "This schedule sends about {volume} emails a month, but your plan has {remaining} left this month. Sending pauses when the allowance runs out.":
+    "Este horario envía unos {volume} correos al mes, pero a tu plan le quedan {remaining} este mes. El envío se pausa cuando se agota el saldo.",
   Overview: "Resumen",
   Setup: "Configuración",
   "Email Accounts": "Cuentas de correo",
@@ -3128,6 +3407,62 @@ const es: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "No se pudieron archivar {count} copilots. Inténtalo de nuevo.",
   "Loading...": "Cargando...",
+  "Your test email is in your inbox":
+    "Tu correo de prueba está en tu bandeja",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Enviado a {email} el {date}: exactamente lo que reciben tus prospectos, con las variables rellenadas.",
+  "Back to Overview":
+    "Volver al resumen",
+  "Companies queued":
+    "Empresas en cola",
+  "Copilot launched":
+    "Copilot lanzado",
+  "Go to Copilots":
+    "Ir a Copilots",
+  "Replies land in your own inbox":
+    "Las respuestas llegan a tu propia bandeja",
+  "Searching…":
+    "Buscando…",
+  "Sending pace":
+    "Ritmo de envío",
+  "The copilot is ready and starts sending as soon as your allowance renews or you upgrade your plan.":
+    "El copilot está listo y empezará a enviar en cuanto se renueve tu cuota o mejores tu plan.",
+  "View Departure":
+    "Ver Departure",
+  "You can pause, edit or stop this copilot at any time from Copilots. Nothing is locked in.":
+    "Puedes pausar, editar o detener este copilot en cualquier momento desde Copilots. Nada queda fijo.",
+  "Your copilot is live. You can follow it from Copilots and Departure.":
+    "Tu copilot está activo. Puedes seguirlo desde Copilots y Departure.",
+  "Your monthly email allowance is used up":
+    "Has agotado tu cuota mensual de correos",
+  "at any time of day":
+    "a cualquier hora del día",
+  "between {start} and {end}":
+    "entre {start} y {end}",
+  "is now live. The first emails leave {when} from {email}, {pace}, {window}.":
+    "ya está activo. Los primeros correos salen {when} desde {email}, {pace}, {window}.",
+  "is now live. The first emails leave {when}, {pace}, {window}.":
+    "ya está activo. Los primeros correos salen {when}, {pace}, {window}.",
+  "on {date}":
+    "el {date}",
+  "today":
+    "hoy",
+  "tomorrow":
+    "mañana",
+  "without a daily limit":
+    "sin límite diario",
+  "{email}. The copilot starts the conversation; answering is up to you.":
+    "{email}. El copilot inicia la conversación; responder te toca a ti.",
+  "{n} a day":
+    "{n} al día",
+  "Export leads": "Exportar leads",
+  "All leads of all copilots, optionally within a date range.": "Todos los leads de todos los copilots, opcionalmente en un rango de fechas.",
+  "This month": "Este mes",
+  "The end date must be on or after the start date.": "La fecha final debe ser igual o posterior a la inicial.",
+  "Format": "Formato",
+  "Exporting…": "Exportando…",
+  "Export downloaded.": "Exportación descargada.",
+  "Export failed. Please try again.": "La exportación ha fallado. Inténtalo de nuevo.",
   "No copilots yet": "Aún no hay copilots",
   "No copilots yet.": "Aún no hay copilots.",
   "Build your first copilot to start sending personalized emails at scale.":
@@ -3271,6 +3606,14 @@ const es: Messages = {
   "Reply Rate": "Tasa de respuesta",
   "This metric isn't live yet": "Esta métrica aún no está disponible",
   "Coming soon": "Próximamente",
+  "Sent this month":
+    "Enviados este mes",
+  "{count} sent this month":
+    "{count} enviados este mes",
+  "Emails sent from this address this month.":
+    "Correos enviados desde esta dirección este mes.",
+  "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.":
+    "Correos enviados desde esta dirección este mes. Tu plan permite {max} correos al mes entre todas las direcciones.",
   "View all": "Ver todo",
   Performance: "Rendimiento",
   "Last 7 days": "Últimos 7 días",
@@ -3826,6 +4169,19 @@ const es: Messages = {
   "Review your settings and finish the open steps before launching.":
     "Revisa tus ajustes y completa los pasos pendientes antes de lanzar.",
   "Not specified": "Sin especificar",
+  "Type a name…": "Escribe un nombre…",
+  "Example:": "Ejemplo:",
+  "Optional": "Opcional",
+  "Who is this copilot for, and what does it offer?": "¿Para quién es este copilot y qué ofrece?",
+  "Who do you want to reach, and what do you offer?": "¿A quién quieres llegar y qué ofreces?",
+  "Reach out to private jet operators in Amsterdam and introduce our services": "Contactar con operadores de jets privados en Ámsterdam y presentar nuestros servicios",
+  "What result do you want from these emails?": "¿Qué resultado quieres obtener con estos correos?",
+  "Pick a goal above or type your own…": "Elige un objetivo arriba o escribe el tuyo…",
+  "Book meetings": "Conseguir reuniones",
+  "Get replies": "Conseguir respuestas",
+  "Generate leads": "Generar leads",
+  "Sell a product": "Vender un producto",
+  "Not filled in yet": "Aún sin completar",
   "Sending as": "Enviando como",
   Location: "Ubicación",
   "Est. audience size": "Tamaño estimado",
