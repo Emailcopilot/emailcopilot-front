@@ -7,8 +7,8 @@ import { Clock, Minus, Plus, ChevronDown, CircleAlert } from "lucide-react";
 import { flightSchedulesApi } from "@/lib/api";
 import {
   baseScheduleName,
-  getBrowserTimeZone,
   isValidTimeZone,
+  preferredTimeZone,
   nextScheduleCopyName,
 } from "@/lib/helpers";
 import { toast } from "sonner";
@@ -87,19 +87,26 @@ export default function ScheduleStep() {
     (s.name ?? "").toLowerCase().includes(scheduleSearch.trim().toLowerCase()),
   );
 
-  // A brand-new (unlinked) schedule starts on the visitor's own zone instead
-  // of the hardcoded default, so the picker opens where the user actually is.
+  // A brand-new (unlinked) schedule starts on the timezone the user chose
+  // last (latest saved schedule), or else the visitor's own zone, instead of
+  // the hardcoded default. Waits for the saved schedules to load.
   const preselectedTimeZone = useRef(false);
   useEffect(() => {
-    if (preselectedTimeZone.current) return;
+    if (preselectedTimeZone.current || schedulesLoading) return;
     preselectedTimeZone.current = true;
     if (selectedId) return;
 
     const current = schedule.timezone;
     if (current === DEFAULT_TIMEZONE || !isValidTimeZone(current)) {
-      updateFlightSchedule({ timezone: getBrowserTimeZone() });
+      updateFlightSchedule({ timezone: preferredTimeZone(savedSchedules) });
     }
-  }, [selectedId, schedule.timezone, updateFlightSchedule]);
+  }, [
+    selectedId,
+    schedule.timezone,
+    updateFlightSchedule,
+    schedulesLoading,
+    savedSchedules,
+  ]);
 
   // Local text for the daily limit so the field can be cleared/typed freely.
   const [limitText, setLimitText] = useState(
