@@ -147,8 +147,10 @@ function NewCopilotPageContent() {
             {
               id: copilot.id,
               name: copilot.name,
-              description: copilot.description,
-              goal: copilot.goal,
+              // Optional fields can be null in the API; the form and the
+              // PUT validation expect strings.
+              description: copilot.description ?? "",
+              goal: copilot.goal ?? "",
               emailAccountId: EmailAccountId
                 ? parseInt(EmailAccountId, 10)
                 : copilot.emailAccountId,
@@ -216,8 +218,10 @@ function NewCopilotPageContent() {
           loadCopilot(
             {
               name: t("Copy of {name}", { name: copilot.name }),
-              description: copilot.description,
-              goal: copilot.goal,
+              // Optional fields can be null in the API; the form and the
+              // PUT validation expect strings.
+              description: copilot.description ?? "",
+              goal: copilot.goal ?? "",
               emailAccountId: copilot.emailAccountId,
               targetAudienceId: copilot.targetAudienceId,
               templateId: copilot.templateId,
