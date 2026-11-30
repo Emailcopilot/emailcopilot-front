@@ -11,6 +11,8 @@ import EmailAccountStatus from "@/components/ui/emailAccount/EmailAccountStatus"
 import TemplatesPagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
 import { useI18n } from "@/lib/i18n";
+import { useBilling } from "@/lib/useBilling";
+import { emailQuota } from "@/lib/limits";
 import {
   StatusDropdown,
   type StatusOption,
@@ -76,9 +78,13 @@ function getDisplayName(account: EmailAccount): string {
   return account.profileName || account.sendName || account.email.split("@")[0];
 }
 
-/** Derives an "emails sent" figure — prefers a lifetime total if present, falls back to today's count. */
+/** Emails sent from this account in the current billing period (month). */
 function getEmailsSentCount(account: EmailAccount): number {
-  return account.sentToday ?? account.sentToday ?? 0;
+  return account.emailsSentThisPeriod ?? 0;
+}
+
+function formatNumber(value: number, locale = "en"): string {
+  return value.toLocaleString(locale === "en" ? "en-US" : locale);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -131,16 +137,16 @@ const EMAIL_ACCOUNT_STATUS_OPTIONS: StatusOption[] = [
   { value: "error", label: "Error", dotClassName: "bg-error" },
 ];
 
-// "Emails sent" per account isn't reliable yet (back-end task). Greyed out
-// until it is; flip to true to show the real numbers again.
-const EMAILS_SENT_LIVE = false;
+// "Emails sent" per account comes from `emailsSentThisPeriod` (back-end).
+// Flip to false to grey the column out again.
+const EMAILS_SENT_LIVE = true;
 
 const TABLE_HEADERS = [
   "Email account",
   "Email address",
   "Provider",
   "Connected",
-  "Emails sent",
+  "Sent this month",
   "Status",
   "Actions",
 ];
@@ -150,6 +156,15 @@ const COLUMNS = "1.4fr 1.2fr 0.8fr 0.8fr 0.6fr 0.8fr 0.4fr";
 function AccountRow({ account }: { account: EmailAccount }) {
   const { t, locale } = useI18n();
   const providerMeta = getProviderMeta(account.provider);
+  const { limits } = useBilling();
+  const quota = emailQuota(limits);
+  const sent = formatNumber(getEmailsSentCount(account), locale);
+  const sentTitle = quota
+    ? t(
+        "Emails sent from this address this month. Your plan allows {max} emails per month across all addresses.",
+        { max: formatNumber(quota.max, locale) },
+      )
+    : t("Emails sent from this address this month.");
   return (
     <>
       {/* Desktop Row */}
@@ -175,8 +190,14 @@ function AccountRow({ account }: { account: EmailAccount }) {
         </span>
 
         {EMAILS_SENT_LIVE ? (
-          <span className="text-sm text-fg">
-            {getEmailsSentCount(account)}
+          <span className="text-sm text-fg" title={sentTitle}>
+            {sent}
+            {quota && (
+              <span className="text-xs text-fg-muted">
+                {" "}
+                / {formatNumber(quota.max, locale)}
+              </span>
+            )}
           </span>
         ) : (
           <span
@@ -213,7 +234,7 @@ function AccountRow({ account }: { account: EmailAccount }) {
               {providerMeta.label} ·{" "}
               {EMAILS_SENT_LIVE && (
                 <>
-                  {t("{count} sent", { count: getEmailsSentCount(account) })} ·{" "}
+                  {t("{count} sent this month", { count: sent })} ·{" "}
                 </>
               )}
               {formatDate(account.createdAt, locale)}
@@ -352,7 +373,7 @@ export default function EmailAccountsTable({
             <span
               key={col}
               className={`font-normal text-xs leading-5 ${
-                col === "Emails sent" && !EMAILS_SENT_LIVE
+                col === "Sent this month" && !EMAILS_SENT_LIVE
                   ? "text-fg-faint"
                   : "text-fg-subtle"
               }`}
