@@ -104,6 +104,10 @@ const nl: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots konden niet worden gearchiveerd. Probeer het opnieuw.",
   "Loading...": "Laden...",
+  "Your test email is in your inbox":
+    "Je testmail staat in je inbox",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Verstuurd naar {email} op {date}: precies wat je prospects ontvangen, met ingevulde variabelen.",
   "Back to Overview":
     "Terug naar Overzicht",
   "Companies queued":
@@ -1176,6 +1180,10 @@ const de: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} Copilots konnten nicht archiviert werden. Bitte versuche es erneut.",
   "Loading...": "Wird geladen...",
+  "Your test email is in your inbox":
+    "Deine Test-E-Mail ist in deinem Posteingang",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Gesendet an {email} am {date}: genau das, was deine Interessenten erhalten, mit ausgefüllten Variablen.",
   "Back to Overview":
     "Zurück zur Übersicht",
   "Companies queued":
@@ -2266,6 +2274,10 @@ const fr: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "{count} copilots n'ont pas pu être archivés. Veuillez réessayer.",
   "Loading...": "Chargement...",
+  "Your test email is in your inbox":
+    "Votre e-mail de test est dans votre boîte",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Envoyé à {email} le {date} : exactement ce que vos prospects reçoivent, variables remplies.",
   "Back to Overview":
     "Retour à l’aperçu",
   "Companies queued":
@@ -3351,6 +3363,10 @@ const es: Messages = {
   "{count} copilots could not be archived. Please try again.":
     "No se pudieron archivar {count} copilots. Inténtalo de nuevo.",
   "Loading...": "Cargando...",
+  "Your test email is in your inbox":
+    "Tu correo de prueba está en tu bandeja",
+  "Sent to {email} on {date}: this is exactly what your prospects receive, variables filled in.":
+    "Enviado a {email} el {date}: exactamente lo que reciben tus prospectos, con las variables rellenadas.",
   "Back to Overview":
     "Volver al resumen",
   "Companies queued":
