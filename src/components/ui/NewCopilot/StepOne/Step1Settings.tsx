@@ -8,6 +8,29 @@ import { copilotsApi } from "@/lib/api";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
 
+const GOAL_OPTIONS = [
+  "Book meetings",
+  "Get replies",
+  "Generate leads",
+  "Sell a product",
+];
+
+function OptionalBadge({ label }: { label: string }) {
+  return (
+    <span className="ml-2 align-middle text-[10px] font-medium text-fg-muted bg-subtle border border-line rounded px-1.5 py-0.5">
+      {label}
+    </span>
+  );
+}
+
+function FieldExample({ label, text }: { label: string; text: string }) {
+  return (
+    <p className="mt-1.5 text-xs text-fg-muted">
+      <span className="font-medium text-fg-2">{label}</span> {text}
+    </p>
+  );
+}
+
 export default function Step1Settings() {
   const { copilotData, updateCopilotData, setStep, mode, draftId } =
     useCopilotStore();
@@ -91,8 +114,12 @@ export default function Step1Settings() {
                 updateCopilotData({ name: e.target.value });
                 console.log("Updated copilot name:", e.target.value);
               }}
-              placeholder={t("e.g. Private Jet Operators")}
+              placeholder={t("Type a name…")}
               className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+            <FieldExample
+              label={t("Example:")}
+              text={t("Private Jet Operators")}
             />
           </div>
         </div>
@@ -105,9 +132,10 @@ export default function Step1Settings() {
               htmlFor="desc"
             >
               {t("Description")}
+              <OptionalBadge label={t("Optional")} />
             </label>
             <p className="mt-1.5 text-xs text-fg-muted">
-              {t("Describe what this copilot does and who it’s for.")}
+              {t("Who is this copilot for, and what does it offer?")}
             </p>
           </div>
           <div className="lg:col-span-2">
@@ -118,10 +146,14 @@ export default function Step1Settings() {
               onChange={(e) =>
                 updateCopilotData({ description: e.target.value })
               }
-              placeholder={t(
-                "e.g. Reach out to private jet operators in Amsterdam and introduce our services",
-              )}
+              placeholder={t("Who do you want to reach, and what do you offer?")}
               className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            />
+            <FieldExample
+              label={t("Example:")}
+              text={t(
+                "Reach out to private jet operators in Amsterdam and introduce our services",
+              )}
             />
           </div>
         </div>
@@ -134,22 +166,42 @@ export default function Step1Settings() {
               htmlFor="goal"
             >
               {t("Goal")}
+              <OptionalBadge label={t("Optional")} />
             </label>
 
             <p className="mt-1.5 text-xs text-fg-muted">
-              {t("What is the main goal of this copilot?")}
+              {t("What result do you want from these emails?")}
             </p>
           </div>
 
           <div className="lg:col-span-2">
+            <div className="flex flex-wrap gap-2 mb-2">
+              {GOAL_OPTIONS.map((option) => {
+                const label = t(option);
+                const selected = (copilotData.goal ?? "").trim() === label;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => updateCopilotData({ goal: label })}
+                    className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+                      selected
+                        ? "border-primary text-primary bg-primary/5"
+                        : "border-line-strong text-fg-2 bg-surface hover:border-primary hover:text-primary"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
             <textarea
               id="goal"
-              rows={3}
+              rows={2}
               value={copilotData.goal}
               onChange={(e) => updateCopilotData({ goal: e.target.value })}
-              placeholder={t(
-                "e.g. Book more appointments and generate qualified leads",
-              )}
+              placeholder={t("Pick a goal above or type your own…")}
               className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm resize-none transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
