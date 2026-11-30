@@ -85,6 +85,8 @@ export type EmailAccount = {
   smtpHost: string;
   smtpPort: number;
   sentToday: number;
+  /** Emails sent from this account in the current billing period (month). */
+  emailsSentThisPeriod?: number | null;
   hasSmtpPass: boolean;
   hasImapPass: boolean;
   hasOauth: boolean;
