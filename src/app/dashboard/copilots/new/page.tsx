@@ -341,10 +341,9 @@ function NewCopilotPageContent() {
         const id = Number(response.data?.id);
         if (!Number.isSafeInteger(id) || id < 1) throw new Error("The launch response did not include a valid copilot ID.");
         return id;
-      }, () => {
-        toast.success(t("Copilot launch accepted."));
+      }, (launchedId) => {
         resetStore();
-        router.push("/dashboard/copilots");
+        router.push(`/dashboard/copilots/launched?id=${launchedId}`);
       });
     } catch (error) {
       // Backend fallback for the copilot allowance: show the upgrade dialog
