@@ -52,7 +52,7 @@ export interface FeedbackSnapshot {
 }
 
 export function isFeedbackEligible(state: FeedbackState) {
-  return state.successfulTests >= 2 || state.hasLaunched;
+  return state.hasLaunched;
 }
 
 /** One authenticated dashboard session. Server reads alone never create an offer. */
