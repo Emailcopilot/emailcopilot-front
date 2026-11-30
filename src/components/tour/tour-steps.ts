@@ -339,7 +339,30 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     essential: true,
   },
 
-  // AFTER THE COPILOT — Dashboard results (KPIs, chart, cards, quick start)
+  // AFTER THE COPILOT — Departure (who was actually contacted)
+  {
+    id: "dep-table",
+    screen: "departure",
+    target: "tour-dep-table",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "dep-actions",
+    screen: "departure",
+    target: "tour-dep-actions-menu",
+    kind: "opt",
+    essential: true,
+  },
+  {
+    id: "dep-replies",
+    screen: "departure",
+    target: "tour-dep-replies",
+    kind: "info",
+    essential: true,
+  },
+
+  // AFTER DEPARTURE — Dashboard results (KPIs, chart, cards, quick start)
   {
     id: "dash-sent",
     screen: "dashboard",
@@ -393,29 +416,6 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     id: "dash-quick-start",
     screen: "dashboard",
     target: "tour-dash-quickstart",
-    kind: "info",
-    essential: true,
-  },
-
-  // AFTER THE RESULTS — Departure (who was actually contacted)
-  {
-    id: "dep-table",
-    screen: "departure",
-    target: "tour-dep-table",
-    kind: "info",
-    essential: true,
-  },
-  {
-    id: "dep-actions",
-    screen: "departure",
-    target: "tour-dep-actions-menu",
-    kind: "opt",
-    essential: true,
-  },
-  {
-    id: "dep-replies",
-    screen: "departure",
-    target: "tour-dep-replies",
     kind: "info",
     essential: true,
   },
