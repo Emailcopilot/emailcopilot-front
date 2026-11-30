@@ -21,7 +21,7 @@ export default function DepartureCard({
   );
 
   return (
-    <div className="bg-surface border border-line rounded-lg p-5  w-full ">
+    <div data-tour="tour-dash-departure-card" className="bg-surface border border-line rounded-lg p-5  w-full ">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold text-fg">Departure</h2>
         {leads.length > 0 && (

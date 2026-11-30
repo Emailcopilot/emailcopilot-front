@@ -540,6 +540,7 @@ function LeadsPageContent() {
                 ? "lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-4 bg-surface lg:bg-transparent border border-line lg:border-0 rounded-lg overflow-hidden lg:overflow-visible mb-6"
                 : "lg:hidden bg-surface border border-line rounded-lg overflow-hidden mb-6"
             }
+            data-tour="tour-dep-table"
           >
             {leads.map((lead, index) => {
               const status = lead.suppressed
@@ -585,16 +586,19 @@ function LeadsPageContent() {
                           onClick={() => handleShowPreview(lead)}
                           className="rounded-md px-2 py-1 text-[10px] font-medium"
                           style={{ backgroundColor: "var(--chip-info-bg)", color: "var(--chip-info-fg)" }}
+                          data-tour={index === 0 ? "tour-dep-replies" : undefined}
                         >
                           {t("Show email")}
                         </button>
                       </div>
                     </div>
-                    <LeadMenu
-                      lead={lead}
-                      onDeleted={handleDeleteLead}
-                      onSuppressionChange={handleSuppressionChange}
-                    />
+                    <div data-tour={index === 0 ? "tour-dep-actions-menu" : undefined}>
+                      <LeadMenu
+                        lead={lead}
+                        onDeleted={handleDeleteLead}
+                        onSuppressionChange={handleSuppressionChange}
+                      />
+                    </div>
                   </div>
                 </div>
               );
@@ -602,7 +606,10 @@ function LeadsPageContent() {
           </div>
 
           <div className={viewMode === "grid" ? "hidden" : "hidden lg:contents"}>
-          <div className="bg-surface border border-line rounded-lg overflow-hidden mb-6 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col">
+          <div
+            className="bg-surface border border-line rounded-lg overflow-hidden mb-6 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col"
+            data-tour="tour-dep-table"
+          >
             <div className="overflow-auto max-h-[calc(100dvh-320px)]">
               <table className="w-full text-sm min-w-225">
                 <thead>
@@ -783,6 +790,7 @@ function LeadsPageContent() {
                         <div
                           className=" text-fg-subtle   gap-2  rounded-lg transition-colors inline-flex items-center justify-center cursor-pointer"
                           onClick={() => handleShowPreview(lead)}
+                          data-tour={index === 0 ? "tour-dep-replies" : undefined}
                         >
                           <div
                             className="inline-flex items-center justify-center rounded-md px-3 py-2 text-[12px] font-medium capitalize transition-colors hover:brightness-95"
@@ -818,7 +826,10 @@ function LeadsPageContent() {
                         </div>
                       </td>
                       <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] transition-colors">
-                        <div className="flex items-center justify-center">
+                        <div
+                          className="flex items-center justify-center"
+                          data-tour={index === 0 ? "tour-dep-actions-menu" : undefined}
+                        >
                           {!isDemo && (
                             <LeadMenu
                               lead={lead}

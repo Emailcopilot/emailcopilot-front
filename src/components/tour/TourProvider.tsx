@@ -36,7 +36,9 @@ function isTourEntryRoute(pathname: string): boolean {
 
 function isTourActiveRoute(pathname: string): boolean {
   return (
-    pathname === "/dashboard" || pathname.startsWith("/dashboard/copilots")
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/copilots") ||
+    pathname.startsWith("/dashboard/departure")
   );
 }
 
@@ -126,38 +128,37 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const navigateForStep = useCallback(
     (step: TourStepConfig | undefined) => {
       if (!step) return;
-      if (step.screen === "copilots") {
-        if (step.id === "copilots-create") {
-          if (!isTourEntryRoute(pathname)) {
-            router.push(
-              isDemo
-                ? `${entryPathRef.current}?demo=true`
-                : entryPathRef.current,
-            );
-          }
-          return;
+
+      const screenRoutes: Record<string, string> = {
+        dash: "/dashboard/copilots",
+        setup: "/dashboard/copilots/new?step=1",
+        email: "/dashboard/copilots/new?step=2",
+        aud: "/dashboard/copilots/new?step=3",
+        tpl: "/dashboard/copilots/new?step=4",
+        sched: "/dashboard/copilots/new?step=5",
+        off: "/dashboard/copilots/new?step=6",
+        live: "/dashboard/copilots",
+        dep: "/dashboard/departure",
+        dash2: "/dashboard",
+        relaunch: "/dashboard/copilots/new?step=6&edit=live",
+      };
+
+      const targetRoute = screenRoutes[step.screen];
+      if (targetRoute) {
+        const fullRoute = isDemo ? `${targetRoute}&demo=true` : targetRoute;
+        if (!pathname.startsWith(fullRoute.split("?")[0])) {
+          router.push(fullRoute);
         }
-        if (pathname !== "/dashboard/copilots") {
-          router.push(
-            isDemo ? "/dashboard/copilots?demo=true" : "/dashboard/copilots",
-          );
-        }
-        return;
       }
-      const targetWizardStep: TourWizardStep = step.wizardStep ?? 1;
-      useCopilotStore.getState().setStep(targetWizardStep);
-      if (!pathname.startsWith("/dashboard/copilots/new")) {
-        router.push(
-          isDemo
-            ? `/dashboard/copilots/new?edit=-101&step=${targetWizardStep}&demo=true`
-            : "/dashboard/copilots/new",
-        );
+
+      if (step.wizardStep) {
+        useCopilotStore.getState().setStep(step.wizardStep);
       }
     },
     [isDemo, pathname, router],
   );
 
-  const startTour = useCallback(
+const startTour = useCallback(
     (options?: StartTourOptions) => {
       if (!canUseTour) return;
       if (isTourEntryRoute(pathname)) {
@@ -172,9 +173,19 @@ export function TourProvider({ children }: { children: ReactNode }) {
         !options?.fromBeginning &&
         pathname.startsWith("/dashboard/copilots/new")
       ) {
-        const targetScreen = `step${currentWizardStep}` as const;
-        const found = steps.findIndex((s) => s.screen === targetScreen);
-        if (found >= 0) startIdx = found;
+        const wizardStepToScreen: Record<number, string> = {
+          1: "setup",
+          2: "email",
+          3: "aud",
+          4: "tpl",
+          5: "sched",
+          6: "off",
+        };
+        const targetScreen = wizardStepToScreen[currentWizardStep];
+        if (targetScreen) {
+          const found = steps.findIndex((s) => s.screen === targetScreen);
+          if (found >= 0) startIdx = found;
+        }
       }
 
       if (authLoaded) writeTourSeen(userId);
@@ -184,7 +195,11 @@ export function TourProvider({ children }: { children: ReactNode }) {
 
       const targetStep = steps[startIdx];
       if (options?.fromBeginning) {
-        navigateForStep(targetStep);
+        // Start tour by editing a demo copilot to load demo data
+        const demoCopilotId = -101;
+        const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
+        router.push(demoRoute);
+        useCopilotStore.getState().setStep(targetStep.wizardStep ?? 1);
       } else if (
         pathname.startsWith("/dashboard/copilots/new") &&
         targetStep?.wizardStep
@@ -202,6 +217,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
       mode,
       navigateForStep,
       pathname,
+      router,
       userId,
     ],
   );
@@ -212,8 +228,11 @@ export function TourProvider({ children }: { children: ReactNode }) {
     if (authLoaded) writeTourSeen(userId);
     setActiveIndex(0);
     setIsOpen(true);
-    navigateForStep(steps[0]);
-  }, [authLoaded, canUseTour, includeLiveEdit, mode, navigateForStep, userId]);
+    const demoCopilotId = -101;
+    const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
+    router.push(demoRoute);
+    useCopilotStore.getState().setStep(steps[0].wizardStep ?? 1);
+  }, [authLoaded, canUseTour, includeLiveEdit, mode, router, userId]);
 
   const closeTour = useCallback(() => {
     if (authLoaded) writeTourSeen(userId);
@@ -288,9 +307,12 @@ export function TourProvider({ children }: { children: ReactNode }) {
       setModeState("essentials");
       setActiveIndex(0);
       setIsOpen(true);
+      const demoCopilotId = -101;
+      const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
+      router.push(demoRoute);
     });
     return () => cancelAnimationFrame(raf);
-  }, [authLoaded, canUseTour, isDemo, isOpen, pathname, userId]);
+  }, [authLoaded, canUseTour, isDemo, isOpen, pathname, userId, router]);
 
   // Close the tour if user has no active plan, leaves eligible routes, or exits demo mode mid-tour.
   useEffect(() => {

@@ -138,6 +138,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: Send,
       footnote: DAILY_STATS_LIVE ? undefined : t("All time"),
+      dataTour: "tour-dash-emails-sent",
     },
     {
       label: "Replies",
@@ -146,6 +147,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: BarChart3,
       comingSoon: true,
+      dataTour: "tour-dash-replies",
     },
     {
       label: "Reply Rate",
@@ -154,6 +156,7 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: Users,
       comingSoon: true,
+      dataTour: "tour-dash-reply-rate",
     },
     {
       label: "Copilots",
@@ -161,6 +164,7 @@ export default function OverviewPage() {
       change: 0,
       comparisonLabel,
       icon: Bot,
+      dataTour: "tour-dash-copilots",
     },
   ];
 
@@ -198,6 +202,7 @@ export default function OverviewPage() {
             comparisonLabel={s.comparisonLabel}
             comingSoon={"comingSoon" in s && s.comingSoon}
             footnote={"footnote" in s ? s.footnote : undefined}
+            dataTour={"dataTour" in s ? s.dataTour : undefined}
           />
         ))}
       </div>

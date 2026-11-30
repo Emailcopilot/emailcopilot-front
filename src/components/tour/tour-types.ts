@@ -1,17 +1,21 @@
-export type TourLocale = "en" | "nl" | "de" | "fr" | "es";
+export type TourLocale = "en" | "fr";
 
 export type TourMode = "essentials" | "full";
 
 export type TourKind = "req" | "opt" | "info";
 
 export type TourScreen =
-  | "copilots"
-  | "step1"
-  | "step2"
-  | "step3"
-  | "step4"
-  | "step5"
-  | "step6";
+  | "dash"
+  | "setup"
+  | "email"
+  | "aud"
+  | "tpl"
+  | "sched"
+  | "off"
+  | "live"
+  | "dep"
+  | "dash2"
+  | "relaunch";
 
 export type TourWizardStep = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -30,8 +34,8 @@ export type TourStepId =
   | "step1-continue"
   | "step2-oauth"
   | "step2-smtp"
-  | "step2-saved"
   | "step2-why"
+  | "step2-saved"
   | "step2-continue"
   | "step3-industry"
   | "step3-country"
@@ -45,18 +49,34 @@ export type TourStepId =
   | "step4-body"
   | "step4-variables"
   | "step4-test"
+  | "step4-toast"
   | "step4-saved"
   | "step4-continue"
   | "step5-name"
   | "step5-limit"
   | "step5-days"
   | "step5-hours"
-  | "step5-saved"
+  | "step5-presets"
   | "step5-volume"
   | "step5-continue"
   | "step6-review"
   | "step6-actions"
-  | "step6-relaunch";
+  | "live-done"
+  | "live-test-copy"
+  | "dep-table"
+  | "dep-actions-menu"
+  | "dep-replies"
+  | "dash2-emails-sent"
+  | "dash2-replies"
+  | "dash2-reply-rate"
+  | "dash2-copilots"
+  | "dash2-performance"
+  | "dash2-w-cop"
+  | "dash2-w-dep"
+  | "dash2-quick-start"
+  | "dash2-plan"
+  | "relaunch-note"
+  | "relaunch-btn";
 
 export interface TourStepConfig {
   id: TourStepId;
