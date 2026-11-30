@@ -288,6 +288,8 @@ export interface CopilotToolbarProps {
   onViewModeChange: (mode: ViewMode) => void;
   searchPlaceholder?: string;
   className?: string;
+  /** Extra controls shown before the list/cards toggle (e.g. Export). */
+  actions?: React.ReactNode;
 }
 
 function CopilotToolbar({
@@ -304,6 +306,7 @@ function CopilotToolbar({
   onViewModeChange,
   searchPlaceholder = "Search copilots...",
   className = "",
+  actions,
 }: CopilotToolbarProps) {
   const { t } = useI18n();
   return (
@@ -332,6 +335,7 @@ function CopilotToolbar({
         options={tagOptions}
         onAddCustomTag={onAddCustomTag}
       /> */}
+      {actions}
       <ViewModeToggle value={viewMode} onChange={onViewModeChange} />
     </div>
   );
