@@ -547,6 +547,7 @@ export default function Step3ScrapeProfile() {
         onSearchChange={setProfileSearch}
         searchPlaceholder="Search by name, country or city…"
         noMatches={profiles.length > 0 && filteredProfiles.length === 0}
+        openOnPrepare="saved-audiences-open"
       >
         {loadingProfiles ? (
           <div className="text-sm text-fg-muted">{t("Loading target audiences...")}</div>

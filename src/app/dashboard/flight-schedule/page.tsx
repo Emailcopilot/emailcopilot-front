@@ -194,6 +194,7 @@ export default function FlightSchedulePage() {
         title="Flight Schedule"
         description="Control when your campaigns send emails."
         actionLabel="Create New Flight Schedule"
+        actionDemoExit
         onAction={openCreateModal}
       />
 

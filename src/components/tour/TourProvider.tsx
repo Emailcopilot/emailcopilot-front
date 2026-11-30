@@ -89,7 +89,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const { userId, isLoaded: authLoaded } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
-  const { isDemo } = useDemoMode();
+  const { isDemo, enterDemo, clearDemoPending } = useDemoMode();
   const { hasActivePlan } = useBilling();
   const { locale } = useI18n();
   const editingLive = useCopilotStore((s) => s.editingLive);
@@ -101,16 +101,18 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setModeState] = useState<TourMode>("essentials");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pendingRedirectTarget, setPendingRedirectTarget] = useState<
+    string | null
+  >(null);
 
   const autoStartedRef = useRef(false);
   const prevIsDemoRef = useRef(isDemo);
-  const entryPathRef = useRef<"/dashboard" | "/dashboard/copilots">(
-    "/dashboard/copilots",
-  );
 
   const inWizard = pathname.startsWith("/dashboard/copilots/new");
   const includeLiveEdit = inWizard
-    ? copilotStoreMode === "edit" && editingLive
+    ? isDemo
+      ? copilotStoreMode === "edit" && editingLive
+      : true
     : isDemo;
 
   const visibleSteps = useMemo(
@@ -122,70 +124,74 @@ export function TourProvider({ children }: { children: ReactNode }) {
     visibleSteps.length === 0
       ? 0
       : Math.max(0, Math.min(activeIndex, visibleSteps.length - 1));
-  const activeStep = isOpen && canUseTour ? visibleSteps[safeIndex] : undefined;
+  const currentCandidate =
+    isOpen && canUseTour ? visibleSteps[safeIndex] : undefined;
+  const awaitingRedirect =
+    pendingRedirectTarget !== null && pathname !== pendingRedirectTarget;
+  const activeStep = awaitingRedirect ? undefined : currentCandidate;
   const translations = useMemo(() => getTourTranslations(locale), [locale]);
 
   const navigateForStep = useCallback(
-    (step: TourStepConfig | undefined) => {
+    (step: TourStepConfig | undefined, demoActive = isDemo) => {
       if (!step) return;
-
-      const screenRoutes: Record<string, string> = {
-        dash: "/dashboard/copilots",
-        setup: "/dashboard/copilots/new?step=1",
-        email: "/dashboard/copilots/new?step=2",
-        aud: "/dashboard/copilots/new?step=3",
-        tpl: "/dashboard/copilots/new?step=4",
-        sched: "/dashboard/copilots/new?step=5",
-        off: "/dashboard/copilots/new?step=6",
-        live: "/dashboard/copilots",
-        dep: "/dashboard/departure",
-        dash2: "/dashboard",
-        relaunch: "/dashboard/copilots/new?step=6&edit=live",
-      };
-
-      const targetRoute = screenRoutes[step.screen];
-      if (targetRoute) {
-        const fullRoute = isDemo ? `${targetRoute}&demo=true` : targetRoute;
-        if (!pathname.startsWith(fullRoute.split("?")[0])) {
-          router.push(fullRoute);
+      if (step.screen === "dashboard") {
+        if (pathname !== "/dashboard") {
+          router.push(demoActive ? "/dashboard?demo=true" : "/dashboard");
         }
+        return;
       }
-
-      if (step.wizardStep) {
-        useCopilotStore.getState().setStep(step.wizardStep);
+      if (step.screen === "copilots") {
+        // "Create new copilot" anchor exists on both Overview and Copilots
+        // list — show it in place when the tour starts from /dashboard.
+        const anchorOnDashboard =
+          step.id === "copilots-create" && pathname === "/dashboard";
+        if (!anchorOnDashboard && pathname !== "/dashboard/copilots") {
+          router.push(
+            demoActive
+              ? "/dashboard/copilots?demo=true"
+              : "/dashboard/copilots",
+          );
+        }
+        return;
+      }
+      if (step.screen === "departure") {
+        if (pathname !== "/dashboard/departure") {
+          router.push(
+            demoActive
+              ? "/dashboard/departure?demo=true"
+              : "/dashboard/departure",
+          );
+        }
+        return;
+      }
+      const targetWizardStep: TourWizardStep = step.wizardStep ?? 1;
+      useCopilotStore.getState().setStep(targetWizardStep);
+      if (!pathname.startsWith("/dashboard/copilots/new")) {
+        router.push(
+          demoActive
+            ? `/dashboard/copilots/new?edit=-101&step=${targetWizardStep}&demo=true`
+            : "/dashboard/copilots/new",
+        );
       }
     },
     [isDemo, pathname, router],
   );
 
-const startTour = useCallback(
+  const startTour = useCallback(
     (options?: StartTourOptions) => {
       if (!canUseTour) return;
-      if (isTourEntryRoute(pathname)) {
-        entryPathRef.current =
-          pathname === "/dashboard" ? "/dashboard" : "/dashboard/copilots";
-      }
-      const targetMode = options?.mode ?? mode;
-      const steps = getVisibleTourSteps(targetMode, { includeLiveEdit });
-      let startIdx = 0;
 
-      if (
-        !options?.fromBeginning &&
-        pathname.startsWith("/dashboard/copilots/new")
-      ) {
-        const wizardStepToScreen: Record<number, string> = {
-          1: "setup",
-          2: "email",
-          3: "aud",
-          4: "tpl",
-          5: "sched",
-          6: "off",
-        };
-        const targetScreen = wizardStepToScreen[currentWizardStep];
-        if (targetScreen) {
-          const found = steps.findIndex((s) => s.screen === targetScreen);
-          if (found >= 0) startIdx = found;
-        }
+      const targetMode = options?.mode ?? mode;
+      const steps = getVisibleTourSteps(targetMode, {
+        includeLiveEdit:
+          inWizard && isDemo ? copilotStoreMode === "edit" && editingLive : true,
+      });
+
+      let startIdx = 0;
+      if (!options?.fromBeginning && inWizard) {
+        const targetScreen = `step${currentWizardStep}` as const;
+        const found = steps.findIndex((s) => s.screen === targetScreen);
+        if (found >= 0) startIdx = found;
       }
 
       if (authLoaded) writeTourSeen(userId);
@@ -194,50 +200,72 @@ const startTour = useCallback(
       setIsOpen(true);
 
       const targetStep = steps[startIdx];
+      if (!isTourActiveRoute(pathname)) {
+        setPendingRedirectTarget("/dashboard");
+        enterDemo("/dashboard");
+        return;
+      }
+      setPendingRedirectTarget(null);
+
+      if (inWizard && !isDemo) {
+        const wizardStep = targetStep?.wizardStep ?? currentWizardStep;
+        enterDemo(`/dashboard/copilots/new?edit=-101&step=${wizardStep}`);
+        return;
+      }
+
+      enterDemo();
+
       if (options?.fromBeginning) {
-        // Start tour by editing a demo copilot to load demo data
-        const demoCopilotId = -101;
-        const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
-        router.push(demoRoute);
-        useCopilotStore.getState().setStep(targetStep.wizardStep ?? 1);
-      } else if (
-        pathname.startsWith("/dashboard/copilots/new") &&
-        targetStep?.wizardStep
-      ) {
+        navigateForStep(targetStep, true);
+      } else if (inWizard && targetStep?.wizardStep) {
         useCopilotStore.getState().setStep(targetStep.wizardStep);
-      } else if (!isTourEntryRoute(pathname)) {
-        navigateForStep(targetStep);
+      } else if (pathname !== "/dashboard" && pathname !== "/dashboard/copilots") {
+        navigateForStep(targetStep, true);
       }
     },
     [
       authLoaded,
       canUseTour,
+      copilotStoreMode,
       currentWizardStep,
-      includeLiveEdit,
+      editingLive,
+      enterDemo,
+      inWizard,
+      isDemo,
       mode,
       navigateForStep,
       pathname,
-      router,
       userId,
     ],
   );
 
   const restartTour = useCallback(() => {
     if (!canUseTour) return;
-    const steps = getVisibleTourSteps(mode, { includeLiveEdit });
+    const steps = getVisibleTourSteps(mode, { includeLiveEdit: true });
     if (authLoaded) writeTourSeen(userId);
     setActiveIndex(0);
     setIsOpen(true);
-    const demoCopilotId = -101;
-    const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
-    router.push(demoRoute);
-    useCopilotStore.getState().setStep(steps[0].wizardStep ?? 1);
-  }, [authLoaded, canUseTour, includeLiveEdit, mode, router, userId]);
+    enterDemo();
+    navigateForStep(steps[0], true);
+  }, [
+    authLoaded,
+    canUseTour,
+    enterDemo,
+    mode,
+    navigateForStep,
+    userId,
+  ]);
 
   const closeTour = useCallback(() => {
     if (authLoaded) writeTourSeen(userId);
     setIsOpen(false);
-  }, [authLoaded, userId]);
+    // The tour is the demo: when it ends, return to normal mode with real data.
+    clearDemoPending();
+    // Finish from anywhere (wizard, departure, copilots, …) lands on Overview.
+    if (pathname !== "/dashboard") {
+      router.replace("/dashboard");
+    }
+  }, [authLoaded, clearDemoPending, pathname, router, userId]);
 
   const jump = useCallback(
     (nextIndex: number) => {
@@ -267,7 +295,9 @@ const startTour = useCallback(
     (nextMode: TourMode) => {
       if (!canUseTour) return;
       const current = visibleSteps[safeIndex];
-      const nextSteps = getVisibleTourSteps(nextMode, { includeLiveEdit });
+      const nextSteps = getVisibleTourSteps(nextMode, {
+        includeLiveEdit,
+      });
       const resolved = resolveStepIndexAfterModeChange(nextSteps, current);
       setModeState(nextMode);
       setActiveIndex(resolved);
@@ -300,30 +330,36 @@ const startTour = useCallback(
       return;
     }
     autoStartedRef.current = true;
-    entryPathRef.current =
-      pathname === "/dashboard" ? "/dashboard" : "/dashboard/copilots";
     writeTourSeen(userId);
     const raf = requestAnimationFrame(() => {
       setModeState("essentials");
       setActiveIndex(0);
       setIsOpen(true);
-      const demoCopilotId = -101;
-      const demoRoute = `/dashboard/copilots/new?edit=${demoCopilotId}&demo=true`;
-      router.push(demoRoute);
     });
     return () => cancelAnimationFrame(raf);
-  }, [authLoaded, canUseTour, isDemo, isOpen, pathname, userId, router]);
+  }, [authLoaded, canUseTour, isDemo, isOpen, pathname, userId]);
 
   // Close the tour if user has no active plan, leaves eligible routes, or exits demo mode mid-tour.
   useEffect(() => {
+    if (pendingRedirectTarget && pathname === pendingRedirectTarget) {
+      const clearRaf = requestAnimationFrame(() =>
+        setPendingRedirectTarget(null),
+      );
+      return () => cancelAnimationFrame(clearRaf);
+    }
     const exitedDemo = prevIsDemoRef.current && !isDemo;
     prevIsDemoRef.current = isDemo;
     if (!isOpen) return;
+    if (pendingRedirectTarget && !isTourActiveRoute(pathname)) {
+      return;
+    }
     if (!canUseTour || !isTourActiveRoute(pathname) || exitedDemo) {
+      // Tour stopped (route left / demo exited) → make sure demo ends too.
+      clearDemoPending();
       const raf = requestAnimationFrame(() => setIsOpen(false));
       return () => cancelAnimationFrame(raf);
     }
-  }, [canUseTour, isDemo, isOpen, pathname]);
+  }, [canUseTour, clearDemoPending, isDemo, isOpen, pathname, pendingRedirectTarget]);
 
   // Keyboard navigation while tour is open (disabled inside inputs/TipTap).
   useEffect(() => {

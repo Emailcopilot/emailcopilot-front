@@ -56,6 +56,7 @@ export default function QuickStart() {
           <li key={label}>
             <Link
               href={href}
+              data-demo-exit="true"
               onClick={(event) => {
                 if (!isDemo) return;
                 event.preventDefault();

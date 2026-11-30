@@ -228,6 +228,7 @@ function EmptyState({ onCreateNew }: { onCreateNew?: () => void }) {
       {onCreateNew && (
         <button
           onClick={onCreateNew}
+          data-demo-exit="true"
           className="inline-flex items-center gap-2 btn-cta text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-700 transition-colors"
         >
           {t("Create New Target Audience")}

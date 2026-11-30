@@ -885,6 +885,7 @@ export default function EmailTemplateStep() {
         onSearchChange={setTemplateSearch}
         searchPlaceholder="Search by name or subject…"
         noMatches={templates.length > 0 && filteredTemplates.length === 0}
+        openOnPrepare="saved-templates-open"
       >
         <div data-tour="tour-step4-saved" className="max-h-[70vh] overflow-y-auto">
           {/* Loading */}

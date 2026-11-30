@@ -5,26 +5,37 @@ export type TourMode = "essentials" | "full";
 export type TourKind = "req" | "opt" | "info";
 
 export type TourScreen =
-  | "dash"
-  | "setup"
-  | "email"
-  | "aud"
-  | "tpl"
-  | "sched"
-  | "off"
-  | "live"
-  | "dep"
-  | "dash2"
-  | "relaunch";
+  | "dashboard"
+  | "copilots"
+  | "departure"
+  | "step1"
+  | "step2"
+  | "step3"
+  | "step4"
+  | "step5"
+  | "step6";
 
 export type TourWizardStep = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type TourPrepareAction =
   | "template-tabs-steps"
   | "template-tabs-variables"
-  | "schedule-list-open";
+  | "schedule-list-open"
+  | "saved-audiences-open"
+  | "saved-templates-open";
 
 export type TourStepId =
+  | "dash-sent"
+  | "dash-replies"
+  | "dash-reply-rate"
+  | "dash-copilots-kpi"
+  | "dash-performance"
+  | "dash-copilots-card"
+  | "dash-departure-card"
+  | "dash-quick-start"
+  | "dep-table"
+  | "dep-actions"
+  | "dep-replies"
   | "copilots-create"
   | "copilots-workflow"
   | "step1-name"
@@ -61,22 +72,7 @@ export type TourStepId =
   | "step5-continue"
   | "step6-review"
   | "step6-actions"
-  | "live-done"
-  | "live-test-copy"
-  | "dep-table"
-  | "dep-actions-menu"
-  | "dep-replies"
-  | "dash2-emails-sent"
-  | "dash2-replies"
-  | "dash2-reply-rate"
-  | "dash2-copilots"
-  | "dash2-performance"
-  | "dash2-w-cop"
-  | "dash2-w-dep"
-  | "dash2-quick-start"
-  | "dash2-plan"
-  | "relaunch-note"
-  | "relaunch-btn";
+  | "step6-relaunch";
 
 export interface TourStepConfig {
   id: TourStepId;
@@ -106,6 +102,8 @@ export interface TourLocaleUi {
   close: string;
   stepOf: (current: number, total: number) => string;
   beforeStart: string;
+  results: string;
+  after: string;
   wizardStep: (step: number) => string;
   kinds: Record<TourKind, string>;
   legend: Record<TourKind, string>;

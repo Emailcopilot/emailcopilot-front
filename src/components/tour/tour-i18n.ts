@@ -13,6 +13,8 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
       close: "Close tour",
       stepOf: (current, total) => `${current} of ${total}`,
       beforeStart: "Before you start",
+      results: "Your results",
+      after: "After take-off",
       wizardStep: (step) => `Step ${step} of 6`,
       kinds: {
         req: "Required",
@@ -26,6 +28,46 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
       },
     },
     steps: {
+      "dash-sent": {
+        title: "What actually went out",
+        body: "Emails Sent counts what left your connected addresses across your copilots. Follow-ups are included, so the total climbs faster than the number of companies reached.",
+        anchor: "Emails Sent",
+      },
+      "dash-replies": {
+        title: "The one that matters",
+        body: "People who wrote back. A reply means a real person read your email and decided to answer.",
+        anchor: "Replies",
+      },
+      "dash-reply-rate": {
+        title: "Which campaign is working",
+        body: "The share of prospects who replied. It lets you compare one copilot with another, or two versions of an email, to see which one landed.",
+        anchor: "Reply Rate",
+      },
+      "dash-copilots-kpi": {
+        title: "How many are running",
+        body: "All your copilots, drafts included. View all opens your list where each campaign shows its current status.",
+        anchor: "Copilots",
+      },
+      "dash-performance": {
+        title: "Did the change work",
+        body: "Track Emails Sent and Replies side by side. Use the selector on the right to switch between 7, 14, and 30 days and see whether edits moved the needle.",
+        anchor: "Performance",
+      },
+      "dash-copilots-card": {
+        title: "What is running",
+        body: "Your recent copilots with sent counts and status badges. A paused copilot sends nothing until you launch it again.",
+        anchor: "Copilots",
+      },
+      "dash-departure-card": {
+        title: "Who got it",
+        body: "The latest companies contacted, newest first, along with delivery status. View all opens the full Departure page.",
+        anchor: "Departure",
+      },
+      "dash-quick-start": {
+        title: "Build the pieces on their own",
+        body: "Create an email account, audience, template, or schedule from here anytime and attach it to any copilot. Next, let's see where every sent email lands.",
+        anchor: "Quick start",
+      },
       "copilots-create": {
         title: "A copilot is one campaign",
         body: "It holds who you contact, what you send them and when. You build your first one in six steps, and nothing goes out until you press launch.",
@@ -206,85 +248,25 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
         body: "Send test email drops a preview in your inbox. Save as Draft parks the setup safely. Launch Copilot starts outbound sending, and you can pause anytime.",
         anchor: "Launch Copilot",
       },
-      "live-done": {
-        title: "Your copilot is live",
-        body: "It will start sending emails according to your Flight Schedule. You can pause or edit it anytime from the dashboard.",
-        anchor: "Copilot launched",
-      },
-      "live-test-copy": {
-        title: "Test emails are test-only",
-        body: "Any test email you send goes only to your connected inbox. It never reaches prospects.",
-        anchor: "Test email notice",
+      "step6-relaunch": {
+        title: "Editing pauses live sending",
+        body: "Opening an active or running copilot pauses sending while you edit so half-finished changes never go out. Click Re-launch Copilot when ready to fly again.",
+        anchor: "Editing pauses this copilot until you launch it again.",
       },
       "dep-table": {
-        title: "Your departure board",
-        body: "Every copilot you launch appears here with its live status, replies, and send metrics. Click a row to dive in.",
-        anchor: "Departure table",
+        title: "Who got what, and when",
+        body: "This is where you come to see who has been contacted. Sent means it left, New is still queued, Failed means it did not go through, and Excluded means you set that company aside yourself.",
+        anchor: "Departure",
       },
-      "dep-actions-menu": {
-        title: "Quick actions per copilot",
-        body: "Open the menu to pause, edit, view replies, or duplicate any copilot without leaving this page.",
+      "dep-actions": {
+        title: "The three dots on each row",
+        body: "Click them and a short menu opens. Exclude takes that company out of the campaign and stops any follow-up to it. Export downloads the row so you can hand it to your CRM.",
         anchor: "Actions menu",
       },
       "dep-replies": {
-        title: "Replies land here",
-        body: "When prospects answer, their emails show up in this view so you can respond fast without switching tools.",
-        anchor: "Replies section",
-      },
-      "dash2-emails-sent": {
-        title: "Total emails sent",
-        body: "How many emails your copilots have delivered since launch. Updates in real time as sends go out.",
-        anchor: "Emails sent KPI",
-      },
-      "dash2-replies": {
-        title: "Total replies received",
-        body: "Count of prospect replies across all live copilots. A good proxy for how well your messaging lands.",
-        anchor: "Replies KPI",
-      },
-      "dash2-reply-rate": {
-        title: "Reply rate",
-        body: "Replies divided by emails sent. Above 5% is strong for cold outreach; use it to benchmark templates.",
-        anchor: "Reply rate KPI",
-      },
-      "dash2-copilots": {
-        title: "Active copilots",
-        body: "Number of copilots currently live and sending. Paused or draft copilots are not counted here.",
-        anchor: "Copilots KPI",
-      },
-      "dash2-performance": {
-        title: "Performance over time",
-        body: "A rolling chart of sends, opens, and replies so you can spot trends and correlate changes to templates or schedules.",
-        anchor: "Performance chart",
-      },
-      "dash2-w-cop": {
-        title: "Your copilots at a glance",
-        body: "Quick list of live and draft copilots. Click any row to open its full departure view.",
-        anchor: "Copilots card",
-      },
-      "dash2-w-dep": {
-        title: "Departure shortcut",
-        body: "One click opens the full departure page with replies, status, and per-copilot metrics.",
-        anchor: "Departure card",
-      },
-      "dash2-quick-start": {
-        title: "Build another copilot",
-        body: "Starts the six-step wizard from scratch. Your saved audiences, templates, and schedules are ready to reuse.",
-        anchor: "Quick start",
-      },
-      "dash2-plan": {
-        title: "Your current plan",
-        body: "Shows your subscription tier, email allowance, and upgrade options. Limits are enforced at send time.",
-        anchor: "Plan bar",
-      },
-      "relaunch-note": {
-        title: "Editing pauses live sending",
-        body: "Opening an active or running copilot pauses sending while you edit so half-finished changes never go out.",
-        anchor: "Editing pauses this copilot until you launch it again.",
-      },
-      "relaunch-btn": {
-        title: "Click to resume sending",
-        body: "When your edits are done, press Re-launch Copilot to put it back in the air. Sending resumes on the next schedule tick.",
-        anchor: "Re-launch Copilot",
+        title: "This part is yours",
+        body: "The copilot starts conversations. It never answers them. Replies arrive in your inbox and you take over from there.",
+        anchor: "Replies",
       },
     },
   },
@@ -301,6 +283,8 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
       close: "Fermer la visite",
       stepOf: (current, total) => `${current} sur ${total}`,
       beforeStart: "Avant de commencer",
+      results: "Vos résultats",
+      after: "Après le décollage",
       wizardStep: (step) => `Étape ${step} sur 6`,
       kinds: {
         req: "Obligatoire",
@@ -314,6 +298,46 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
       },
     },
     steps: {
+      "dash-sent": {
+        title: "Ce qui est réellement parti",
+        body: "E-mails envoyés compte tout ce qui est parti de vos boîtes connectées. Les relances sont incluses : le chiffre monte donc plus vite que le nombre d'entreprises contactées.",
+        anchor: "E-mails envoyés",
+      },
+      "dash-replies": {
+        title: "Celui qui compte",
+        body: "Les personnes qui ont répondu. Une réponse, c'est une vraie personne qui a lu votre e-mail et a décidé d'y répondre.",
+        anchor: "Réponses",
+      },
+      "dash-reply-rate": {
+        title: "Quelle campagne fonctionne",
+        body: "La part des destinataires qui ont répondu. C'est ce qui permet de comparer un copilot à un autre ou deux variantes d'un même message.",
+        anchor: "Taux de réponse",
+      },
+      "dash-copilots-kpi": {
+        title: "Combien tournent",
+        body: "Tous vos copilots, brouillons compris. Tout voir ouvre la liste détaillée avec l'état de chaque campagne.",
+        anchor: "Copilots",
+      },
+      "dash-performance": {
+        title: "Est-ce que le changement a marché",
+        body: "Suivez l'évolution des envois et des réponses. Le sélecteur à droite fait passer la vue à 7, 14 ou 30 jours pour vérifier vos ajustements.",
+        anchor: "Performances",
+      },
+      "dash-copilots-card": {
+        title: "Ce qui tourne",
+        body: "Chaque copilot avec son compteur et son état. Un copilot en pause n'envoie rien tant que vous ne l'avez pas relancé.",
+        anchor: "Copilots",
+      },
+      "dash-departure-card": {
+        title: "Qui l'a reçu",
+        body: "Les dernières entreprises contactées, les plus récentes en haut, avec le statut d'envoi. Tout voir ouvre la page Departure complète.",
+        anchor: "Departure",
+      },
+      "dash-quick-start": {
+        title: "Créez les briques séparément",
+        body: "Créez une boîte d'envoi, une cible, un modèle ou un Flight Schedule d'ici, puis rattachez-les à n'importe quel copilot. Ensuite, voyons où atterrissent les e-mails envoyés.",
+        anchor: "Démarrage rapide",
+      },
       "copilots-create": {
         title: "Un copilot, c'est une campagne",
         body: "Il contient qui vous contactez, ce que vous leur envoyez et quand. Vous construisez le premier en six étapes, et rien ne part tant que vous n'avez pas appuyé sur lancer.",
@@ -494,85 +518,25 @@ export const TOUR_TRANSLATIONS: Record<TourLocale, TourLocaleBundle> = {
         body: "Envoyer un e-mail de test place un aperçu dans votre boîte. Enregistrer comme brouillon garde tout pour plus tard. Lancer le copilot démarre les envois (pause possible à tout moment).",
         anchor: "Lancer le copilot",
       },
-      "live-done": {
-        title: "Votre copilot est en ligne",
-        body: "Il commencera à envoyer des emails selon votre Flight Schedule. Vous pouvez le mettre en pause ou le modifier à tout moment depuis le tableau de bord.",
-        anchor: "Copilot lancé",
-      },
-      "live-test-copy": {
-        title: "Les e-mails de test sont en mode test uniquement",
-        body: "Tout e-mail de test que vous envoyez va uniquement dans votre boîte connectée. Il n'atteint jamais les prospects.",
-        anchor: "Avis e-mail de test",
+      "step6-relaunch": {
+        title: "Modifier arrête les envois",
+        body: "Ouvrir un copilot actif le met automatiquement en pause pendant l'édition. Cliquez sur Relancer le copilot quand vos changements sont prêts.",
+        anchor: "La modification met ce copilot en pause jusqu'à ce que vous le relanciez.",
       },
       "dep-table": {
-        title: "Votre tableau de départ",
-        body: "Chaque copilot que vous lancez apparaît ici avec son statut en direct, ses réponses et ses métriques d'envoi. Cliquez sur une ligne pour approfondir.",
-        anchor: "Tableau de départ",
+        title: "Qui a reçu quoi, et quand",
+        body: "C'est ici qu'on vient voir qui a été contacté. « Sent » : parti. « New » : en attente. « Failed » : l'envoi n'est pas passé. « Excluded » : vous avez vous-même mis cette entreprise de côté.",
+        anchor: "Departure",
       },
-      "dep-actions-menu": {
-        title: "Actions rapides par copilot",
-        body: "Ouvrez le menu pour mettre en pause, modifier, voir les réponses ou dupliquer n'importe quel copilot sans quitter cette page.",
+      "dep-actions": {
+        title: "Les trois points de chaque ligne",
+        body: "Cliquez dessus et un petit menu s'ouvre. « Exclude » retire cette entreprise de la campagne et stoppe toute relance vers elle. « Export » télécharge la ligne pour la passer à votre CRM.",
         anchor: "Menu d'actions",
       },
       "dep-replies": {
-        title: "Les réponses arrivent ici",
-        body: "Quand les prospects répondent, leurs emails apparaissent dans cette vue pour que vous puissiez répondre vite sans changer d'outil.",
-        anchor: "Section réponses",
-      },
-      "dash2-emails-sent": {
-        title: "Total des emails envoyés",
-        body: "Combien d'emails vos copilots ont livrés depuis le lancement. Se met à jour en temps réel au fil des envois.",
-        anchor: "KPI emails envoyés",
-      },
-      "dash2-replies": {
-        title: "Total des réponses reçues",
-        body: "Nombre de réponses de prospects sur tous les copilots actifs. Un bon indicateur de la pertinence de votre messaging.",
-        anchor: "KPI réponses",
-      },
-      "dash2-reply-rate": {
-        title: "Taux de réponse",
-        body: "Réponses divisées par emails envoyés. Au-dessus de 5 % c'est fort pour du cold outreach ; utilisez-le pour comparer vos templates.",
-        anchor: "KPI taux de réponse",
-      },
-      "dash2-copilots": {
-        title: "Copilots actifs",
-        body: "Nombre de copilots actuellement en ligne et qui envoient. Les copilots en pause ou en brouillon ne sont pas comptés ici.",
-        anchor: "KPI copilots",
-      },
-      "dash2-performance": {
-        title: "Performance dans le temps",
-        body: "Un graphique roulant d'envois, d'ouvertures et de réponses pour repérer les tendances et corréler les changements de templates ou plannings.",
-        anchor: "Graphique performance",
-      },
-      "dash2-w-cop": {
-        title: "Vos copilots en un coup d'œil",
-        body: "Liste rapide des copilots en ligne et en brouillon. Cliquez sur une ligne pour ouvrir sa vue de départ complète.",
-        anchor: "Carte copilots",
-      },
-      "dash2-w-dep": {
-        title: "Raccourci vers le départ",
-        body: "Un clic ouvre la page de départ complète avec les réponses, le statut et les métriques par copilot.",
-        anchor: "Carte départ",
-      },
-      "dash2-quick-start": {
-        title: "Construire un autre copilot",
-        body: "Lance l'assistant en six étapes depuis le début. Vos audiences, modèles et plannings enregistrés sont prêts à être réutilisés.",
-        anchor: "Démarrage rapide",
-      },
-      "dash2-plan": {
-        title: "Votre plan actuel",
-        body: "Affiche votre niveau d'abonnement, votre quota d'emails et les options de mise à niveau. Les limites sont appliquées au moment de l'envoi.",
-        anchor: "Barre de plan",
-      },
-      "relaunch-note": {
-        title: "Modifier arrête les envois",
-        body: "Ouvrir un copilot actif le met automatiquement en pause pendant l'édition pour que rien de demi-fini ne parte.",
-        anchor: "La modification met ce copilot en pause jusqu'à ce que vous le relanciez.",
-      },
-      "relaunch-btn": {
-        title: "Cliquez pour reprendre les envois",
-        body: "Quand vos modifications sont prêtes, appuyez sur Relancer le copilot pour le remettre en vol. L'envoi reprend au prochain créneau du planning.",
-        anchor: "Relancer le copilot",
+        title: "Cette partie est à vous",
+        body: "Le copilot démarre les conversations. Il n'y répond jamais. Les réponses arrivent dans votre boîte et vous prenez le relais.",
+        anchor: "Réponses",
       },
     },
   },

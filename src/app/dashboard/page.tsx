@@ -45,7 +45,7 @@ export default function OverviewPage() {
   const { t, locale } = useI18n();
 
   const [period, setPeriod] = useState<DateRange>("Last 7 days");
-  const { withFailures, totalFailed } = useSendFailures(copilots);
+  const { withFailures, totalFailed } = useSendFailures(isDemo ? [] : copilots);
   const [displayUsername, setDisplayUsername] = useState("");
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export default function OverviewPage() {
   );
 
   // Total over all copilots, accurate until daily stats exist.
-  const totalSent = (copilots ?? []).reduce(
+  const totalSent = (displayCopilots ?? []).reduce(
     (sum, c) => sum + (Number(c.emailsSent) || 0),
     0,
   );
@@ -146,7 +146,7 @@ export default function OverviewPage() {
       change: replyStats.percentageChange,
       comparisonLabel,
       icon: BarChart3,
-      comingSoon: true,
+      comingSoon: !isDemo,
       dataTour: "tour-dash-replies",
     },
     {
@@ -155,7 +155,7 @@ export default function OverviewPage() {
       change: 0,
       comparisonLabel,
       icon: Users,
-      comingSoon: true,
+      comingSoon: !isDemo,
       dataTour: "tour-dash-reply-rate",
     },
     {
@@ -179,6 +179,7 @@ export default function OverviewPage() {
         description={`Here's what's happening with your outreach today`}
         actionLabel="Create New Copilot"
         actionDataTour="copilots-create"
+        actionDemoExit
         secondaryAction={<TourTriggerButton fromBeginning />}
         onAction={() => {
           if (isDemo) {
@@ -210,7 +211,7 @@ export default function OverviewPage() {
         leads={displayLeads}
         range={period}
         onRangeChange={(newRange) => setPeriod(newRange)}
-        comingSoon={!DAILY_STATS_LIVE}
+        comingSoon={!DAILY_STATS_LIVE && !isDemo}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
         <CopilotsCard copilots={isDemo ? DEMO_COPILOTS : undefined} />

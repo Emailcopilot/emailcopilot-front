@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Search } from "lucide-react";
+import { useTour, type TourPrepareAction } from "@/components/tour";
 import { useI18n } from "@/lib/i18n";
 
 type SavedListSectionProps = {
@@ -16,6 +17,8 @@ type SavedListSectionProps = {
   searchPlaceholder: string;
   /** True when a search is active and nothing matches. */
   noMatches: boolean;
+  /** Tour prepare action that expands this panel while the guided tour is on its stop (never outside the tour). */
+  openOnPrepare?: TourPrepareAction;
   children: ReactNode;
 };
 
@@ -33,10 +36,24 @@ export default function SavedListSection({
   onSearchChange,
   searchPlaceholder,
   noMatches,
+  openOnPrepare,
   children,
 }: SavedListSectionProps) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const { prepareAction } = useTour();
+  const openedByTourRef = useRef(false);
+
+  useEffect(() => {
+    if (!openOnPrepare) return;
+    if (prepareAction === openOnPrepare) {
+      setOpen(true);
+      openedByTourRef.current = true;
+    } else if (openedByTourRef.current) {
+      setOpen(false);
+      openedByTourRef.current = false;
+    }
+  }, [openOnPrepare, prepareAction]);
 
   return (
     <div className="pt-8 pb-4">

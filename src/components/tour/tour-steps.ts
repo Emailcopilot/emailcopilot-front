@@ -1,26 +1,26 @@
 import type { TourMode, TourStepConfig } from "./tour-types";
 
 export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
-  // BEFORE YOU START — Dashboard (dash)
+  // Before you start — Copilots list
   {
     id: "copilots-create",
-    screen: "dash",
+    screen: "copilots",
     target: "copilots-create",
     kind: "req",
     essential: true,
   },
   {
     id: "copilots-workflow",
-    screen: "dash",
+    screen: "copilots",
     target: "copilots-workflow",
     kind: "info",
     essential: false,
   },
 
-  // STEP 1 — Setup (setup)
+  // Step 1 — Setup
   {
     id: "step1-name",
-    screen: "setup",
+    screen: "step1",
     wizardStep: 1,
     target: "tour-step1-name",
     kind: "req",
@@ -28,7 +28,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step1-desc",
-    screen: "setup",
+    screen: "step1",
     wizardStep: 1,
     target: "tour-step1-desc",
     kind: "opt",
@@ -36,7 +36,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step1-goal",
-    screen: "setup",
+    screen: "step1",
     wizardStep: 1,
     target: "tour-step1-goal",
     kind: "opt",
@@ -44,7 +44,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step1-summary",
-    screen: "setup",
+    screen: "step1",
     wizardStep: 1,
     target: "tour-step1-summary",
     kind: "info",
@@ -52,17 +52,17 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step1-continue",
-    screen: "setup",
+    screen: "step1",
     wizardStep: 1,
     target: "tour-steps-continue",
     kind: "req",
     essential: true,
   },
 
-  // STEP 2 — Email Accounts (email)
+  // Step 2 — Email Accounts
   {
     id: "step2-oauth",
-    screen: "email",
+    screen: "step2",
     wizardStep: 2,
     target: "tour-step2-oauth",
     kind: "req",
@@ -70,41 +70,41 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step2-smtp",
-    screen: "email",
+    screen: "step2",
     wizardStep: 2,
     target: "tour-step2-smtp",
     kind: "opt",
     essential: true,
   },
   {
-    id: "step2-why",
-    screen: "email",
-    wizardStep: 2,
-    target: "tour-step2-why",
-    kind: "info",
-    essential: true,
-  },
-  {
     id: "step2-saved",
-    screen: "email",
+    screen: "step2",
     wizardStep: 2,
     target: "tour-step2-saved",
     kind: "info",
     essential: false,
   },
   {
+    id: "step2-why",
+    screen: "step2",
+    wizardStep: 2,
+    target: "tour-step2-why",
+    kind: "info",
+    essential: true,
+  },
+  {
     id: "step2-continue",
-    screen: "email",
+    screen: "step2",
     wizardStep: 2,
     target: "tour-steps-continue",
     kind: "req",
     essential: false,
   },
 
-  // STEP 3 — Target Audience (aud)
+  // Step 3 — Target Audience
   {
     id: "step3-industry",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-step3-industry",
     kind: "req",
@@ -112,7 +112,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step3-country",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-step3-country",
     kind: "req",
@@ -120,7 +120,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step3-city",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-step3-city",
     kind: "opt",
@@ -128,7 +128,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step3-size",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-step3-size",
     kind: "info",
@@ -136,25 +136,26 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step3-saved",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-step3-saved",
     kind: "info",
     essential: true,
+    prepare: "saved-audiences-open",
   },
   {
     id: "step3-continue",
-    screen: "aud",
+    screen: "step3",
     wizardStep: 3,
     target: "tour-steps-continue",
     kind: "req",
     essential: false,
   },
 
-  // STEP 4 — Email Template (tpl)
+  // Step 4 — Email Template
   {
     id: "step4-name",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-name",
     kind: "req",
@@ -162,7 +163,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-steps",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-left",
     kind: "req",
@@ -171,7 +172,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-subject",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-subject",
     kind: "req",
@@ -179,7 +180,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-body",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-body",
     kind: "req",
@@ -188,7 +189,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-variables",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-left",
     kind: "req",
@@ -197,7 +198,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-test",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-test",
     kind: "opt",
@@ -205,7 +206,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-toast",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-toast",
     kind: "opt",
@@ -213,25 +214,26 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step4-saved",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-step4-saved",
     kind: "info",
     essential: true,
+    prepare: "saved-templates-open",
   },
   {
     id: "step4-continue",
-    screen: "tpl",
+    screen: "step4",
     wizardStep: 4,
     target: "tour-steps-continue",
     kind: "req",
     essential: false,
   },
 
-  // STEP 5 — Flight Schedule (sched)
+  // Step 5 — Flight Schedule
   {
     id: "step5-name",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-name",
     kind: "req",
@@ -239,7 +241,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-limit",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-limit",
     kind: "req",
@@ -247,7 +249,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-days",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-days",
     kind: "opt",
@@ -255,7 +257,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-hours",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-hours",
     kind: "opt",
@@ -263,7 +265,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-presets",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-saved",
     kind: "info",
@@ -272,7 +274,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-volume",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-step5-volume",
     kind: "info",
@@ -280,17 +282,17 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step5-continue",
-    screen: "sched",
+    screen: "step5",
     wizardStep: 5,
     target: "tour-steps-continue",
     kind: "req",
     essential: false,
   },
 
-  // STEP 6 — Take-off (off)
+  // Step 6 — Take-off & Re-launch
   {
     id: "step6-review",
-    screen: "off",
+    screen: "step6",
     wizardStep: 6,
     target: "tour-step6-review",
     kind: "info",
@@ -298,130 +300,100 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
   },
   {
     id: "step6-actions",
-    screen: "off",
+    screen: "step6",
     wizardStep: 6,
     target: "tour-step6-actions",
     kind: "req",
     essential: true,
   },
-
-  // AFTER LAUNCH — Live (live)
   {
-    id: "live-done",
-    screen: "live",
-    target: "tour-live-done",
+    id: "step6-relaunch",
+    screen: "step6",
+    wizardStep: 6,
+    target: "tour-step6-relaunch",
+    kind: "info",
+    essential: true,
+    onlyWhenLiveEdit: true,
+  },
+
+  // AFTER THE COPILOT — Dashboard results (KPIs, chart, cards, quick start)
+  {
+    id: "dash-sent",
+    screen: "dashboard",
+    target: "tour-dash-emails-sent",
     kind: "info",
     essential: true,
   },
   {
-    id: "live-test-copy",
-    screen: "live",
-    target: "tour-live-test-copy",
-    kind: "opt",
+    id: "dash-replies",
+    screen: "dashboard",
+    target: "tour-dash-replies",
+    kind: "info",
     essential: false,
   },
+  {
+    id: "dash-reply-rate",
+    screen: "dashboard",
+    target: "tour-dash-reply-rate",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-copilots-kpi",
+    screen: "dashboard",
+    target: "tour-dash-copilots",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-performance",
+    screen: "dashboard",
+    target: "tour-dash-performance",
+    kind: "info",
+    essential: true,
+  },
+  {
+    id: "dash-copilots-card",
+    screen: "dashboard",
+    target: "tour-dash-copilots-card",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-departure-card",
+    screen: "dashboard",
+    target: "tour-dash-departure-card",
+    kind: "info",
+    essential: false,
+  },
+  {
+    id: "dash-quick-start",
+    screen: "dashboard",
+    target: "tour-dash-quickstart",
+    kind: "info",
+    essential: true,
+  },
 
-  // DEPARTURE PAGE (dep)
+  // AFTER THE RESULTS — Departure (who was actually contacted)
   {
     id: "dep-table",
-    screen: "dep",
+    screen: "departure",
     target: "tour-dep-table",
     kind: "info",
     essential: true,
   },
   {
-    id: "dep-actions-menu",
-    screen: "dep",
+    id: "dep-actions",
+    screen: "departure",
     target: "tour-dep-actions-menu",
     kind: "opt",
     essential: true,
   },
   {
     id: "dep-replies",
-    screen: "dep",
+    screen: "departure",
     target: "tour-dep-replies",
     kind: "info",
-    essential: true,
-  },
-
-  // DASHBOARD OVERVIEW — Post-launch (dash2)
-  {
-    id: "dash2-emails-sent",
-    screen: "dash2",
-    target: "tour-dash2-emails-sent",
-    kind: "info",
-    essential: true,
-  },
-  {
-    id: "dash2-replies",
-    screen: "dash2",
-    target: "tour-dash2-replies",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-reply-rate",
-    screen: "dash2",
-    target: "tour-dash2-reply-rate",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-copilots",
-    screen: "dash2",
-    target: "tour-dash2-copilots",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-performance",
-    screen: "dash2",
-    target: "tour-dash2-performance",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-w-cop",
-    screen: "dash2",
-    target: "tour-dash2-w-cop",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-w-dep",
-    screen: "dash2",
-    target: "tour-dash2-w-dep",
-    kind: "info",
-    essential: false,
-  },
-  {
-    id: "dash2-quick-start",
-    screen: "dash2",
-    target: "tour-dash2-quick-start",
-    kind: "info",
-    essential: true,
-  },
-  {
-    id: "dash2-plan",
-    screen: "dash2",
-    target: "tour-dash2-plan",
-    kind: "info",
-    essential: false,
-  },
-
-  // RELAUNCH / EDIT LIVE (relaunch)
-  {
-    id: "relaunch-note",
-    screen: "relaunch",
-    target: "tour-relaunch-note",
-    kind: "info",
-    essential: true,
-  },
-  {
-    id: "relaunch-btn",
-    screen: "relaunch",
-    target: "tour-relaunch-btn",
-    kind: "req",
     essential: true,
   },
 ];

@@ -54,7 +54,11 @@ export function TourTooltip({
   const categoryText =
     step.wizardStep != null
       ? ui.wizardStep(step.wizardStep)
-      : ui.beforeStart;
+      : step.screen === "dashboard"
+        ? ui.results
+        : step.screen === "departure"
+          ? ui.after
+          : ui.beforeStart;
 
   const isLast = stepIndex >= totalSteps - 1;
   const side = placement.side;

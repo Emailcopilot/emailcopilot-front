@@ -23,6 +23,7 @@ import CopilotToolbar, {
   type ViewMode,
 } from "@/components/ui/copilots/CopilotToolBar";
 import { useDemoMode } from "@/lib/demo/demo-mode";
+import { useTour } from "@/components/tour";
 import {
   DEMO_LEADS,
   DEMO_TEMPLATES,
@@ -124,7 +125,6 @@ function Tooltip({
   // width/height aren't known until after it renders).
   useLayoutEffect(() => {
     if (visible) updatePosition();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   if (!text) return <>{children}</>;
@@ -178,6 +178,8 @@ function LeadsPageContent() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const searchParams = useSearchParams();
   const { isDemo } = useDemoMode();
+  const { activeStep } = useTour();
+  const tourActionsStep = activeStep?.id === "dep-actions";
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [viewMode, setViewMode] = useState<ViewMode>("list");
@@ -217,11 +219,11 @@ function LeadsPageContent() {
           subject: data?.subject,
           body: data?.body,
         });
-      } catch (error: any) {
+      } catch (error) {
         if (
           axios.isCancel(error) ||
-          error.name === "CanceledError" ||
-          error.name === "AbortError"
+          (error instanceof Error &&
+            (error.name === "CanceledError" || error.name === "AbortError"))
         ) {
           console.log("Fetch aborted");
         } else {
@@ -592,11 +594,17 @@ function LeadsPageContent() {
                         </button>
                       </div>
                     </div>
-                    <div data-tour={index === 0 ? "tour-dep-actions-menu" : undefined}>
+                    <div>
                       <LeadMenu
                         lead={lead}
                         onDeleted={handleDeleteLead}
                         onSuppressionChange={handleSuppressionChange}
+                        forceOpen={index === 0 && tourActionsStep}
+                        dataTour={
+                          index === 0 && tourActionsStep
+                            ? "tour-dep-actions-menu"
+                            : undefined
+                        }
                       />
                     </div>
                   </div>
@@ -826,17 +834,18 @@ function LeadsPageContent() {
                         </div>
                       </td>
                       <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] transition-colors">
-                        <div
-                          className="flex items-center justify-center"
-                          data-tour={index === 0 ? "tour-dep-actions-menu" : undefined}
-                        >
-                          {!isDemo && (
-                            <LeadMenu
-                              lead={lead}
-                              onDeleted={handleDeleteLead}
-                              onSuppressionChange={handleSuppressionChange}
-                            />
-                          )}
+                        <div className="flex items-center justify-center">
+                          <LeadMenu
+                            lead={lead}
+                            onDeleted={handleDeleteLead}
+                            onSuppressionChange={handleSuppressionChange}
+                            forceOpen={index === 0 && tourActionsStep}
+                            dataTour={
+                              index === 0 && tourActionsStep
+                                ? "tour-dep-actions-menu"
+                                : undefined
+                            }
+                          />
                         </div>
                       </td>
                     </tr>
