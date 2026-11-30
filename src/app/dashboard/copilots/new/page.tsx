@@ -68,7 +68,9 @@ function NewCopilotPageContent() {
       firstRender.current = false;
       return;
     }
+    // Desktop scrolls inside <main>; phones scroll the page itself.
     document.getElementById("dashboard-main")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [currentStep]);
 
   // Define steps with their respective components and sidebar content
