@@ -124,6 +124,13 @@ function LaunchedContent() {
   const [queued, setQueued] = useState<number | null>(null);
   const [lastTest, setLastTest] = useState<{ toEmail?: string; createdAt?: string } | null>(null);
   const [failed, setFailed] = useState(false);
+  // Lets the setup-feedback popup appear here, but only after the user has
+  // had a moment to read the confirmation.
+  const [feedbackReady, setFeedbackReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setFeedbackReady(true), 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!Number.isSafeInteger(id) || id < 1) {
@@ -236,6 +243,7 @@ function LaunchedContent() {
 
   return (
     <>
+      {feedbackReady && <div data-setup-feedback-launched hidden />}
       <nav className="mb-4 flex items-center gap-1.5 text-sm text-fg-muted">
         <Link href="/dashboard/copilots" className="hover:text-fg">
           {t("Copilots")}
