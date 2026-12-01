@@ -50,7 +50,7 @@ export default function EmailTemplateStep() {
   const feedback = useSetupFeedbackActions();
   const { t } = useI18n();
   const { isDemo } = useDemoMode();
-  const { prepareAction } = useTour();
+  const { prepareAction, activeStep: tourStep } = useTour();
   const [activeTab, setActiveTab] = useState<"steps" | "variables">("steps");
 
   useEffect(() => {
@@ -60,6 +60,21 @@ export default function EmailTemplateStep() {
       setActiveTab("steps");
     }
   }, [prepareAction]);
+
+  // "Test email sent" tour stop: show the confirmation toast so the copy
+  // about test mode has something real to point at.
+  const toastShownForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (tourStep?.id !== "step4-toast" || !isDemo) return;
+    if (toastShownForRef.current === tourStep.id) return;
+    toastShownForRef.current = tourStep.id;
+    toast.success(
+      t(
+        "The test email has been sent to your connected inbox. This is test mode — it goes only to you, not to prospects.",
+      ),
+      { duration: 6000 },
+    );
+  }, [tourStep?.id, isDemo, t]);
   const [activeStep, setActiveStep] = useState(1);
   // const [smartSending, setSmartSending] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -264,6 +279,18 @@ export default function EmailTemplateStep() {
             value: demoTemplateFill.body ?? "",
             getValue: () => editor?.getHTML() ?? "",
             setValue: (v) => editor?.commands.setContent(toEditorContent(v)),
+          },
+          {
+            stepId: "step4-test",
+            value: "",
+            getValue: () => "",
+            setValue: () => {},
+          },
+          {
+            stepId: "step4-saved",
+            value: "",
+            getValue: () => "",
+            setValue: () => {},
           },
         ]
       : [],
@@ -473,7 +500,11 @@ export default function EmailTemplateStep() {
 
   const handleTestEmail = async (event?: React.MouseEvent<HTMLButtonElement>) => {
     if (isDemo) {
-      toast.info(t("Demo mode is read only. Create your own item to start."));
+      toast.success(
+        t(
+          "The test email has been sent to your connected inbox. This is test mode — it goes only to you, not to prospects.",
+        ),
+      );
       return;
     }
     if (!editor || feedback.isBusy() || (event?.detail ?? 0) > 1) return;

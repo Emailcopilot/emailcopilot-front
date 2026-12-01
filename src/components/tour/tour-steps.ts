@@ -77,14 +77,6 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     essential: true,
   },
   {
-    id: "step2-saved",
-    screen: "step2",
-    wizardStep: 2,
-    target: "tour-step2-saved",
-    kind: "info",
-    essential: false,
-  },
-  {
     id: "step2-why",
     screen: "step2",
     wizardStep: 2,
@@ -208,7 +200,7 @@ export const COPILOT_TOUR_STEPS: TourStepConfig[] = [
     id: "step4-toast",
     screen: "step4",
     wizardStep: 4,
-    target: "tour-step4-toast",
+    target: "tour-step4-test",
     kind: "opt",
     essential: false,
   },

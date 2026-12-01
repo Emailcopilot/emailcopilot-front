@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useRouter } from "next/navigation";
 import StepsActions from "../StepsActions";
@@ -8,6 +8,7 @@ import { copilotsApi } from "@/lib/api";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
 import { useDemoMode } from "@/lib/demo/demo-mode";
+import { useTourTypewriter } from "@/components/tour/useTourTypewriter";
 
 const GOAL_OPTIONS = [
   "Book meetings",
@@ -40,6 +41,27 @@ export default function Step1Settings() {
   const router = useRouter();
   const { t } = useI18n();
   const { isDemo } = useDemoMode();
+
+  useTourTypewriter(
+    isDemo
+      ? [
+          {
+            stepId: "step1-name",
+            value: "SaaS founders outbound",
+            getValue: () => copilotData.name,
+            setValue: (val) => updateCopilotData({ name: val }),
+          },
+          {
+            stepId: "step1-desc",
+            value: "Books demos with Series A SaaS founders in North America.",
+            getValue: () => copilotData.description,
+            setValue: (val) => updateCopilotData({ description: val }),
+          },
+        ]
+      : [],
+    isDemo,
+  );
+
   const handleSubmit = async () => {
     if (isDemo) {
       updateCopilotData({

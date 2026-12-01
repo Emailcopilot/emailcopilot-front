@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useI18n } from "@/lib/i18n";
 import { useDemoMode } from "@/lib/demo/demo-mode";
+import { useTour } from "@/components/tour";
 import { toast } from "sonner";
 
 function StepsActions({
@@ -21,6 +22,10 @@ function StepsActions({
   const [relaunching, setRelaunching] = useState(false);
   const { t } = useI18n();
   const { isDemo } = useDemoMode();
+  const { activeStep } = useTour();
+  // "Greyed out on purpose" tour stop: hold the CTA in its disabled state
+  // so the copy about unlocking matches what's on screen.
+  const tourDisables = activeStep?.id === "step2-continue";
   const showRelaunch = mode === "edit" && editingLive;
   // Mobile only: the stepper there is a thin bar, so give steps 2–5 a way
   // back next to the CTA. Desktop keeps the clickable stepper at the top.
@@ -82,8 +87,8 @@ function StepsActions({
           if (!canContinue) return;
           onPress();
         }}
-        disabled={!canContinue || isLoading}
-        className="btn-cta border border-transparent text-white px-4 sm:px-6 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        disabled={!canContinue || isLoading || tourDisables}
+        className="btn-cta border border-transparent text-white px-4 sm:px-6 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition-colors"
       >
         {isLoading ? (
           <span className="flex items-center">
