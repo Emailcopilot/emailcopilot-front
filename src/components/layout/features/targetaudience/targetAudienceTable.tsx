@@ -106,7 +106,6 @@ function AudienceRow({
         <TargetAudienceMenu
           id={audience.id}
           onDuplicate={(id) => {
-            console.log("Duplicate clicked for audience:", audience);
             onDuplicate?.(audience);
             setOpenMenuId(null);
           }}
