@@ -602,7 +602,7 @@ export default function ScheduleStep() {
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-blue-600"
               />
               <span>
-                Save this timezone as my default for new flight schedules
+                {t("Save this timezone as my default for new flight schedules")}
               </span>
             </label>
           </div>
