@@ -951,6 +951,9 @@ const nl: Messages = {
     "Dit zijn de mensen die je copilot gaat bereiken.",
   "None selected": "Niets gekozen",
   Cities: "Steden",
+  Countries: "Landen",
+  "{count} city": "{count} stad",
+  "{count} cities": "{count} steden",
   companies: "bedrijven",
   "Calculated after the first run": "Berekend na de eerste run",
   "Are you sure you want to delete this account?":
@@ -2068,6 +2071,9 @@ const de: Messages = {
     "Diese Zielgruppe erreicht dein Copilot.",
   "None selected": "Nichts ausgewählt",
   Cities: "Städte",
+  Countries: "Länder",
+  "{count} city": "{count} Stadt",
+  "{count} cities": "{count} Städte",
   companies: "Unternehmen",
   "Calculated after the first run": "Wird nach dem ersten Durchlauf berechnet",
   "Are you sure you want to delete this account?":
@@ -3179,6 +3185,9 @@ const fr: Messages = {
     "Voici qui votre copilot va contacter.",
   "None selected": "Aucune sélection",
   Cities: "Villes",
+  Countries: "Pays",
+  "{count} city": "{count} ville",
+  "{count} cities": "{count} villes",
   companies: "entreprises",
   "Calculated after the first run": "Calculée après la première exécution",
   "Are you sure you want to delete this account?":
@@ -4283,6 +4292,9 @@ const es: Messages = {
   "This is who your copilot will reach.": "A ellos llegará tu copilot.",
   "None selected": "Nada seleccionado",
   Cities: "Ciudades",
+  Countries: "Países",
+  "{count} city": "{count} ciudad",
+  "{count} cities": "{count} ciudades",
   companies: "empresas",
   "Calculated after the first run": "Se calcula tras la primera ejecución",
   "Are you sure you want to delete this account?":

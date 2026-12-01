@@ -724,13 +724,13 @@ export function toDemoCopilotStoreData(copilot: Copilot): CopilotData {
       locations: audience?.locations?.length
         ? audience.locations.map((location) => ({
             country: location.country,
-            cities: location.cities.length ? location.cities : null,
+            cities: location.cities ?? [],
           }))
         : audience?.country
           ? [
               {
                 country: audience.country,
-                cities: audience.city ? [audience.city] : null,
+                cities: audience.city ? [audience.city] : [],
               },
             ]
           : [],

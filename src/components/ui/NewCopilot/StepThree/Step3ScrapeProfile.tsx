@@ -239,7 +239,7 @@ function parseIndustries(query: string[] | string | null | undefined): string[] 
     .filter(Boolean);
 }
 
-const EMPTY_LOCATION: TargetAudienceLocation = { country: "", cities: null };
+const EMPTY_LOCATION: TargetAudienceLocation = { country: "", cities: [] };
 const BANNED_COUNTRIES = ["Germany"];
 
 function isBannedCountry(country: string): boolean {
@@ -468,13 +468,13 @@ export default function Step3ScrapeProfile() {
         .filter((location) => !!location?.country)
         .map((location) => ({
           country: location.country,
-          cities: location.cities?.length ? location.cities : null,
+          cities: location.cities ?? [],
         }));
       const legacy: TargetAudienceLocation[] = selected.country
         ? [
             {
               country: selected.country,
-              cities: selected.city ? [selected.city] : null,
+              cities: selected.city ? [selected.city] : [],
             },
           ]
         : [];
@@ -708,7 +708,7 @@ export default function Step3ScrapeProfile() {
                 location={location}
                 takenCountries={locations.map((l) => l.country)}
                 onCountryChange={(country) =>
-                  updateLocation(index, { country, cities: null })
+                  updateLocation(index, { country, cities: [] })
                 }
                 onCitiesChange={(cities) => updateLocation(index, { cities })}
                 onRemove={() =>

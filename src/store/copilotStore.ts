@@ -158,7 +158,7 @@ const defaultCopilotData: CopilotData = {  name: "",
   targetProfile: {
     name: "",
     industries: [],
-    locations: [{ country: "", cities: null }],
+    locations: [{ country: "", cities: [] }],
   },
 };
 
