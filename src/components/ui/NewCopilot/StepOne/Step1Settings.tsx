@@ -148,7 +148,6 @@ export default function Step1Settings() {
               value={copilotData.name}
               onChange={(e) => {
                 updateCopilotData({ name: e.target.value });
-                console.log("Updated copilot name:", e.target.value);
               }}
               placeholder={t("Type a name…")}
               className="w-full border border-line-strong rounded-lg px-3 py-2.5 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
