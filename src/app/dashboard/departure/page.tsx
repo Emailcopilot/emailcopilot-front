@@ -226,7 +226,7 @@ function LeadsPageContent() {
           (error instanceof Error &&
             (error.name === "CanceledError" || error.name === "AbortError"))
         ) {
-          console.log("Fetch aborted");
+          // Request was cancelled by a newer one: nothing to do.
         } else {
           console.error("Failed to fetch template:", error);
         }
@@ -247,11 +247,6 @@ function LeadsPageContent() {
   useEffect(() => {
     const paramId = searchParams.get("copilotId");
     const paramName = searchParams.get("name");
-    console.log("Search params:", {
-      copilotId: paramId,
-      copilotName: paramName,
-    });
-
     if (paramId && paramName) {
       setCopilotId(Number(paramId));
       setCopilotName(paramName);
