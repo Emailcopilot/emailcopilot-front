@@ -87,7 +87,6 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
     set({ verifyingId: id });
     try {
       const result = await emailAccountsApi.verify(id);
-      console.log("Verification result:", result);
       await get().fetchAccounts();
 
       if (result.data.smtpStatus === "error") {
@@ -112,7 +111,6 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
     try {
       const response = await emailAccountsApi.oauthConnect(provider, returnTo);
       await get().fetchAccounts();
-      console.log("OAuth connection successful:", response.data);
       window.location.href = response.data.authUrl;
     } catch (error) {
       console.error(error);
