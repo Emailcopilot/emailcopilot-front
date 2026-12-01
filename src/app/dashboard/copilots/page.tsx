@@ -53,7 +53,6 @@ export default function CopilotsPage() {
       setLoading(true);
       const res = await copilotsApi.getAll();
       if (seq !== fetchSeqRef.current) return;
-      console.log("Fetched copilots from copilot page :", res.data);
       setCopilots(res.data);
       // Creating, deleting or archiving a copilot changes the plan usage.
       queryClient.invalidateQueries({ queryKey: billingKeys.limits() });
