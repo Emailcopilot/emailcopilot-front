@@ -36,7 +36,6 @@ Best regards,
 }: EmailPreviewCardProps) {
   const { t } = useI18n();
   const [isExpanded, setIsExpanded] = useState(false);
-  console.log("body template:", body);
 
   return (
     <>
