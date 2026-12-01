@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash2, Edit2, Mail, MoreVertical, X } from "lucide-react";
+import { Trash2, Edit2, Mail, MoreVertical, X, Check } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useEmailAccountStore } from "@/store/emailAccountStore";
@@ -57,11 +57,11 @@ export default function EmailAccountList({
                                 setSelectedProfileName(profile.id.toString());
                             }}
                         >
-                            <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-lg bg-subtle flex items-center justify-center border border-line shrink-0">
-                                    <Mail size={18} className="text-fg-muted" />
-                                </div>
-                                <div>
+                                <div className="flex items-center gap-4">
+                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center border border-line shrink-0 ${copilotData.emailAccountId === profile.id ? 'bg-primary' : 'bg-subtle'}`}>
+                                        {copilotData.emailAccountId === profile.id ? <Check size={18} className="text-white" /> : <Mail size={18} className="text-fg-muted" />}
+                                    </div>
+                                    <div>
                                     <div className="flex items-center gap-2 flex-wrap mb-1">
                                         <span className="font-semibold text-sm text-fg">
                                             {profile.profileName || profile.email}

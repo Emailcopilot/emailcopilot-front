@@ -99,7 +99,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const canUseTour = hasActivePlan === true;
 
   const [isOpen, setIsOpen] = useState(false);
-  const [mode, setModeState] = useState<TourMode>("essentials");
+  const [mode, setModeState] = useState<TourMode>("full");
   const [activeIndex, setActiveIndex] = useState(0);
   const [pendingRedirectTarget, setPendingRedirectTarget] = useState<
     string | null
@@ -342,7 +342,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
     autoStartedRef.current = true;
     writeTourSeen(userId);
     const raf = requestAnimationFrame(() => {
-      setModeState("essentials");
+      setModeState("full");
       setActiveIndex(0);
       setIsOpen(true);
     });

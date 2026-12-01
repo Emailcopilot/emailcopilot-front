@@ -243,6 +243,15 @@ select:focus {
   border: 1px solid transparent;
   color: var(--btn-text-color);
 }
+.btn-cta:disabled,
+.btn-cta:disabled:hover {
+  background: var(--color-line-strong);
+  background-image: none;
+  animation: none;
+  color: var(--color-fg-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
 .btn-outline {
   background: transparent;
   color: var(--btn-outline-color);

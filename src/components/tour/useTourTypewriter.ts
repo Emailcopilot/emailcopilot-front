@@ -81,10 +81,9 @@ export function useTourTypewriter(fills: TourFill[], enabled = true): void {
           fill.setValue(fill.value.slice(0, k));
           if (k >= fill.value.length) stop();
         }, TICK_MS);
-      } else {
-        // Not reached yet: back to the placeholder (empty) state.
-        if (fill.getValue() !== "") fill.setValue("");
       }
+      // Steps not reached yet are left untouched so already-typed content
+      // (e.g. the email body) stays put as the tour moves forward.
     }
 
     typedAtRef.current = typingId;
