@@ -8,6 +8,8 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  "Save this timezone as my default for new flight schedules":
+    "Deze tijdzone opslaan als mijn standaard voor nieuwe Flight Schedules",
   // Send volume warnings
   "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
     "Je copilot verstuurt elke dag zoveel mogelijk e-mails. Boven ongeveer {n} cold e-mails per dag per mailbox wordt de kans groter dat je in spam belandt of door je e-mailprovider wordt geblokkeerd. We raden 20–50 per dag aan.",
@@ -1099,6 +1101,8 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  "Save this timezone as my default for new flight schedules":
+    "Diese Zeitzone als Standard für neue Flight Schedules speichern",
   // Send volume warnings
   "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
     "Dein Copilot sendet jeden Tag so viele E-Mails wie möglich. Ab etwa {n} Cold-E-Mails pro Tag und Postfach steigt das Risiko, im Spam zu landen oder von deinem E-Mail-Anbieter blockiert zu werden. Wir empfehlen 20–50 pro Tag.",
@@ -2204,6 +2208,8 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  "Save this timezone as my default for new flight schedules":
+    "Enregistrer ce fuseau horaire par défaut pour les nouveaux Flight Schedules",
   // Send volume warnings
   "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
     "Votre copilot envoie chaque jour autant d'e-mails que possible. Au-delà d'environ {n} e-mails de prospection par jour et par boîte, le risque d'arriver en spam ou d'être bloqué par votre fournisseur augmente. Nous recommandons 20 à 50 par jour.",
@@ -3304,6 +3310,8 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  "Save this timezone as my default for new flight schedules":
+    "Guardar esta zona horaria como predeterminada para nuevos Flight Schedules",
   // Send volume warnings
   "Your copilot sends as many emails as possible each day. Above about {n} cold emails per day per mailbox, the chance of landing in spam or being blocked by your email provider goes up. We recommend 20–50 per day.":
     "Tu copilot envía tantos correos como puede cada día. A partir de unos {n} correos en frío por día y buzón, aumenta el riesgo de acabar en spam o de que tu proveedor te bloquee. Recomendamos 20–50 al día.",
