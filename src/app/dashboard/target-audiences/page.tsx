@@ -53,7 +53,6 @@ export default function ScrapeProfilesPage() {
     try {
       setLoading(true);
       const res = await targetAudiencesApi.getAll();
-      console.log("Fetched profiles:", res.data);
       setProfiles(res.data);
     } catch {
       setProfiles([]);
