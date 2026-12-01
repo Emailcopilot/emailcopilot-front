@@ -36,10 +36,15 @@ export interface CopilotData {
   };
 
   targetProfile: {
+    name: string;
     industries: string[];
-    countries: string[];
-    cities: string[];
+    locations: TargetAudienceLocation[];
   };
+}
+
+export interface TargetAudienceLocation {
+  country: string;
+  cities: string[] | null;
 }
 
 // Matches schema: emailProfiles table
@@ -58,8 +63,9 @@ export interface TargetAudience {
   id: number;
   name: string;
 
-  country: string;
-  city: string;
+  country: string | null;
+  city: string | null;
+  locations?: { country: string; cities: string[] }[] | null;
   searchQuery: string[];
   status: "idle" | "running" | "done" | "error";
   resultsCount: number;
@@ -150,9 +156,9 @@ const defaultCopilotData: CopilotData = {  name: "",
   },
 
   targetProfile: {
+    name: "",
     industries: [],
-    countries: [],
-    cities: [],
+    locations: [{ country: "", cities: null }],
   },
 };
 

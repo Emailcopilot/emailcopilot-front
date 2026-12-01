@@ -719,9 +719,21 @@ export function toDemoCopilotStoreData(copilot: Copilot): CopilotData {
     templateId: copilot.templateId,
     flightScheduleId: copilot.flightScheduleId,
     targetProfile: {
+      name: audience?.name ?? "",
       industries: audience?.name ? [audience.name] : [],
-      countries: audience?.country ? [audience.country] : [],
-      cities: audience?.city ? [audience.city] : [],
+      locations: audience?.locations?.length
+        ? audience.locations.map((location) => ({
+            country: location.country,
+            cities: location.cities.length ? location.cities : null,
+          }))
+        : audience?.country
+          ? [
+              {
+                country: audience.country,
+                cities: audience.city ? [audience.city] : null,
+              },
+            ]
+          : [],
     },
     flightSchedule: {
       name: schedule?.name ?? copilot.flightSchedule?.name ?? "Weekday mornings",

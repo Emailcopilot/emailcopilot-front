@@ -145,12 +145,15 @@ export default function Step4Launch({
 
   // Target-audience display: the linked record (already fetched above) is the
   // source of truth; the wizard-local targetProfile is only a fallback.
+  const profileLocations = copilotData.targetProfile?.locations ?? [];
   const audienceCountry =
     selectedScrapeProfile?.country ||
-    copilotData.targetProfile?.countries?.join(", ");
+    profileLocations.map((location) => location.country).filter(Boolean).join(", ");
   const audienceCity =
     selectedScrapeProfile?.city ||
-    copilotData.targetProfile?.cities?.join(", ");
+    Array.from(
+      new Set(profileLocations.flatMap((location) => location.cities ?? [])),
+    ).join(", ");
   const audienceLocation =
     [audienceCountry, audienceCity].filter(Boolean).join(", ") || t("All");
 

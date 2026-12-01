@@ -314,6 +314,9 @@ export default function TargetAudienceForm({
         searchQuery: industries[0],
         country: countries[0],
         city: cities[0],
+        ...(initialData?.locations?.length
+          ? { locations: initialData.locations }
+          : {}),
       };
 
       if (initialData) {

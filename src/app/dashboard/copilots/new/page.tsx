@@ -255,9 +255,9 @@ function NewCopilotPageContent() {
               templateId: copilot.templateId,
 
               targetProfile: copilot.targetProfile || {
+                name: "",
                 industries: [],
-                countries: [],
-                cities: [],
+                locations: [],
               },
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {
@@ -324,9 +324,9 @@ function NewCopilotPageContent() {
               templateId: copilot.templateId,
 
               targetProfile: copilot.targetProfile || {
+                name: "",
                 industries: [],
-                countries: [],
-                cities: [],
+                locations: [],
               },
               flightScheduleId: copilot.flightScheduleId || null,
               flightSchedule: copilot.flightSchedule || {

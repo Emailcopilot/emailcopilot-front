@@ -22,7 +22,7 @@ const campaign = {
   // Feedback scenarios must not depend on the real clock; schedule boundaries have their own tests.
   flightSchedule: { name: "Mock all days", activeDays: [1, 2, 3, 4, 5, 6, 7], sendLimitActive: true, sendLimit: 10,
     sendingHoursActive: false, sendingHours: { start: "09:00", end: "17:00" }, timezone: "UTC" },
-  targetProfile: { industries: [], countries: [], cities: [] },
+  targetProfile: { name: "", industries: [], locations: [] },
 };
 
 export const mock = {

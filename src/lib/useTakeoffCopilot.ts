@@ -55,9 +55,9 @@ export interface TakeoffCopilot {
   template?: TakeoffTemplate | null;
   flightSchedule?: TakeoffFlightSchedule | null;
   targetProfile?: {
+    name?: string;
     industries?: string[];
-    countries?: string[];
-    cities?: string[];
+    locations?: { country: string; cities: string[] | null }[] | null;
   } | null;
 }
 
