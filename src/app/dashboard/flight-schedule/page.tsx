@@ -15,7 +15,8 @@ import Pagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 import { DEMO_FLIGHT_SCHEDULES } from "@/lib/demo/demo-data";
-import { preferredTimeZone } from "@/lib/helpers";
+import { preferredTimeZone, saveStoredDefaultTimeZone } from "@/lib/helpers";
+import { useUser } from "@clerk/nextjs";
 
 interface CopilotLite {
   id: number;
@@ -25,6 +26,7 @@ interface CopilotLite {
 export default function FlightSchedulePage() {
   const perPage = useRowsPerPage(10);
   const { isDemo, exitDemo, clearDemoPending } = useDemoMode();
+  const { user } = useUser();
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [copilots, setCopilots] = useState<CopilotLite[]>([]);
   const [loading, setLoading] = useState(true);
@@ -123,6 +125,9 @@ export default function FlightSchedulePage() {
       await flightSchedulesApi.create(data);
       toast.success(tr("Flight schedule created."));
     }
+    // The timezone chosen last becomes the default for new schedules (same
+    // stored default as wizard step 5), so both places stay in sync.
+    if (data.timezone) saveStoredDefaultTimeZone(user?.id, data.timezone);
     clearDemoPending();
     closeModal();
     fetchSchedules();
