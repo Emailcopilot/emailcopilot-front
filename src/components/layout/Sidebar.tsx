@@ -15,8 +15,6 @@ export default function Sidebar() {
   const { t } = useI18n();
   //get user from Clerk to show in sidebar
   const { user } = useUser();
-  console.log("User in Sidebar:", user); // Debugging line to check user object
-  console.log("pathname in Sidebar:", pathname); // Debugging line to check pathname value
   // const { limits } = useBilling(); // TODO: uncomment when backend is ready
   // console.log("Limits in Sidebar:", limits); // TODO: uncomment when backend is ready
 
