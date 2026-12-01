@@ -321,7 +321,6 @@ export default function TargetAudienceForm({
         toast.success(t("Target audience updated"));
       } else {
         await targetAudiencesApi.create(payload);
-        console.log("Created new Target Audience:", payload);
         toast.success(t("Target audience created"));
       }
       onSuccess();
