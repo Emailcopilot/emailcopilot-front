@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Country, City, ICountry, ICity } from "country-state-city";
+import { isAdminAreaName } from "@/lib/cities";
 import StepsActions from "../StepsActions";
 import SavedListSection from "../SavedListSection";
 import { useCopilotStore } from "@/store/copilotStore";
@@ -225,9 +226,13 @@ function getCitiesForCountry(countryName: string): string[] {
   const country = COUNTRY_MAP.get(countryName);
   if (!country) return [];
   const cities: ICity[] = City.getCitiesOfCountry(country.isoCode) ?? [];
-  return Array.from(new Set(cities.map((city) => city.name))).sort((a, b) =>
-    a.localeCompare(b),
-  );
+  return Array.from(
+    new Set(
+      cities
+        .map((city) => city.name)
+        .filter((name) => !isAdminAreaName(name)),
+    ),
+  ).sort((a, b) => a.localeCompare(b));
 }
 
 function parseIndustries(query: string[] | string | null | undefined): string[] {

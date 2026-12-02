@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Country, City, ICountry, ICity } from "country-state-city";
 import { targetAudiencesApi } from "@/lib/api";
+import { isAdminAreaName } from "@/lib/cities";
 import { toast } from "sonner";
 import { useUser } from "@clerk/nextjs";
 import { useI18n } from "@/lib/i18n";
@@ -222,9 +223,13 @@ function getCitiesForCountry(countryName: string): string[] {
   const country = COUNTRY_MAP.get(countryName);
   if (!country) return [];
   const cities: ICity[] = City.getCitiesOfCountry(country.isoCode) ?? [];
-  return Array.from(new Set(cities.map((city) => city.name))).sort((a, b) =>
-    a.localeCompare(b),
-  );
+  return Array.from(
+    new Set(
+      cities
+        .map((city) => city.name)
+        .filter((name) => !isAdminAreaName(name)),
+    ),
+  ).sort((a, b) => a.localeCompare(b));
 }
 
 const BANNED_COUNTRIES = ["Germany"];
