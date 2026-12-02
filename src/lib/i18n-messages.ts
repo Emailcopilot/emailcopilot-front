@@ -340,6 +340,7 @@ const nl: Messages = {
   "vs {range}": "t.o.v. {range}",
   // Overview (daily stats not live yet)
   "All time": "Totaal",
+  "Waiting to be sent": "Wacht op verzending",
   "Emails sent and replies per day will appear here soon.":
     "Verzonden e-mails en antwoorden per dag verschijnen hier binnenkort.",
   // Email accounts
@@ -1451,6 +1452,7 @@ const de: Messages = {
   "vs {range}": "vs. {range}",
   // Overview (daily stats not live yet)
   "All time": "Gesamt",
+  "Waiting to be sent": "Wartet auf Versand",
   "Emails sent and replies per day will appear here soon.":
     "Gesendete E-Mails und Antworten pro Tag erscheinen hier bald.",
   // Email accounts
@@ -2573,6 +2575,7 @@ const fr: Messages = {
   "Learn more": "En savoir plus",
   // Overview (daily stats not live yet)
   "All time": "Au total",
+  "Waiting to be sent": "En attente d'envoi",
   "Emails sent and replies per day will appear here soon.":
     "Les e-mails envoyés et les réponses par jour apparaîtront bientôt ici.",
   // Email accounts
@@ -3695,6 +3698,7 @@ const es: Messages = {
   "Learn more": "Más información",
   // Overview (daily stats not live yet)
   "All time": "En total",
+  "Waiting to be sent": "Pendiente de envío",
   "Emails sent and replies per day will appear here soon.":
     "Los correos enviados y las respuestas por día aparecerán aquí pronto.",
   // Email accounts
