@@ -21,7 +21,16 @@ interface PerformanceDataPoint {
   date: string;
   emailsSent: number;
   replies: number;
-  failed?: number;
+  [extra: string]: string | number;
+}
+
+/** Extra line per lead status, counted per UTC day (YYYY-MM-DD). */
+export interface ExtraSeries {
+  key: string;
+  label: string;
+  color: { light: string; dark: string };
+  dashed?: boolean;
+  byDay: Record<string, number>;
 }
 
 export type DateRange = "Last 7 days" | "Last 14 days" | "Last 30 days";
@@ -34,8 +43,8 @@ interface PerformanceChartProps {
   comingSoon?: boolean;
   /** Day-by-day numbers from the API (YYYY-MM-DD, UTC). Used instead of leads. */
   daily?: { date: string; emailsSent: number; replies: number }[];
-  /** Failed sends per UTC day (YYYY-MM-DD). When given, a red "Failed" line is drawn. */
-  failedByDay?: Record<string, number>;
+  /** Extra lines (New, Skipped, Failed, Excluded …). */
+  extraSeries?: ExtraSeries[];
 }
 
 interface CustomTooltipPayloadItem {
@@ -134,18 +143,30 @@ export default function PerformanceChart({
   onRangeChange,
   comingSoon = false,
   daily,
-  failedByDay,
+  extraSeries = [],
 }: PerformanceChartProps) {
   const { t, locale } = useI18n();
   const { isDark } = useTheme();
   // Recharts draws SVG attributes, so pick concrete colors per theme.
   const chartColors = isDark
-    ? { grid: "#263042", tick: "#6f7b8e", sent: "#60a5fa", replies: "#34d399", failed: "#f87171", activeDotStroke: "#121a26" }
-    : { grid: "#f0f0f0", tick: "#9ca3af", sent: "#3b82f6", replies: "#1d8a68", failed: "#dc2626", activeDotStroke: "#ffffff" };
+    ? { grid: "#263042", tick: "#6f7b8e", sent: "#60a5fa", replies: "#34d399", activeDotStroke: "#121a26" }
+    : { grid: "#f0f0f0", tick: "#9ca3af", sent: "#3b82f6", replies: "#1d8a68", activeDotStroke: "#ffffff" };
   const [internalRange, setInternalRange] =
     React.useState<DateRange>("Last 7 days");
 
   const activeRange = externalRange ?? internalRange;
+
+  // Series hidden by clicking their legend item.
+  const [hidden, setHidden] = React.useState<Set<string>>(new Set());
+  const toggle = (key: string) =>
+    setHidden((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  const extrasFor = (day: string) =>
+    Object.fromEntries(extraSeries.map((x) => [x.key, x.byDay[day] ?? 0]));
 
   const handleRangeChange = (newRange: DateRange) => {
     if (onRangeChange) {
@@ -172,7 +193,7 @@ export default function PerformanceChart({
         }),
         emailsSent: d.emailsSent,
         replies: d.replies,
-        ...(failedByDay && { failed: failedByDay[d.date] ?? 0 }),
+        ...extrasFor(d.date),
       }));
     }
 
@@ -188,12 +209,11 @@ export default function PerformanceChart({
         ),
         emailsSent: item.emailsSent,
         replies: item.replies,
-        ...(failedByDay && {
-          failed: failedByDay[item.date.toISOString().slice(0, 10)] ?? 0,
-        }),
+        ...extrasFor(item.date.toISOString().slice(0, 10)),
       };
     });
-  }, [daily, failedByDay, chartItems, activeRange, locale]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [daily, extraSeries, chartItems, activeRange, locale]);
 
   if (comingSoon) {
     return (
@@ -228,20 +248,30 @@ export default function PerformanceChart({
         </h2>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex gap-2 items-center justify-center whitespace-nowrap">
-            <div className="w-5 border-b-2 border-primary" />
-            <p className="text-fg text-xs">{t("Emails Sent")}</p>
-            <div className="w-5 border-b-2 border-dashed border-success" />
-            <p className="text-fg text-xs">{t("Replies")}</p>
-            {failedByDay && (
-              <>
-                <div
-                  className="w-5 border-b-2"
-                  style={{ borderColor: chartColors.failed }}
+          <div className="flex flex-wrap gap-x-3 gap-y-1 items-center">
+            {[
+              { key: "emailsSent", label: t("Emails Sent"), color: chartColors.sent, dashed: false },
+              { key: "replies", label: t("Replies"), color: chartColors.replies, dashed: true },
+              ...extraSeries.map((x) => ({
+                key: x.key,
+                label: t(x.label),
+                color: isDark ? x.color.dark : x.color.light,
+                dashed: !!x.dashed,
+              })),
+            ].map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => toggle(item.key)}
+                className={`flex gap-2 items-center whitespace-nowrap cursor-pointer ${hidden.has(item.key) ? "opacity-40" : ""}`}
+              >
+                <span
+                  className={`w-5 border-b-2 ${item.dashed ? "border-dashed" : ""}`}
+                  style={{ borderColor: item.color }}
                 />
-                <p className="text-fg text-xs">{t("Failed")}</p>
-              </>
-            )}
+                <span className="text-fg text-xs">{item.label}</span>
+              </button>
+            ))}
           </div>
 
           <select
@@ -288,6 +318,7 @@ export default function PerformanceChart({
             type="monotone"
             dataKey="emailsSent"
             name={t("Emails Sent")}
+            hide={hidden.has("emailsSent")}
             stroke={chartColors.sent}
             strokeWidth={2}
             fill="url(#emailGradient)"
@@ -295,22 +326,29 @@ export default function PerformanceChart({
             activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
           />
 
-          {failedByDay && (
-            <Line
-              type="monotone"
-              dataKey="failed"
-              name={t("Failed")}
-              stroke={chartColors.failed}
-              strokeWidth={1.5}
-              dot={{ r: 3, fill: chartColors.failed, strokeWidth: 0 }}
-              activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
-            />
-          )}
+          {extraSeries.map((x) => {
+            const color = isDark ? x.color.dark : x.color.light;
+            return (
+              <Line
+                key={x.key}
+                type="monotone"
+                dataKey={x.key}
+                name={t(x.label)}
+                hide={hidden.has(x.key)}
+                stroke={color}
+                strokeWidth={1.5}
+                strokeDasharray={x.dashed ? "2 3" : undefined}
+                dot={{ r: 3, fill: color, strokeWidth: 0 }}
+                activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
+              />
+            );
+          })}
 
           <Line
             type="monotone"
             dataKey="replies"
             name={t("Replies")}
+            hide={hidden.has("replies")}
             stroke={chartColors.replies}
             strokeWidth={1.5}
             strokeDasharray="4 4"
