@@ -75,7 +75,13 @@ export default function StatCard({
       ? { bg: "bg-success/5", fg: "text-success" }
       : label === "Failed"
         ? { bg: "bg-red-500/5", fg: "text-red-500" }
-        : { bg: "bg-primary/5", fg: "text-primary" };
+        : label === "New"
+          ? { bg: "bg-violet-500/5", fg: "text-violet-500" }
+          : label === "Skipped"
+            ? { bg: "bg-muted", fg: "text-fg-muted" }
+            : label === "Excluded"
+              ? { bg: "bg-amber-500/5", fg: "text-amber-500" }
+              : { bg: "bg-primary/5", fg: "text-primary" };
 
   return (
     <div data-tour={dataTour} className="bg-surface border border-line rounded-lg p-5 w-full">
