@@ -22,6 +22,7 @@ import { isDemoCopilotId } from "./demo-data";
 import { useBilling } from "@/lib/useBilling";
 import {
   evaluateBillingOnboarding,
+  hasExistingAppUsage,
   hasPriorPaidInvoices,
   readBillingOnboardingState,
   shouldArmBillingOnboarding,
@@ -101,7 +102,12 @@ export function DemoModeProvider({ children }: { children: React.ReactNode }) {
     () => canUseDemo && isDemoEligible(pathname, search),
     [canUseDemo, pathname, search],
   );
-  const autoDemo = canUseDemo && pending && !dismissed && eligible;
+  // Demo data is only for accounts without data of their own ("until you
+  // create your first item"). A demo flag left behind by an interrupted
+  // product tour must not hide real data; the tour itself uses ?demo=true.
+  const hasOwnData = hasExistingAppUsage(limits);
+  const autoDemo =
+    canUseDemo && pending && !dismissed && eligible && !hasOwnData;
   const isDemo = canUseDemo && (urlDemo || autoDemo) && !dismissed;
 
   const previousDemoParam = useRef(demoParam);
