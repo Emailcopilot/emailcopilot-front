@@ -393,10 +393,14 @@ function LocationCard({
             }
           />
           <p className="mt-2 text-xs text-fg-muted">
-            {t(
-              "Leave empty and your copilot will search all cities within {country}.",
-              { country: location.country || t("All") },
-            )}
+            {location.country
+              ? t(
+                  "Leave empty and your copilot will search all cities within {country}.",
+                  { country: location.country },
+                )
+              : t(
+                  "Choose a country first, then add cities (or leave empty for the whole country).",
+                )}
           </p>
         </div>
       )}

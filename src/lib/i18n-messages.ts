@@ -429,6 +429,8 @@ const nl: Messages = {
   "Cities in {country}": "Steden in {country}",
   "Leave empty and your copilot will search all cities within {country}.":
     "Laat leeg en je copilot zoekt in alle steden binnen {country}.",
+  "Choose a country first, then add cities (or leave empty for the whole country).":
+    "Kies eerst een land en voeg dan steden toe (of laat leeg voor het hele land).",
   "Add a city": "Voeg een stad toe",
   "Add a {country} city": "Voeg een {country} stad toe",
   "Add a city in {country}": "Voeg een stad in {country} toe",
@@ -1547,6 +1549,8 @@ const de: Messages = {
   "Cities in {country}": "Städte in {country}",
   "Leave empty and your copilot will search all cities within {country}.":
     "Leer lassen und dein Copilot durchsucht alle Städte in {country}.",
+  "Choose a country first, then add cities (or leave empty for the whole country).":
+    "Wähle zuerst ein Land und füge dann Städte hinzu (oder lass es leer für das ganze Land).",
   "Add a city": "Stadt hinzufügen",
   "Add a {country} city": "{country} Stadt hinzufügen",
   "Add a city in {country}": "Stadt in {country} hinzufügen",
@@ -2670,6 +2674,8 @@ const fr: Messages = {
   "Cities in {country}": "Villes en {country}",
   "Leave empty and your copilot will search all cities within {country}.":
     "Laissez vide et votre copilot recherchera dans toutes les villes de {country}.",
+  "Choose a country first, then add cities (or leave empty for the whole country).":
+    "Choisissez d'abord un pays, puis ajoutez des villes (ou laissez vide pour tout le pays).",
   "Add a city": "Ajouter une ville",
   "Add a {country} city": "Ajouter une ville {country}",
   "Add a city in {country}": "Ajouter une ville en {country}",
@@ -3795,6 +3801,8 @@ const es: Messages = {
   "Cities in {country}": "Ciudades en {country}",
   "Leave empty and your copilot will search all cities within {country}.":
     "Déjalo vacío y tu copilot buscará en todas las ciudades de {country}.",
+  "Choose a country first, then add cities (or leave empty for the whole country).":
+    "Elige primero un país y luego añade ciudades (o déjalo vacío para todo el país).",
   "Add a city": "Añadir una ciudad",
   "Add a {country} city": "Añadir una ciudad {country}",
   "Add a city in {country}": "Añadir una ciudad en {country}",
