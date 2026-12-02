@@ -18,7 +18,8 @@ import type {
   TemplateModalProps,
 } from "@/lib/types/templates";
 import { useEditor, EditorContent } from "@tiptap/react";
-import { templatesApi } from "@/lib/api";
+import { copilotsApi, templatesApi } from "@/lib/api";
+import { withTemplateStats } from "@/lib/templateStats";
 import { toEditorContent } from "@/lib/helpers";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
@@ -147,10 +148,15 @@ export default function TemplateModal({
   useEffect(() => {
     if (!listVisible) return;
     let cancelled = false;
-    templatesApi
-      .getAll()
-      .then((res) => {
-        if (!cancelled) setExistingTemplates(res.data || []);
+    Promise.all([
+      templatesApi.getAll(),
+      copilotsApi.getAll().catch(() => ({ data: [] })),
+    ])
+      .then(([res, copilotsRes]) => {
+        if (cancelled) return;
+        const list: Template[] = Array.isArray(res.data) ? res.data : [];
+        const copilots = Array.isArray(copilotsRes.data) ? copilotsRes.data : [];
+        setExistingTemplates(withTemplateStats(list, copilots));
       })
       .catch(() => {});
     return () => {
@@ -584,8 +590,8 @@ export default function TemplateModal({
                 ? existingTemplates
                 : existingTemplates.slice(0, 4)
               ).map((t) => {
+                const sent = t.emailsSent ?? 0;
                 const replyRate = t.replyRate ?? 0;
-                const isUp = (t.trend ?? "up") === "up";
                 const usedIn = t.usedIn ?? 0;
                 return (
                   <button
@@ -597,19 +603,14 @@ export default function TemplateModal({
                     <p className="font-semibold text-fg text-sm mb-1 truncate group-hover:text-blue-600 transition-colors">
                       {t.name}
                     </p>
-                    <div className="flex items-center gap-2 text-xs">
-                      <span
-                        className={
-                          replyRate === 0
-                            ? "text-fg-muted"
-                            : isUp
-                              ? "text-green-600"
-                              : "text-red-500"
-                        }
-                      >
-                        {replyRate}% {replyRate > 0 && (isUp ? "↑" : "↓")}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
+                      <span>{tr("{count} sent", { count: sent.toLocaleString() })}</span>
+                      <span aria-hidden>·</span>
+                      <span className={replyRate > 0 ? "text-green-600" : undefined}>
+                        {sent > 0 ? tr("{rate}% replies", { rate: replyRate }) : tr("– replies")}
                       </span>
-                      <span className="text-fg-muted">
+                      <span aria-hidden>·</span>
+                      <span>
                         {usedIn === 1
                           ? tr("1 copilot")
                           : tr("{count} copilots", { count: usedIn })}
