@@ -21,6 +21,7 @@ interface PerformanceDataPoint {
   date: string;
   emailsSent: number;
   replies: number;
+  failed?: number;
 }
 
 export type DateRange = "Last 7 days" | "Last 14 days" | "Last 30 days";
@@ -33,6 +34,8 @@ interface PerformanceChartProps {
   comingSoon?: boolean;
   /** Day-by-day numbers from the API (YYYY-MM-DD, UTC). Used instead of leads. */
   daily?: { date: string; emailsSent: number; replies: number }[];
+  /** Failed sends per UTC day (YYYY-MM-DD). When given, a red "Failed" line is drawn. */
+  failedByDay?: Record<string, number>;
 }
 
 interface CustomTooltipPayloadItem {
@@ -131,13 +134,14 @@ export default function PerformanceChart({
   onRangeChange,
   comingSoon = false,
   daily,
+  failedByDay,
 }: PerformanceChartProps) {
   const { t, locale } = useI18n();
   const { isDark } = useTheme();
   // Recharts draws SVG attributes, so pick concrete colors per theme.
   const chartColors = isDark
-    ? { grid: "#263042", tick: "#6f7b8e", sent: "#60a5fa", replies: "#34d399", activeDotStroke: "#121a26" }
-    : { grid: "#f0f0f0", tick: "#9ca3af", sent: "#3b82f6", replies: "#1d8a68", activeDotStroke: "#ffffff" };
+    ? { grid: "#263042", tick: "#6f7b8e", sent: "#60a5fa", replies: "#34d399", failed: "#f87171", activeDotStroke: "#121a26" }
+    : { grid: "#f0f0f0", tick: "#9ca3af", sent: "#3b82f6", replies: "#1d8a68", failed: "#dc2626", activeDotStroke: "#ffffff" };
   const [internalRange, setInternalRange] =
     React.useState<DateRange>("Last 7 days");
 
@@ -168,6 +172,7 @@ export default function PerformanceChart({
         }),
         emailsSent: d.emailsSent,
         replies: d.replies,
+        ...(failedByDay && { failed: failedByDay[d.date] ?? 0 }),
       }));
     }
 
@@ -183,9 +188,12 @@ export default function PerformanceChart({
         ),
         emailsSent: item.emailsSent,
         replies: item.replies,
+        ...(failedByDay && {
+          failed: failedByDay[item.date.toISOString().slice(0, 10)] ?? 0,
+        }),
       };
     });
-  }, [daily, chartItems, activeRange, locale]);
+  }, [daily, failedByDay, chartItems, activeRange, locale]);
 
   if (comingSoon) {
     return (
@@ -225,6 +233,15 @@ export default function PerformanceChart({
             <p className="text-fg text-xs">{t("Emails Sent")}</p>
             <div className="w-5 border-b-2 border-dashed border-success" />
             <p className="text-fg text-xs">{t("Replies")}</p>
+            {failedByDay && (
+              <>
+                <div
+                  className="w-5 border-b-2"
+                  style={{ borderColor: chartColors.failed }}
+                />
+                <p className="text-fg text-xs">{t("Failed")}</p>
+              </>
+            )}
           </div>
 
           <select
@@ -277,6 +294,18 @@ export default function PerformanceChart({
             dot={{ r: 3, fill: chartColors.sent, strokeWidth: 0 }}
             activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
           />
+
+          {failedByDay && (
+            <Line
+              type="monotone"
+              dataKey="failed"
+              name={t("Failed")}
+              stroke={chartColors.failed}
+              strokeWidth={1.5}
+              dot={{ r: 3, fill: chartColors.failed, strokeWidth: 0 }}
+              activeDot={{ r: 5, stroke: chartColors.activeDotStroke }}
+            />
+          )}
 
           <Line
             type="monotone"
