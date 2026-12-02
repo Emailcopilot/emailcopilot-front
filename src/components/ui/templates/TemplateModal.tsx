@@ -90,11 +90,6 @@ function VariableList({
           );
         })}
       </div>
-
-      <button className="mt-3 w-full border border-line rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:bg-blue-50/50 transition-colors">
-        <Plus size={16} />
-        {t("Add Variables")}
-      </button>
     </>
   );
 }
