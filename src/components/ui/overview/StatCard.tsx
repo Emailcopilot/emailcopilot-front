@@ -96,7 +96,7 @@ export default function StatCard({
     <div
       data-tour={dataTour}
       title={tooltip}
-      className={`bg-surface border rounded-lg p-5 w-full ${alert ? "border-red-300 ring-1 ring-red-200" : "border-line"}`}
+      className={`flex flex-col bg-surface border rounded-lg p-5 w-full ${alert ? "border-red-300 ring-1 ring-red-200" : "border-line"}`}
     >
       <div className="flex items-center gap-4">
         <div
@@ -115,40 +115,38 @@ export default function StatCard({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 mt-6 text-xs">
-        {footnote ? (
-          <span className="text-fg-muted">{footnote}</span>
-        ) : label !== "Copilots" ? (
-          <>
-            {!isFlat && (
-              <TrendIcon size={14} className={trendColor} strokeWidth={2.5} />
-            )}
-            <span className={`font-semibold ${trendColor}`}>
-              {Math.abs(change as number)}%
-            </span>
-            {comparisonLabel && (
-              <span className="text-fg-muted">{comparisonLabel}</span>
-            )}
-            {link && (
-              <Link
-                href={link.href}
-                className={`ml-auto flex items-center gap-1 whitespace-nowrap font-semibold ${alert ? "text-red-600" : "text-primary"} hover:underline`}
-              >
-                {link.label}
-                <MoveRight size={13} />
-              </Link>
-            )}
-          </>
-        ) : (
+      {label !== "Copilots" && (
+        <div className="flex flex-wrap items-center gap-1 mt-6 text-xs">
+          {footnote ? (
+            <span className="text-fg-muted">{footnote}</span>
+          ) : (
+            <>
+              {!isFlat && (
+                <TrendIcon size={14} className={trendColor} strokeWidth={2.5} />
+              )}
+              <span className={`font-semibold ${trendColor}`}>
+                {Math.abs(change as number)}%
+              </span>
+              {comparisonLabel && (
+                <span className="text-fg-muted">{comparisonLabel}</span>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Links sit on the card's bottom row, so they line up across cards. */}
+      {(link || label === "Copilots") && (
+        <div className="mt-auto flex justify-end pt-3">
           <Link
-            href="/dashboard/copilots"
-            className="text-primary  flex w-full text-sm items-center justify-end gap-2 "
+            href={link?.href ?? "/dashboard/copilots"}
+            className={`flex items-center gap-2 whitespace-nowrap text-sm ${alert ? "text-red-600" : "text-primary"} hover:underline`}
           >
-            {t("View all")}
+            {link?.label ?? t("View all")}
             <MoveRight size={14} />
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
