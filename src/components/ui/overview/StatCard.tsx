@@ -18,7 +18,7 @@ interface StatCardProps {
   dataTour?: string;
   /** For metrics where lower is better (e.g. Failed): a rise is red, a drop green. */
   lowerIsBetter?: boolean;
-  /** Red border: something needs attention (e.g. failed emails). */
+  /** Something needs attention (e.g. failed emails): the link turns red. */
   alert?: boolean;
   /** Link at the bottom right (e.g. "View in Departure"). */
   link?: { href: string; label: string };
@@ -96,7 +96,7 @@ export default function StatCard({
     <div
       data-tour={dataTour}
       title={tooltip}
-      className={`flex flex-col bg-surface border rounded-lg p-5 w-full ${alert ? "border-red-300 ring-1 ring-red-200" : "border-line"}`}
+      className="flex flex-col bg-surface border border-line rounded-lg p-5 w-full"
     >
       <div className="flex items-center gap-4">
         <div
