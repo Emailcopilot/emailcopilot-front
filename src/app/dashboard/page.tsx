@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Bot, Send, Users } from "lucide-react";
+import { AlertTriangle, BarChart3, Bot, Send, Users } from "lucide-react";
 
 import DashboardHeader from "@/components/layout/DashboardHeader";
 import { useRouter } from "next/navigation";
@@ -46,7 +46,7 @@ export default function OverviewPage() {
   const { t, locale } = useI18n();
 
   const [period, setPeriod] = useState<DateRange>("Last 7 days");
-  const { withFailures, totalFailed } = useSendFailures(isDemo ? [] : copilots);
+  const { withFailures, totalFailed, failedByDay } = useSendFailures(isDemo ? [] : copilots);
   const [displayUsername, setDisplayUsername] = useState("");
 
   useEffect(() => {
@@ -148,6 +148,26 @@ export default function OverviewPage() {
   );
   const num = (n: number) => n.toLocaleString(dateLocale);
 
+  // Failed sends in the current vs previous period (UTC days, same ranges as
+  // the analytics endpoint). Counted from the failed leads (useSendFailures).
+  const failedStats = useMemo(() => {
+    const sumRange = (r?: { from: string; to: string }) =>
+      r
+        ? Object.entries(failedByDay)
+            .filter(([day]) => day >= r.from && day <= r.to)
+            .reduce((sum, [, n]) => sum + n, 0)
+        : 0;
+    const current = sumRange(analytics.data?.current);
+    const previous = sumRange(analytics.data?.previous);
+    const changePercent =
+      previous === 0
+        ? current > 0
+          ? 100
+          : 0
+        : Math.round(((current - previous) / previous) * 100);
+    return { current, changePercent };
+  }, [failedByDay, analytics.data]);
+
   const stats = [
     {
       label: "Emails Sent",
@@ -175,6 +195,15 @@ export default function OverviewPage() {
       icon: Users,
       comingSoon: !live && !isDemo,
       dataTour: "tour-dash-reply-rate",
+    },
+    {
+      label: "Failed",
+      value: isDemo ? 0 : live ? num(failedStats.current) : num(totalFailed),
+      change: live ? failedStats.changePercent : 0,
+      comparisonLabel,
+      icon: AlertTriangle,
+      footnote: live || isDemo ? undefined : t("All time"),
+      lowerIsBetter: true,
     },
     {
       label: "Copilots",
@@ -210,7 +239,7 @@ export default function OverviewPage() {
 
       <SendFailuresBanner withFailures={withFailures} totalFailed={totalFailed} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-8">
         {stats.map((s, i) => (
           <StatCard
             key={i}
@@ -222,12 +251,14 @@ export default function OverviewPage() {
             comingSoon={"comingSoon" in s && s.comingSoon}
             footnote={"footnote" in s ? s.footnote : undefined}
             dataTour={"dataTour" in s ? s.dataTour : undefined}
+            lowerIsBetter={"lowerIsBetter" in s && s.lowerIsBetter}
           />
         ))}
       </div>
       <Chart
         leads={displayLeads}
         daily={live ? analytics.data?.daily : undefined}
+        failedByDay={isDemo ? undefined : failedByDay}
         range={period}
         onRangeChange={(newRange) => setPeriod(newRange)}
         comingSoon={!isDemo && analytics.isError}
