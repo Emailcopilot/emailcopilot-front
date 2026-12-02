@@ -417,6 +417,21 @@ const nl: Messages = {
   "All cities within the selected countries are included.":
     "Alle steden in de gekozen landen doen mee.",
   "All cities": "Alle steden",
+  Where: "Waar",
+  Remove: "Verwijderen",
+  "Add another country": "Nog een land toevoegen",
+  "Select a country": "Selecteer een land",
+  "Add a country, then the cities you want inside it.":
+    "Voeg een land toe en daarna de steden die je daarbinnen wilt bereiken.",
+  "Cities in {country}": "Steden in {country}",
+  "Leave empty and your copilot will search all cities within {country}.":
+    "Laat leeg en je copilot zoekt in alle steden binnen {country}.",
+  "Add a city": "Voeg een stad toe",
+  "Add a {country} city": "Voeg een {country} stad toe",
+  "Add a city in {country}": "Voeg een stad in {country} toe",
+  "We can't send to Germany yet": "We kunnen nog niet naar Duitsland versturen",
+  "German law requires a company's explicit permission before a first email, even between businesses. Pick another country for now, and we'll let you know if that changes.":
+    "De Duitse wet vereist expliciete toestemming van een bedrijf vóór een eerste e-mail, ook tussen bedrijven onderling. Kies voorlopig een ander land en we laten het je weten als dat verandert.",
   "Audience size isn't live yet": "Doelgroepgrootte is nog niet live",
   "Choose the industry of your target companies.":
     "Kies de branche van je doelbedrijven.",
@@ -942,6 +957,9 @@ const nl: Messages = {
     "Dit zijn de mensen die je copilot gaat bereiken.",
   "None selected": "Niets gekozen",
   Cities: "Steden",
+  Countries: "Landen",
+  "{count} city": "{count} stad",
+  "{count} cities": "{count} steden",
   companies: "bedrijven",
   "Calculated after the first run": "Berekend na de eerste run",
   "Are you sure you want to delete this account?":
@@ -1514,6 +1532,21 @@ const de: Messages = {
   "All cities within the selected countries are included.":
     "Alle Städte in den gewählten Ländern sind enthalten.",
   "All cities": "Alle Städte",
+  Where: "Wo",
+  Remove: "Entfernen",
+  "Add another country": "Weiteres Land hinzufügen",
+  "Select a country": "Land auswählen",
+  "Add a country, then the cities you want inside it.":
+    "Füge ein Land und dann die Städte darin hinzu, die du erreichen möchtest.",
+  "Cities in {country}": "Städte in {country}",
+  "Leave empty and your copilot will search all cities within {country}.":
+    "Leer lassen und dein Copilot durchsucht alle Städte in {country}.",
+  "Add a city": "Stadt hinzufügen",
+  "Add a {country} city": "{country} Stadt hinzufügen",
+  "Add a city in {country}": "Stadt in {country} hinzufügen",
+  "We can't send to Germany yet": "Wir können noch nicht nach Deutschland senden",
+  "German law requires a company's explicit permission before a first email, even between businesses. Pick another country for now, and we'll let you know if that changes.":
+    "Deutsches Recht verlangt die ausdrückliche Zustimmung eines Unternehmens vor einer ersten E-Mail, auch zwischen Unternehmen. Wähle vorerst ein anderes Land und wir informieren dich, wenn sich das ändert.",
   "Audience size isn't live yet": "Zielgruppengröße ist noch nicht live",
   "Choose the industry of your target companies.":
     "Wähle die Branche deiner Zielunternehmen.",
@@ -2050,6 +2083,9 @@ const de: Messages = {
     "Diese Zielgruppe erreicht dein Copilot.",
   "None selected": "Nichts ausgewählt",
   Cities: "Städte",
+  Countries: "Länder",
+  "{count} city": "{count} Stadt",
+  "{count} cities": "{count} Städte",
   companies: "Unternehmen",
   "Calculated after the first run": "Wird nach dem ersten Durchlauf berechnet",
   "Are you sure you want to delete this account?":
@@ -2616,6 +2652,22 @@ const fr: Messages = {
   "All cities within the selected countries are included.":
     "Toutes les villes des pays choisis sont incluses.",
   "All cities": "Toutes les villes",
+  Where: "Où",
+  Remove: "Supprimer",
+  "Add another country": "Ajouter un autre pays",
+  "Select a country": "Sélectionner un pays",
+  "Add a country, then the cities you want inside it.":
+    "Ajoutez un pays, puis les villes que vous souhaitez cibler à l'intérieur.",
+  "Cities in {country}": "Villes en {country}",
+  "Leave empty and your copilot will search all cities within {country}.":
+    "Laissez vide et votre copilot recherchera dans toutes les villes de {country}.",
+  "Add a city": "Ajouter une ville",
+  "Add a {country} city": "Ajouter une ville {country}",
+  "Add a city in {country}": "Ajouter une ville en {country}",
+  "We can't send to Germany yet":
+    "Nous ne pouvons pas encore envoyer vers l'Allemagne",
+  "German law requires a company's explicit permission before a first email, even between businesses. Pick another country for now, and we'll let you know if that changes.":
+    "La loi allemande exige le consentement explicite d'une entreprise avant un premier e-mail, même entre professionnels. Choisissez un autre pays pour l'instant ; nous vous préviendrons si cela change.",
   "Audience size isn't live yet":
     "La taille de l'audience n'est pas encore disponible",
   "Choose the industry of your target companies.":
@@ -3151,6 +3203,9 @@ const fr: Messages = {
     "Voici qui votre copilot va contacter.",
   "None selected": "Aucune sélection",
   Cities: "Villes",
+  Countries: "Pays",
+  "{count} city": "{count} ville",
+  "{count} cities": "{count} villes",
   companies: "entreprises",
   "Calculated after the first run": "Calculée après la première exécution",
   "Are you sure you want to delete this account?":
@@ -3719,6 +3774,21 @@ const es: Messages = {
   "All cities within the selected countries are included.":
     "Se incluyen todas las ciudades de los países elegidos.",
   "All cities": "Todas las ciudades",
+  Where: "Dónde",
+  Remove: "Eliminar",
+  "Add another country": "Añadir otro país",
+  "Select a country": "Seleccionar un país",
+  "Add a country, then the cities you want inside it.":
+    "Añade un país y después las ciudades que quieres dentro de él.",
+  "Cities in {country}": "Ciudades en {country}",
+  "Leave empty and your copilot will search all cities within {country}.":
+    "Déjalo vacío y tu copilot buscará en todas las ciudades de {country}.",
+  "Add a city": "Añadir una ciudad",
+  "Add a {country} city": "Añadir una ciudad {country}",
+  "Add a city in {country}": "Añadir una ciudad en {country}",
+  "We can't send to Germany yet": "Aún no podemos enviar a Alemania",
+  "German law requires a company's explicit permission before a first email, even between businesses. Pick another country for now, and we'll let you know if that changes.":
+    "La ley alemana exige el consentimiento explícito de una empresa antes de un primer correo, incluso entre empresas. Elige otro país por ahora y te avisaremos si eso cambia.",
   "Audience size isn't live yet":
     "El tamaño de la audiencia aún no está disponible",
   "Choose the industry of your target companies.":
@@ -4246,6 +4316,9 @@ const es: Messages = {
   "This is who your copilot will reach.": "A ellos llegará tu copilot.",
   "None selected": "Nada seleccionado",
   Cities: "Ciudades",
+  Countries: "Países",
+  "{count} city": "{count} ciudad",
+  "{count} cities": "{count} ciudades",
   companies: "empresas",
   "Calculated after the first run": "Se calcula tras la primera ejecución",
   "Are you sure you want to delete this account?":

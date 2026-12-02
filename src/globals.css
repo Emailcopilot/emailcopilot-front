@@ -173,16 +173,24 @@ body {
 /* Input focus ring override */
 input:focus:not(.no-focus-ring),
 textarea:focus,
-select:focus {
+select:focus:not(.no-focus-ring) {
   outline: none;
   border-color: #111827 !important;
   box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.12);
 }
 .dark input:focus:not(.no-focus-ring),
 .dark textarea:focus,
-.dark select:focus {
+.dark select:focus:not(.no-focus-ring) {
   border-color: #94a3b8 !important;
   box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.25);
+}
+
+.country-select:focus,
+.country-select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 /* styles  */
 
@@ -191,6 +199,15 @@ select:focus {
   -webkit-backdrop-filter: blur(16px);
   background: rgba(250, 250, 250, 0.85);
   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .btn-main {

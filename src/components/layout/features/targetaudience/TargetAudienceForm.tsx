@@ -7,15 +7,22 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
-import { Globe, X, Map as MapIcon, Building2, LocateFixed } from "lucide-react";
+import {
+  AlertCircle,
+  Building2,
+  ChevronDown,
+  Globe,
+  LocateFixed,
+  Map as MapIcon,
+  Plus,
+  X,
+} from "lucide-react";
 import { Country, City, ICountry, ICity } from "country-state-city";
 import { targetAudiencesApi } from "@/lib/api";
 import { toast } from "sonner";
 import { useUser } from "@clerk/nextjs";
-import Switcher from "@/components/ui/Switcher";
 import { useI18n } from "@/lib/i18n";
-
-// ── TagInput ─────────────────────────────────────────────────────────────────
+import type { TargetAudience } from "@/store/copilotStore";
 
 interface TagInputProps {
   icon: React.ReactNode;
@@ -77,8 +84,6 @@ function TagInput({
     [onAdd],
   );
 
-  // NEW: commits whatever is currently typed as a tag, used on blur
-  // (mobile-friendly — no Enter press required) and reused by keyboard handlers.
   const commitCustomValue = useCallback(() => {
     const trimmed = query.trim();
     if (trimmed !== "" && !selected.includes(trimmed)) {
@@ -130,7 +135,7 @@ function TagInput({
             <button
               type="button"
               className="hover:opacity-70 transition-opacity"
-              onMouseDown={(e) => e.preventDefault()} // prevent blur-commit stealing focus mid-remove
+              onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => {
                 e.stopPropagation();
                 onRemove(tag);
@@ -145,7 +150,7 @@ function TagInput({
           ref={inputRef}
           type="text"
           value={query}
-          placeholder={selected.length === 0 ? t(placeholder) : ""}
+          placeholder={query === "" ? t(placeholder) : ""}
           className="no-focus-ring flex-1 min-w-20 outline-none focus:outline-none focus:ring-0 focus:border-none text-sm bg-transparent placeholder:text-fg-subtle"
           onChange={(e) => {
             setQuery(e.target.value);
@@ -176,7 +181,6 @@ function TagInput({
         )}
       </div>
 
-      {/* Dropdown */}
       {open && !allowCustom && filtered.length > 0 && (
         <ul className="absolute z-50 mt-1 w-full max-h-48 overflow-y-auto rounded-lg border border-line bg-surface shadow-lg py-1">
           {filtered.map((option) => (
@@ -203,8 +207,6 @@ function TagInput({
   );
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
 function buildCountryMap(): Map<string, ICountry> {
   const map = new Map<string, ICountry>();
   for (const c of Country.getAllCountries()) {
@@ -216,25 +218,191 @@ function buildCountryMap(): Map<string, ICountry> {
 const COUNTRY_MAP = buildCountryMap();
 const ALL_COUNTRY_NAMES = Array.from(COUNTRY_MAP.keys());
 
-function getCitiesForCountries(countryNames: string[]): string[] {
-  const citySet = new Set<string>();
-
-  for (const name of countryNames) {
-    const country = COUNTRY_MAP.get(name);
-    if (!country) continue;
-
-    const cities: ICity[] = City.getCitiesOfCountry(country.isoCode) ?? [];
-    for (const city of cities) {
-      citySet.add(city.name);
-    }
-  }
-
-  return Array.from(citySet).sort((a, b) => a.localeCompare(b));
+function getCitiesForCountry(countryName: string): string[] {
+  const country = COUNTRY_MAP.get(countryName);
+  if (!country) return [];
+  const cities: ICity[] = City.getCitiesOfCountry(country.isoCode) ?? [];
+  return Array.from(new Set(cities.map((city) => city.name))).sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
-import type { TargetAudience } from "@/store/copilotStore";
+const BANNED_COUNTRIES = ["Germany"];
 
-// ── Main Component ───────────────────────────────────────────────────────────
+function isBannedCountry(country: string): boolean {
+  return BANNED_COUNTRIES.includes(country);
+}
+
+const COUNTRY_DEMONYMS: Record<string, string> = {
+  Netherlands: "Dutch",
+  Belgium: "Belgian",
+  "United States": "American",
+  "United Kingdom": "British",
+  Germany: "German",
+  France: "French",
+  Spain: "Spanish",
+  Italy: "Italian",
+  Canada: "Canadian",
+  Australia: "Australian",
+  Switzerland: "Swiss",
+  Austria: "Austrian",
+  Portugal: "Portuguese",
+  Sweden: "Swedish",
+  Norway: "Norwegian",
+  Denmark: "Danish",
+  Finland: "Finnish",
+  Poland: "Polish",
+  Ireland: "Irish",
+  India: "Indian",
+  Brazil: "Brazilian",
+  Mexico: "Mexican",
+  Japan: "Japanese",
+  China: "Chinese",
+};
+
+type ModalLocation = { country: string; cities: string[] };
+
+const EMPTY_LOCATION: ModalLocation = { country: "", cities: [] };
+
+function LocationCard({
+  index,
+  location,
+  takenCountries,
+  onCountryChange,
+  onCitiesChange,
+  onRemove,
+}: {
+  index: number;
+  location: ModalLocation;
+  takenCountries: string[];
+  onCountryChange: (country: string) => void;
+  onCitiesChange: (cities: string[]) => void;
+  onRemove: () => void;
+}) {
+  const { t, locale } = useI18n();
+  const banned = isBannedCountry(location.country);
+  const cityOptions = useMemo(
+    () => getCitiesForCountry(location.country),
+    [location.country],
+  );
+  const demonym = COUNTRY_DEMONYMS[location.country];
+  const cityPlaceholder = !location.country
+    ? t("Add a city")
+    : locale === "en" && demonym
+      ? t("Add a {country} city", { country: demonym })
+      : t("Add a city in {country}", { country: location.country });
+
+  return (
+    <div
+      className={`rounded-xl border bg-surface p-4 ${
+        banned ? "border-red-300" : "border-line"
+      }`}
+    >
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="text-xs font-bold uppercase tracking-wide text-fg-muted">
+          {t("Country")} {index + 1}
+        </span>
+        <button
+          type="button"
+          onClick={onRemove}
+          className="flex items-center gap-1 text-xs font-medium text-fg-muted hover:text-red-500 transition-colors"
+        >
+          <X size={12} /> {t("Remove")}
+        </button>
+      </div>
+
+      <div
+        className={`relative flex items-center overflow-hidden rounded-lg border ${
+          banned ? "border-red-300" : "border-line focus-within:border-line-strong"
+        }`}
+      >
+        <span
+          className={`flex shrink-0 items-center border-r px-3 py-2.5 ${
+            banned
+              ? "border-red-200 bg-red-50 text-red-500"
+              : "border-line text-fg-subtle"
+          }`}
+        >
+          <Globe size={16} />
+        </span>
+        <span
+          className={`min-w-0 flex-1 truncate px-3 py-2.5 text-sm font-medium ${
+            location.country ? "text-fg" : "text-fg-subtle"
+          }`}
+        >
+          {location.country || t("Select a country")}
+        </span>
+        <ChevronDown
+          size={16}
+          className="pointer-events-none mr-3 shrink-0 text-fg-subtle"
+        />
+        <select
+          value={location.country}
+          onChange={(e) => onCountryChange(e.target.value)}
+          aria-label={t("Country")}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        >
+          <option value="">{t("Select a country")}</option>
+          {ALL_COUNTRY_NAMES.filter(
+            (country) =>
+              country === location.country ||
+              !takenCountries.includes(country),
+          ).map((country) => (
+            <option key={country} value={country}>
+              {country}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {banned && (
+        <div className="mt-3 flex gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
+          <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-600" />
+          <div>
+            <p className="text-sm font-semibold text-red-700">
+              {t("We can't send to Germany yet")}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-red-700">
+              {t(
+                "German law requires a company's explicit permission before a first email, even between businesses. Pick another country for now, and we'll let you know if that changes.",
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {!banned && (
+        <div className="mt-4">
+          <p className="mb-2 text-xs font-semibold text-fg">
+            {t("Cities in {country}", {
+              country: location.country || t("Country"),
+            })}
+          </p>
+          <TagInput
+            icon={<MapIcon size={15} />}
+            options={cityOptions}
+            selected={location.cities}
+            onAdd={(value) => onCitiesChange([...location.cities, value])}
+            onRemove={(value) =>
+              onCitiesChange(location.cities.filter((c) => c !== value))
+            }
+            onClearAll={() => onCitiesChange([])}
+            placeholder={cityPlaceholder}
+            emptyMessage={
+              location.country ? t("No cities found") : t("Select a country first…")
+            }
+          />
+          <p className="mt-2 text-xs text-fg-muted">
+            {t(
+              "Leave empty and your copilot will search all cities within {country}.",
+              { country: location.country || t("All") },
+            )}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface TargetAudienceFormProps {
   initialData?: TargetAudience | null;
@@ -264,38 +432,42 @@ export default function TargetAudienceForm({
   const [industries, setIndustries] = useState<string[]>(
     parseArray(initialData?.searchQuery),
   );
-  const [enableCity, setEnableCity] = useState<boolean>(false);
-  const [countries, setCountries] = useState<string[]>(
-    parseArray(initialData?.country),
-  );
-  const [cities, setCities] = useState<string[]>(parseArray(initialData?.city));
+  const [locations, setLocations] = useState<ModalLocation[]>(() => {
+    const fromLocations = (initialData?.locations ?? [])
+      .filter((location) => !!location?.country)
+      .map((location) => ({
+        country: location.country,
+        cities: location.cities ?? [],
+      }));
+    if (fromLocations.length) return fromLocations;
+    if (initialData?.country) {
+      return [
+        {
+          country: initialData.country,
+          cities: initialData.city ? [initialData.city] : [],
+        },
+      ];
+    }
+    return [{ ...EMPTY_LOCATION }];
+  });
   const [saving, setSaving] = useState(false);
 
   const { user } = useUser();
 
-  const availableCities = useMemo(
-    () => getCitiesForCountries(countries),
-    [countries],
+  const updateLocation = (
+    index: number,
+    patch: Partial<ModalLocation>,
+  ) => {
+    setLocations((current) =>
+      current.map((location, i) =>
+        i === index ? { ...location, ...patch } : location,
+      ),
+    );
+  };
+
+  const hasBannedLocation = locations.some((location) =>
+    isBannedCountry(location.country),
   );
-
-  const handleRemoveCountry = useCallback(
-    (countryName: string) => {
-      const remaining = countries.filter((c) => c !== countryName);
-
-      // Recompute valid cities and prune orphaned selections
-      const validCities = new Set(getCitiesForCountries(remaining));
-      const remainingCities = cities.filter((city) => validCities.has(city));
-
-      setCountries(remaining);
-      setCities(remainingCities);
-    },
-    [countries, cities],
-  );
-
-  const handleClearCountries = useCallback(() => {
-    setCountries([]);
-    setCities([]);
-  }, []);
 
   const handleCreate = async () => {
     if (!name.trim()) {
@@ -306,14 +478,31 @@ export default function TargetAudienceForm({
       toast.error(t("Add at least one industry."));
       return;
     }
+    if (hasBannedLocation) {
+      toast.error(t("We can't send to Germany yet"));
+      return;
+    }
+
+    const validLocations = locations.filter(
+      (location) =>
+        !!location.country.trim() && !isBannedCountry(location.country),
+    );
 
     try {
       setSaving(true);
       const payload = {
-        name,
-        searchQuery: industries[0],
-        country: countries[0],
-        city: cities[0],
+        name: name.trim(),
+        searchQuery: industries.join(", ").slice(0, 500),
+        country: validLocations[0]?.country,
+        city: validLocations[0]?.cities?.[0],
+        ...(validLocations.length > 0
+          ? {
+              locations: validLocations.map((location) => ({
+                country: location.country,
+                cities: location.cities ?? [],
+              })),
+            }
+          : {}),
       };
 
       if (initialData) {
@@ -337,19 +526,31 @@ export default function TargetAudienceForm({
   };
 
   return (
-    <div className="bg-surface rounded-2xl shadow-xl w-full max-w-lg p-6">
-      <h2 className="text-lg font-bold mb-1">{t("Define your Target Audience")}</h2>
+    <div className="hide-scrollbar relative bg-surface rounded-2xl shadow-xl w-full max-w-xl p-6 max-h-[90vh] overflow-y-auto overscroll-contain">
+      <button
+        type="button"
+        onClick={onCancel}
+        disabled={saving}
+        aria-label={t("Close")}
+        className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-fg-subtle transition-colors hover:bg-muted hover:text-fg disabled:opacity-50"
+      >
+        <X size={18} />
+      </button>
+      <h2 className="text-lg font-bold mb-1 pr-10">
+        {t("Define your Target Audience")}
+      </h2>
       <p className="text-sm text-fg-muted mb-8">
         {t(
           "Tell your copilot who you want to reach and we’ll find the best matches.",
         )}
       </p>
-      <div className="space-y-4">
+
+      <div className="space-y-5">
         <div>
-          <label className="text-lg font-bold mb-1">
-            {t("Target Audience Name")} <span className="text-red-500">*</span>
+          <label className="text-sm font-bold mb-1 block">
+            {t("Target Audience name")} <span className="text-red-500">*</span>
           </label>
-          <p className="text-sm text-fg-muted mb-2 ">
+          <p className="text-xs text-fg-muted mb-2">
             {t("Give your target a name so you can easily identify it later")}
           </p>
           <label className="flex items-center gap-2 border border-line rounded-lg px-3 py-2.5 min-h-10.5 cursor-text">
@@ -364,90 +565,62 @@ export default function TargetAudienceForm({
         </div>
 
         <div>
-          <label className="text-lg font-bold  mb-1">
+          <label className="text-sm font-bold mb-1 block">
             {t("Industry")} <span className="text-red-500">*</span>
           </label>
-          <p className="text-sm text-fg-muted mb-2">
+          <p className="text-xs text-fg-muted mb-2">
             {t("Choose the industry of your target companies.")}
           </p>
           <TagInput
             icon={<Building2 size={15} />}
             allowCustom
             selected={industries}
-            onAdd={(v) => setIndustries([...industries, v])}
-            onRemove={(v) => setIndustries(industries.filter((i) => i !== v))}
+            onAdd={(value) => setIndustries([...industries, value])}
+            onRemove={(value) =>
+              setIndustries(industries.filter((i) => i !== value))
+            }
             onClearAll={() => setIndustries([])}
-            placeholder="Type and press Enter to add industries..."
+            placeholder={t("Type and press Enter to add industries…")}
           />
         </div>
 
         <div>
-          <label className="text-lg font-bold  mb-1">{t("Country")}</label>
-          <p className="text-sm text-fg-muted mb-2">
-            {t("In which countries are your target companies located?")}
-          </p>
-          <TagInput
-            icon={<Globe size={15} />}
-            options={ALL_COUNTRY_NAMES}
-            selected={countries}
-            onAdd={(v) => setCountries([...countries, v])}
-            onRemove={handleRemoveCountry}
-            onClearAll={handleClearCountries}
-            placeholder="Search countries..."
-          />
-        </div>
-
-        <div>
-          <label className="text-lg font-bold mb-1">{t("City")}</label>
-          <p className="text-sm text-fg-muted mb-2">
-            {t("In which cities are your target companies located?")}
+          <label className="text-sm font-bold mb-1 block">{t("Location")}</label>
+          <p className="text-xs text-fg-muted mb-3">
+            {t("Add a country, then the cities you want inside it.")}
           </p>
 
-          {/* The switch sits inside the card and is labelled, so it's clear
-              that OFF = all cities, ON = only the cities picked below. */}
-          <div className="rounded-xl border border-line p-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <MapIcon size={15} className="text-fg-subtle shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-semibold text-fg">
-                    {t("Target specific cities")}
-                  </p>
-                  <p className="text-xs text-fg-muted mt-0.5">
-                    {enableCity
-                      ? t("Only companies in the cities you pick below.")
-                      : t("All cities within the selected countries are included.")}
-                  </p>
-                </div>
-              </div>
-              <Switcher
-                isOn={enableCity}
-                onClick={() => setEnableCity(!enableCity)}
+          <div className="space-y-4">
+            {locations.map((location, index) => (
+              <LocationCard
+                key={index}
+                index={index}
+                location={location}
+                takenCountries={locations.map((l) => l.country)}
+                onCountryChange={(country) =>
+                  updateLocation(index, { country, cities: [] })
+                }
+                onCitiesChange={(cities) => updateLocation(index, { cities })}
+                onRemove={() =>
+                  setLocations((current) =>
+                    current.filter((_, i) => i !== index),
+                  )
+                }
               />
-            </div>
+            ))}
 
-            {enableCity && (
-              <div className="mt-3">
-              <TagInput
-                icon={<MapIcon size={15} />}
-                options={availableCities}
-                selected={cities}
-                onAdd={(v) => setCities([...cities, v])}
-                onRemove={(v) => setCities(cities.filter((c) => c !== v))}
-                onClearAll={() => setCities([])}
-                placeholder={
-                  countries.length === 0
-                    ? "Select a country first..."
-                    : "Search cities..."
-                }
-                emptyMessage={
-                  countries.length === 0
-                    ? "Please select a country first"
-                    : "No cities found"
-                }
-              />
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() =>
+                setLocations((current) => [
+                  ...current,
+                  { ...EMPTY_LOCATION },
+                ])
+              }
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-primary hover:border-primary hover:bg-primary-light transition-colors"
+            >
+              <Plus size={15} /> {t("Add another country")}
+            </button>
           </div>
         </div>
       </div>
@@ -462,7 +635,7 @@ export default function TargetAudienceForm({
         </button>
         <button
           onClick={handleCreate}
-          disabled={saving}
+          disabled={saving || hasBannedLocation}
           className="flex-1 btn-cta border border-transparent text-white rounded-lg py-2.5 text-sm font-medium transition-colors disabled:opacity-50"
         >
           {saving

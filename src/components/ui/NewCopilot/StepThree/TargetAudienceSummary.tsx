@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Building2, Globe, Map, Users } from "lucide-react";
+import { Building2, Globe, Users } from "lucide-react";
 import { useCopilotStore } from "../../../../store/copilotStore";
 import { useWizardTargetAudiences } from "@/lib/useWizardOptions";
 import { useI18n } from "@/lib/i18n";
@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 function TargetAudienceSummary() {
   const { copilotData } = useCopilotStore();
   const { t, locale } = useI18n();
-  const { industries, countries, cities } = copilotData.targetProfile;
+  const { industries, locations } = copilotData.targetProfile;
   const { data: targetAudiences = [] } = useWizardTargetAudiences();
 
   const linkedAudience = targetAudiences.find(
@@ -61,25 +61,31 @@ function TargetAudienceSummary() {
           </div>
         </div>
 
-        {/* Country */}
+        {/* Where */}
         <div className="flex gap-3 border-t border-line pt-3">
           <Globe size={20} className="text-primary shrink-0 mt-1" />
-          <div>
-            <p className="text-xs font-semibold text-fg">{t("Country")}</p>
-            <p className="text-xs text-fg-muted mt-1">
-              {countries.length > 0 ? countries.join(", ") : t("All")}
-            </p>
-          </div>
-        </div>
-
-        {/* Cities */}
-        <div className="flex gap-3 border-t border-line pt-3">
-          <Map size={20} className="text-primary shrink-0 mt-1" />
-          <div>
-            <p className="text-xs font-semibold text-fg">{t("Cities")}</p>
-            <p className="text-xs text-fg-muted mt-1">
-              {cities.length > 0 ? cities.join(", ") : t("All")}
-            </p>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-fg">{t("Where")}</p>
+            {locations?.filter((location) => !!location.country).length ? (
+              <div className="mt-1 space-y-2">
+                {locations
+                  .filter((location) => !!location.country)
+                  .map((location, index) => (
+                    <div key={`${location.country}-${index}`}>
+                      <p className="text-xs font-medium text-fg">
+                        {location.country}
+                      </p>
+                      <p className="text-xs text-fg-muted">
+                        {location.cities?.length
+                          ? location.cities.join(", ")
+                          : t("All cities")}
+                      </p>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <p className="text-xs text-fg-muted mt-1">{t("All")}</p>
+            )}
           </div>
         </div>
 

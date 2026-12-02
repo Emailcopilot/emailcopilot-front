@@ -22,6 +22,21 @@ function formatCount(value: number | null | undefined): string {
   return value.toLocaleString("en-US");
 }
 
+function getAudienceLocations(audience: TargetAudience) {
+  const locations = audience.locations ?? [];
+  const countries = locations.length
+    ? locations.map((location) => location.country).filter(Boolean)
+    : audience.country
+      ? [audience.country]
+      : [];
+  const cityCount = locations.length
+    ? new Set(locations.flatMap((location) => location.cities ?? [])).size
+    : audience.city
+      ? 1
+      : 0;
+  return { countries, cityCount };
+}
+
 // Audience size isn't calculated yet by the back-end (always 0). Greyed out
 // until it is; flip to true to show the real numbers again.
 const AUDIENCE_SIZE_LIVE = false;
@@ -29,14 +44,14 @@ const AUDIENCE_SIZE_LIVE = false;
 const TABLE_HEADERS = [
   "Target Audience name",
   "Industry",
-  "Country",
-  "City",
+  "Countries",
+  "Cities",
   "Est. Audience Size",
   "Last updated",
   "Actions",
 ];
 
-const COLUMNS = "1.4fr 1.1fr 0.8fr 0.8fr 0.8fr 0.8fr 0.4fr";
+const COLUMNS = "1.4fr 1.1fr 1.05fr 0.85fr 0.8fr 0.8fr 0.4fr";
 
 function SearchInput({
   value,
@@ -84,6 +99,13 @@ function AudienceRow({
 }) {
   const { t, locale } = useI18n();
   const dateLocale = locale === "en" ? "en-US" : locale;
+  const { countries, cityCount } = getAudienceLocations(audience);
+  const cityLabel =
+    cityCount > 0
+      ? t(cityCount === 1 ? "{count} city" : "{count} cities", {
+          count: cityCount,
+        })
+      : t("All cities");
   const menu = (
     <>
       <button
@@ -137,11 +159,29 @@ function AudienceRow({
           {audience.searchQuery || "—"}
         </span>
 
-        <span className="text-sm text-fg">{audience.country || "—"}</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          {countries.length === 0 ? (
+            <span className="text-sm text-fg">—</span>
+          ) : (
+            <>
+              {countries.slice(0, 2).map((country) => (
+                <span
+                  key={country}
+                  className="rounded-full bg-primary-light px-2.5 py-1 text-xs font-medium text-primary"
+                >
+                  {country}
+                </span>
+              ))}
+              {countries.length > 2 && (
+                <span className="rounded-full bg-muted px-2 py-1 text-xs font-medium text-fg-muted">
+                  +{countries.length - 2}
+                </span>
+              )}
+            </>
+          )}
+        </div>
 
-        <span className="text-sm text-fg">
-          {audience.city || t("All cities")}
-        </span>
+        <span className="text-sm text-fg">{cityLabel}</span>
 
         {AUDIENCE_SIZE_LIVE ? (
           <span className="text-sm text-fg">
@@ -175,17 +215,34 @@ function AudienceRow({
             <div className="truncate text-xs text-fg-muted">
               {audience.searchQuery || "—"}
             </div>
-            <div className="mt-0.5 text-xs text-fg-muted">
-              {[audience.country, audience.city || t("All cities")]
-                .filter(Boolean)
-                .join(" · ")}
+            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-muted">
+              {countries.length === 0 ? (
+                <span>—</span>
+              ) : (
+                <>
+                  {countries.slice(0, 2).map((country) => (
+                    <span
+                      key={country}
+                      className="rounded-full bg-primary-light px-2 py-0.5 font-medium text-primary"
+                    >
+                      {country}
+                    </span>
+                  ))}
+                  {countries.length > 2 && (
+                    <span className="rounded-full bg-muted px-2 py-0.5 font-medium text-fg-muted">
+                      +{countries.length - 2}
+                    </span>
+                  )}
+                </>
+              )}
+              <span>{cityLabel}</span>
               {AUDIENCE_SIZE_LIVE && (
                 <>
-                    {" · "}
-                    {t("{count} leads", {
-                      count: formatCount(audience.resultsCount),
-                    })}
-                  </>
+                  {" · "}
+                  {t("{count} leads", {
+                    count: formatCount(audience.resultsCount),
+                  })}
+                </>
               )}
             </div>
             <div className="mt-0.5 text-xs text-fg-muted">

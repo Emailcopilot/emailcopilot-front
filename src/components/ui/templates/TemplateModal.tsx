@@ -310,7 +310,6 @@ export default function TemplateModal({
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <style>{`.template-modal-scroll{scrollbar-width:thin;scrollbar-color:transparent transparent}.template-modal-scroll:hover{scrollbar-color:#cbd5e1 transparent}.template-modal-scroll::-webkit-scrollbar{width:6px}.template-modal-scroll::-webkit-scrollbar-track{background:transparent}.template-modal-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:9999px}.template-modal-scroll:hover::-webkit-scrollbar-thumb{background:#cbd5e1}`}</style>
       <div
         className="bg-surface rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
@@ -340,7 +339,7 @@ export default function TemplateModal({
             </div>
           </div>
         </div>
-        <div className="template-modal-scroll flex-1 overflow-y-auto px-6 pb-6 min-h-0">
+        <div className="hide-scrollbar flex-1 overflow-y-auto overscroll-contain px-6 pb-6 min-h-0">
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
             <div className="min-w-0">
