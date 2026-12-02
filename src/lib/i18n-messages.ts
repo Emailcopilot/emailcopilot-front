@@ -299,6 +299,8 @@ const nl: Messages = {
   "results per page": "resultaten per pagina",
   show: "toon",
   "{count} sent": "{count} verzonden",
+  "{rate}% replies": "{rate}% antwoorden",
+  "– replies": "– antwoorden",
   "{email} is excluded. You won't email them again.":
     "{email} is uitgesloten. Je e-mailt deze persoon niet meer.",
   'No leads match "{query}". Try a different search term.':
@@ -1411,6 +1413,8 @@ const de: Messages = {
   "results per page": "Ergebnisse pro Seite",
   show: "anzeigen",
   "{count} sent": "{count} gesendet",
+  "{rate}% replies": "{rate}% Antworten",
+  "– replies": "– Antworten",
   "{email} is excluded. You won't email them again.":
     "{email} ist ausgeschlossen. Du schreibst diese Person nicht mehr an.",
   'No leads match "{query}". Try a different search term.':
@@ -2535,6 +2539,8 @@ const fr: Messages = {
   "results per page": "résultats par page",
   show: "voir",
   "{count} sent": "{count} envoyés",
+  "{rate}% replies": "{rate}% de réponses",
+  "– replies": "– réponses",
   "{email} is excluded. You won't email them again.":
     "{email} est exclu. Vous ne lui écrirez plus.",
   'No leads match "{query}". Try a different search term.':
@@ -3658,6 +3664,8 @@ const es: Messages = {
   "results per page": "resultados por página",
   show: "ver",
   "{count} sent": "{count} enviados",
+  "{rate}% replies": "{rate}% respuestas",
+  "– replies": "– respuestas",
   "{email} is excluded. You won't email them again.":
     "{email} está excluido. No le volverás a escribir.",
   'No leads match "{query}". Try a different search term.':

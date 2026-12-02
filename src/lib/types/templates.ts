@@ -26,6 +26,8 @@ export type Template = {
   steps?: TemplateStep[];
   updatedAt?: string;
   usedIn?: number;
+  /** Emails sent by copilots using this template (computed in the front-end). */
+  emailsSent?: number;
   replyRate?: number;
   trend?: "up" | "down";
   status?: TemplateStatus;
