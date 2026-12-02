@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import {
-  Plus,
   Mail,
   X,
   Trash2,
@@ -247,19 +246,6 @@ export default function TemplateModal({
       }
     }
   }, [editingTemplate]);
-
-  function addFollowupStep() {
-    const lastStep = steps[steps.length - 1];
-    const newDelay = lastStep.delayDays + 2;
-    const newStep: TemplateStep = {
-      id: Date.now(),
-      type: "followup",
-      title: `Step ${steps.length + 1} - Follow-up ${steps.length - 1}`,
-      description: `Send ${newDelay} days after no reply`,
-      delayDays: newDelay,
-    };
-    setSteps([...steps, newStep]);
-  }
 
   function normalizeSteps(steps: TemplateStep[]): TemplateStep[] {
     return steps.map((s, i) => ({
@@ -552,14 +538,6 @@ export default function TemplateModal({
                   </div>
                 ))}
               </div>
-
-              <button
-                onClick={addFollowupStep}
-                className="mt-3 w-full border border-line rounded-lg py-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:bg-blue-50/50 transition-colors"
-              >
-                <Plus size={16} />
-                {tr("Add Follow-up Step")}
-              </button>
             </div>
           )}
 
