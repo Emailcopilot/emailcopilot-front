@@ -16,6 +16,8 @@ interface StatCardProps {
   footnote?: string;
   /** Tour target attribute for guided tour */
   dataTour?: string;
+  /** For metrics where lower is better (e.g. Failed): a rise is red, a drop green. */
+  lowerIsBetter?: boolean;
 }
 
 export default function StatCard({
@@ -27,6 +29,7 @@ export default function StatCard({
   comingSoon = false,
   footnote,
   dataTour,
+  lowerIsBetter = false,
 }: StatCardProps) {
   const { t } = useI18n();
   if (comingSoon) {
@@ -61,21 +64,28 @@ export default function StatCard({
   const isFlat = isNumericChange && (change as number) === 0;
   const isPositive = isNumericChange ? (change as number) > 0 : true;
   const TrendIcon = isPositive ? ArrowUp : ArrowDown;
+  const isGood = lowerIsBetter ? !isPositive : isPositive;
   const trendColor = isFlat
     ? "text-fg-muted"
-    : isPositive
+    : isGood
       ? "text-emerald-500"
       : "text-red-500";
+  const iconTone =
+    label === "Replies"
+      ? { bg: "bg-success/5", fg: "text-success" }
+      : label === "Failed"
+        ? { bg: "bg-red-500/5", fg: "text-red-500" }
+        : { bg: "bg-primary/5", fg: "text-primary" };
 
   return (
     <div data-tour={dataTour} className="bg-surface border border-line rounded-lg p-5 w-full">
       <div className="flex items-center gap-4">
         <div
-          className={`flex items-center justify-center w-12 h-12 rounded-md ${label === "Replies" ? "bg-success/5" : "bg-primary/5"} shrink-0`}
+          className={`flex items-center justify-center w-12 h-12 rounded-md ${iconTone.bg} shrink-0`}
         >
           <Icon
             size={22}
-            className={`${label === "Replies" ? "text-success" : "text-primary"}`}
+            className={iconTone.fg}
             strokeWidth={2}
           />
         </div>
