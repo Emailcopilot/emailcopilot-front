@@ -32,7 +32,6 @@ import { useLeadStore } from "@/store/leadStore";
 import { useCopilotStore } from "@/store/copilotStore";
 import { useI18n } from "@/lib/i18n";
 import { useSendFailures } from "@/lib/useSendFailures";
-import SendFailuresBanner from "@/components/ui/overview/SendFailuresBanner";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { decodeJwtPayload, getDisplayUsername } from "@/lib/userDisplay";
 import { useDemoMode } from "@/lib/demo/demo-mode";
@@ -202,6 +201,14 @@ export default function OverviewPage() {
 
   const stats = [
     {
+      label: "New",
+      value: isDemo ? 0 : num(totals.new),
+      change: 0,
+      comparisonLabel,
+      icon: Inbox,
+      footnote: t("Waiting to be sent"),
+    },
+    {
       label: "Emails Sent",
       value: live ? num(summary.emailsSent.value) : num(totalSent),
       change: live ? summary.emailsSent.changePercent : 0,
@@ -229,22 +236,6 @@ export default function OverviewPage() {
       dataTour: "tour-dash-reply-rate",
     },
     {
-      label: "Copilots",
-      value: live ? summary.copilots.value : (displayCopilots?.length ?? 0),
-      change: 0,
-      comparisonLabel,
-      icon: Bot,
-      dataTour: "tour-dash-copilots",
-    },
-    {
-      label: "New",
-      value: isDemo ? 0 : num(totals.new),
-      change: 0,
-      comparisonLabel,
-      icon: Inbox,
-      footnote: t("Waiting to be sent"),
-    },
-    {
       label: "Skipped",
       value: isDemo ? 0 : live ? num(skippedStats.current) : num(totals.skipped),
       change: live ? skippedStats.changePercent : 0,
@@ -261,6 +252,16 @@ export default function OverviewPage() {
       icon: AlertTriangle,
       footnote: live || isDemo ? undefined : t("All time"),
       lowerIsBetter: true,
+      // Any failed email (any period) still needs attention.
+      alert: !isDemo && totalFailed > 0,
+      link:
+        !isDemo && totalFailed > 0
+          ? { href: "/dashboard/departure?status=failed", label: t("View in Departure") }
+          : undefined,
+      tooltip:
+        !isDemo && totalFailed > 0
+          ? withFailures.map((f) => `${f.copilotName}: ${f.failed}`).join("\n")
+          : undefined,
     },
     {
       label: "Excluded",
@@ -269,6 +270,14 @@ export default function OverviewPage() {
       comparisonLabel,
       icon: Ban,
       footnote: t("All time"),
+    },
+    {
+      label: "Copilots",
+      value: live ? summary.copilots.value : (displayCopilots?.length ?? 0),
+      change: 0,
+      comparisonLabel,
+      icon: Bot,
+      dataTour: "tour-dash-copilots",
     },
   ];
 
@@ -294,8 +303,6 @@ export default function OverviewPage() {
         }}
       />
 
-      <SendFailuresBanner withFailures={withFailures} totalFailed={totalFailed} />
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         {stats.map((s, i) => (
           <StatCard
@@ -309,6 +316,9 @@ export default function OverviewPage() {
             footnote={"footnote" in s ? s.footnote : undefined}
             dataTour={"dataTour" in s ? s.dataTour : undefined}
             lowerIsBetter={"lowerIsBetter" in s && s.lowerIsBetter}
+            alert={"alert" in s && s.alert}
+            link={"link" in s ? s.link : undefined}
+            tooltip={"tooltip" in s ? s.tooltip : undefined}
           />
         ))}
       </div>
