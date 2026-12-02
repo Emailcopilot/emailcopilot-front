@@ -18,6 +18,12 @@ interface StatCardProps {
   dataTour?: string;
   /** For metrics where lower is better (e.g. Failed): a rise is red, a drop green. */
   lowerIsBetter?: boolean;
+  /** Red border: something needs attention (e.g. failed emails). */
+  alert?: boolean;
+  /** Link at the bottom right (e.g. "View in Departure"). */
+  link?: { href: string; label: string };
+  /** Native tooltip on the card (e.g. failures per copilot). */
+  tooltip?: string;
 }
 
 export default function StatCard({
@@ -30,6 +36,9 @@ export default function StatCard({
   footnote,
   dataTour,
   lowerIsBetter = false,
+  alert = false,
+  link,
+  tooltip,
 }: StatCardProps) {
   const { t } = useI18n();
   if (comingSoon) {
@@ -84,7 +93,11 @@ export default function StatCard({
               : { bg: "bg-primary/5", fg: "text-primary" };
 
   return (
-    <div data-tour={dataTour} className="bg-surface border border-line rounded-lg p-5 w-full">
+    <div
+      data-tour={dataTour}
+      title={tooltip}
+      className={`bg-surface border rounded-lg p-5 w-full ${alert ? "border-red-300 ring-1 ring-red-200" : "border-line"}`}
+    >
       <div className="flex items-center gap-4">
         <div
           className={`flex items-center justify-center w-12 h-12 rounded-md ${iconTone.bg} shrink-0`}
@@ -102,7 +115,7 @@ export default function StatCard({
         </div>
       </div>
 
-      <div className="flex items-center gap-1 mt-6 text-xs">
+      <div className="flex flex-wrap items-center gap-1 mt-6 text-xs">
         {footnote ? (
           <span className="text-fg-muted">{footnote}</span>
         ) : label !== "Copilots" ? (
@@ -115,6 +128,15 @@ export default function StatCard({
             </span>
             {comparisonLabel && (
               <span className="text-fg-muted">{comparisonLabel}</span>
+            )}
+            {link && (
+              <Link
+                href={link.href}
+                className={`ml-auto flex items-center gap-1 whitespace-nowrap font-semibold ${alert ? "text-red-600" : "text-primary"} hover:underline`}
+              >
+                {link.label}
+                <MoveRight size={13} />
+              </Link>
             )}
           </>
         ) : (
