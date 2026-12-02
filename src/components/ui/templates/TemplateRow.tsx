@@ -26,7 +26,7 @@ interface TemplateRowProps {
 
 // Reply tracking isn't implemented yet. Greyed out until it is; flip to true
 // to show the real reply rate again (also in TemplateTable's header).
-export const REPLY_RATE_LIVE = false;
+export const REPLY_RATE_LIVE = true;
 
 /** Templates have no status of their own: show whether a copilot uses it. */
 function UsageStatus({
@@ -61,8 +61,10 @@ export default function TemplateRow({
   readOnly = false,
 }: TemplateRowProps) {
   const { t, locale } = useI18n();
-  const isUp = (template.trend ?? "up") === "up";
+  const isUp = template.trend === "up";
   const replyRate = template.replyRate ?? 0;
+  // Demo templates have a replyRate but no emailsSent.
+  const hasSent = (template.emailsSent ?? 0) > 0 || replyRate > 0;
   const usedIn = template.usedIn ?? 0;
   // Every template is at least one email (one step); sequences come later.
   const steps = Math.max(
@@ -113,11 +115,21 @@ export default function TemplateRow({
           <span
             className="inline-flex items-center gap-1 text-sm"
             style={{
-              color: replyRate === 0 ? "var(--color-fg-muted)" : isUp ? "var(--chip-success-fg)" : "var(--chip-error-fg)",
+              color:
+                replyRate === 0
+                  ? "var(--color-fg-muted)"
+                  : template.trend === "down"
+                    ? "var(--chip-error-fg)"
+                    : "var(--chip-success-fg)",
             }}
+            title={
+              hasSent
+                ? t("{count} sent", { count: (template.emailsSent ?? 0).toLocaleString() })
+                : undefined
+            }
           >
-            {replyRate}%
-            {replyRate > 0 && (
+            {hasSent ? `${replyRate}%` : "–"}
+            {replyRate > 0 && template.trend && (
               <span className="text-xs">{isUp ? "↑" : "↓"}</span>
             )}
           </span>
