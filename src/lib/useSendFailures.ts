@@ -5,13 +5,21 @@ import { leadsApi } from "@/lib/api";
 
 type CopilotLike = { id?: number; name?: string; status?: string; emailsSent?: number };
 type KnownCopilot = { id: number; name: string; status?: string; emailsSent?: number };
-type LeadLike = { id: number; status?: string; suppressed?: boolean };
+type LeadLike = {
+  id: number;
+  status?: string;
+  suppressed?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};
 
 export interface CopilotSendStats {
   copilotId: number;
   copilotName: string;
   failed: number;
   skipped: number;
+  /** Failed leads per UTC day (YYYY-MM-DD). A failed lead has no sentAt, so updatedAt is used. */
+  failedByDay: Record<string, number>;
 }
 
 /**
@@ -38,11 +46,20 @@ async function fetchCopilotStats(c: KnownCopilot): Promise<CopilotSendStats> {
         )
       : [];
   const leads = [...firstData, ...rest.flatMap((r) => (r.data?.data ?? []) as LeadLike[])];
+  const failedByDay: Record<string, number> = {};
+  for (const l of leads) {
+    if (l.status !== "failed") continue;
+    const d = new Date(l.updatedAt || l.createdAt || "");
+    if (isNaN(d.getTime())) continue;
+    const key = d.toISOString().slice(0, 10);
+    failedByDay[key] = (failedByDay[key] ?? 0) + 1;
+  }
   return {
     copilotId: c.id,
     copilotName: c.name,
     failed: leads.filter((l) => l.status === "failed").length,
     skipped: leads.filter((l) => l.status === "skipped").length,
+    failedByDay,
   };
 }
 
@@ -68,11 +85,18 @@ export function useSendFailures(copilots: CopilotLike[] | undefined | null) {
     .filter((d): d is CopilotSendStats => !!d);
   const byId = new Map(stats.map((s) => [s.copilotId, s]));
   const totalFailed = stats.reduce((sum, s) => sum + s.failed, 0);
+  const failedByDay: Record<string, number> = {};
+  for (const s of stats) {
+    for (const [day, n] of Object.entries(s.failedByDay ?? {})) {
+      failedByDay[day] = (failedByDay[day] ?? 0) + n;
+    }
+  }
 
   return {
     stats,
     byId,
     totalFailed,
+    failedByDay,
     withFailures: stats.filter((s) => s.failed > 0),
     isLoading: results.some((r) => r.isLoading),
   };
