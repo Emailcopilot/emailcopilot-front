@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { getRepliesTracking } from "@/lib/emailAccountHealth";
+import { getRepliesTracking, isCustomSmtp } from "@/lib/emailAccountHealth";
 import { toast } from "sonner";
 import { emailAccountsApi } from "@/lib/api";
 import { EmailAccount } from "@/lib/types";
@@ -100,17 +100,26 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
         const account =
           get().accounts.find((a) => a.id === id) ?? result.data;
         const tracking = getRepliesTracking(account);
+        const smtp = isCustomSmtp(account);
         if (tracking === "error") {
           toast.warning(
-            t(
-              "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.",
-            ),
+            smtp
+              ? t(
+                  "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.",
+                )
+              : t(
+                  "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.",
+                ),
           );
         } else if (tracking === "off") {
           toast.warning(
-            t(
-              "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.",
-            ),
+            smtp
+              ? t(
+                  "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.",
+                )
+              : t(
+                  "Sending works, but replies aren't counted yet. Try reconnecting the account.",
+                ),
           );
         } else {
           toast.success(t("Email account verified successfully"));

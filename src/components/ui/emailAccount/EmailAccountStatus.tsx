@@ -1,7 +1,7 @@
 "use client";
 
 import { AccountStatus, EmailAccount } from "@/lib/types";
-import { getRepliesTracking } from "@/lib/emailAccountHealth";
+import { getRepliesTracking, isCustomSmtp } from "@/lib/emailAccountHealth";
 import { TriangleAlert, CircleAlert } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
@@ -54,9 +54,15 @@ export function RepliesTrackingNote({ account }: { account: EmailAccount }) {
   return (
     <span
       className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--chip-warning-fg)]"
-      title={t(
-        "Sending works, but replies aren't counted. Add your IMAP settings via Edit.",
-      )}
+      title={
+        isCustomSmtp(account)
+          ? t(
+              "Sending works, but replies aren't counted. Add your IMAP settings via Edit.",
+            )
+          : t(
+              "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.",
+            )
+      }
     >
       <TriangleAlert size={12} className="shrink-0" />
       {t("Replies not tracked")}

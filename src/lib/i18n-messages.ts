@@ -8,6 +8,12 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
+    "Versturen werkt, maar reacties worden niet geteld. Klik op Verifiëren, of koppel het account opnieuw als dat niet helpt.",
+  "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
+    "Versturen werkt, maar het lezen van reacties is mislukt, dus reacties worden niet geteld. Probeer het account opnieuw te koppelen.",
+  "Sending works, but replies aren't counted yet. Try reconnecting the account.":
+    "Versturen werkt, maar reacties worden nog niet geteld. Probeer het account opnieuw te koppelen.",
   // Replies tracking (IMAP) status
   "Replies not tracked":
     "Reacties niet gemeten",
@@ -1152,6 +1158,12 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
+    "Versand funktioniert, aber Antworten werden nicht gezählt. Klicke auf Verifizieren oder verbinde das Konto neu, falls das nicht hilft.",
+  "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
+    "Versand funktioniert, aber das Lesen von Antworten ist fehlgeschlagen, daher werden Antworten nicht gezählt. Verbinde das Konto neu.",
+  "Sending works, but replies aren't counted yet. Try reconnecting the account.":
+    "Versand funktioniert, aber Antworten werden noch nicht gezählt. Verbinde das Konto neu.",
   // Replies tracking (IMAP) status
   "Replies not tracked":
     "Antworten nicht erfasst",
@@ -2310,6 +2322,12 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
+    "L'envoi fonctionne, mais les réponses ne sont pas comptées. Cliquez sur Vérifier, ou reconnectez le compte si cela ne suffit pas.",
+  "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
+    "L'envoi fonctionne, mais la lecture des réponses a échoué, elles ne sont donc pas comptées. Essayez de reconnecter le compte.",
+  "Sending works, but replies aren't counted yet. Try reconnecting the account.":
+    "L'envoi fonctionne, mais les réponses ne sont pas encore comptées. Essayez de reconnecter le compte.",
   // Replies tracking (IMAP) status
   "Replies not tracked":
     "Réponses non suivies",
@@ -3464,6 +3482,12 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
+    "El envío funciona, pero las respuestas no se cuentan. Haz clic en Verificar o vuelve a conectar la cuenta si no basta.",
+  "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
+    "El envío funciona, pero la lectura de respuestas ha fallado, así que no se cuentan. Prueba a volver a conectar la cuenta.",
+  "Sending works, but replies aren't counted yet. Try reconnecting the account.":
+    "El envío funciona, pero las respuestas aún no se cuentan. Prueba a volver a conectar la cuenta.",
   // Replies tracking (IMAP) status
   "Replies not tracked":
     "Respuestas no registradas",
