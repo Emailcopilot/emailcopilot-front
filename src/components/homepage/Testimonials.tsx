@@ -7,13 +7,18 @@ import BorderGlow from "./BorderGlow";
 
 function Testimonials() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [paused, setPaused] = useState(false);
 
+  // 10 s per quote so everyone can read it calmly. The timer restarts after
+  // every change (also when a dot is clicked) and stops while the mouse is
+  // on the card.
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (paused) return;
+    const timer = setTimeout(() => {
       setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, [activeTestimonial, paused]);
 
   return (
     <section
@@ -44,7 +49,11 @@ function Testimonials() {
         {/* Active testimonial */}
         {/* All cards share one grid cell, so the box is as tall as the longest
             quote and the page doesn't jump when the testimonial rotates. */}
-        <div className="grid">
+        <div
+          className="grid"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           {TESTIMONIALS.map((t, i) => (
             <BorderGlow
               key={t.name}
