@@ -82,6 +82,10 @@ export type EmailAccount = {
   status: string;
   smtpStatus: string;
   imapStatus: string;
+  /** IMAP settings so the back-end can read replies (custom SMTP accounts). */
+  imapHost?: string | null;
+  imapPort?: number | null;
+  imapConfigured?: boolean;
   smtpHost: string;
   smtpPort: number;
   sentToday: number;

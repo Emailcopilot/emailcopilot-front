@@ -28,6 +28,36 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
     sendName: "",
     dailyLimit: 100,
   });
+  // IMAP (reading replies). Most providers use the same login as SMTP.
+  const [imap, setImap] = useState({
+    host: "",
+    port: 993,
+    pass: "",
+    sameAsSmtp: true,
+  });
+  const [imapHostTouched, setImapHostTouched] = useState(false);
+
+  // smtp.example.com → imap.example.com; shared hosting servers usually use
+  // the same host name for SMTP and IMAP.
+  const suggestImapHost = (smtpHost: string) =>
+    smtpHost.trim().replace(/^smtp\./i, "imap.");
+
+  const handleSmtpHostChange = (value: string) => {
+    setForm({ ...form, smtpHost: value });
+    if (!imapHostTouched) setImap({ ...imap, host: suggestImapHost(value) });
+  };
+
+  useEffect(() => {
+    if (editProfile) {
+      setImap({
+        host: editProfile.imapHost || suggestImapHost(editProfile.smtpHost || ""),
+        port: editProfile.imapPort || 993,
+        pass: "",
+        sameAsSmtp: true,
+      });
+      setImapHostTouched(!!editProfile.imapHost);
+    }
+  }, [editProfile]);
 
   useEffect(() => {
     if (editProfile) {
@@ -50,16 +80,37 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
       return;
     }
 
+    // IMAP fields: only sent for custom SMTP and when a host is filled in.
+    const imapFields: Record<string, unknown> = {};
+    if (form.provider === "smtp" && imap.host.trim()) {
+      const imapPass = imap.sameAsSmtp ? form.smtpPass : imap.pass;
+      if (!imap.sameAsSmtp && !imapPass && !editProfile?.hasImapPass) {
+        toast.error(t("Enter the IMAP password."));
+        return;
+      }
+      // Without any IMAP password the back-end can't log in, so only send the
+      // IMAP settings once a password is available (the form shows a hint).
+      if (imapPass || editProfile?.hasImapPass) {
+        imapFields.imapHost = imap.host.trim();
+        imapFields.imapPort = imap.port || 993;
+        if (imapPass) imapFields.imapPass = imapPass;
+      }
+    }
+
     try {
       setSaving(true);
       if (editProfile) {
         const { smtpPass, ...rest } = form;
         const payload = !smtpPass ? rest : form;
-        await emailAccountsApi.update(editProfile.id, payload);
+        await emailAccountsApi.update(editProfile.id, {
+          ...payload,
+          ...imapFields,
+        });
         onClose(true);
       } else {
         const res = await emailAccountsApi.create({
           ...form,
+          ...imapFields,
           userId: user?.id,
         });
         if (res.data?.id) {
@@ -159,7 +210,7 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
               type="text"
               placeholder="smtp.example.com"
               value={form.smtpHost}
-              onChange={(e) => setForm({ ...form, smtpHost: e.target.value })}
+              onChange={(e) => handleSmtpHostChange(e.target.value)}
               className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
             />
           </div>
@@ -208,6 +259,94 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
             className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
           />
         </div>
+
+        {/* IMAP – reading replies (custom SMTP only) */}
+        {form.provider === "smtp" && (
+          <div className="space-y-3 border-t border-line pt-4">
+            <div>
+              <h3 className="text-sm font-semibold text-fg">
+                {t("Replies (IMAP)")}
+              </h3>
+              <p className="text-xs text-fg-subtle mt-0.5">
+                {t(
+                  "Lets Emailcopilot see who replied, so replies show up in your stats. Without IMAP, replies stay at 0.",
+                )}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="block text-xs text-fg" htmlFor="imapHost">
+                  {t("IMAP Host")}
+                </label>
+                <input
+                  id="imapHost"
+                  type="text"
+                  placeholder="imap.example.com"
+                  value={imap.host}
+                  onChange={(e) => {
+                    setImapHostTouched(true);
+                    setImap({ ...imap, host: e.target.value });
+                  }}
+                  className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-xs text-fg" htmlFor="imapPort">
+                  {t("Port")}
+                </label>
+                <input
+                  id="imapPort"
+                  type="number"
+                  value={imap.port}
+                  onChange={(e) =>
+                    setImap({ ...imap, port: parseInt(e.target.value) || 0 })
+                  }
+                  className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+                />
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-xs text-fg cursor-pointer">
+              <input
+                type="checkbox"
+                checked={imap.sameAsSmtp}
+                onChange={(e) =>
+                  setImap({ ...imap, sameAsSmtp: e.target.checked, pass: "" })
+                }
+                className="accent-[var(--color-primary)]"
+              />
+              {t("Use the same password as SMTP")}
+            </label>
+
+            {!imap.sameAsSmtp && (
+              <div className="space-y-1">
+                <label className="block text-xs text-fg" htmlFor="imapPass">
+                  {t("IMAP Password / Token")}
+                </label>
+                <input
+                  id="imapPass"
+                  type="password"
+                  placeholder="••••••••"
+                  value={imap.pass}
+                  onChange={(e) => setImap({ ...imap, pass: e.target.value })}
+                  className="w-full border border-line rounded-xl px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-colors"
+                />
+              </div>
+            )}
+
+            {editProfile &&
+              imap.sameAsSmtp &&
+              !editProfile.hasImapPass &&
+              imap.host.trim() && (
+                <p className="text-xs text-amber-600">
+                  {t(
+                    "Enter your password above again so it can also be used for IMAP.",
+                  )}
+                </p>
+              )}
+          </div>
+        )}
 
         {/* Actions */}
         <div className="grid grid-cols-2 gap-3 pt-1">

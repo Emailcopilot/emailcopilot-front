@@ -8,6 +8,21 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // IMAP (replies)
+  "Replies (IMAP)":
+    "Reacties (IMAP)",
+  "Lets Emailcopilot see who replied, so replies show up in your stats. Without IMAP, replies stay at 0.":
+    "Hiermee ziet Emailcopilot wie er reageert, zodat reacties in je statistieken komen. Zonder IMAP blijven reacties op 0.",
+  "IMAP Host":
+    "IMAP-host",
+  "Use the same password as SMTP":
+    "Hetzelfde wachtwoord gebruiken als voor SMTP",
+  "IMAP Password / Token":
+    "IMAP-wachtwoord / token",
+  "Enter your password above again so it can also be used for IMAP.":
+    "Vul je wachtwoord hierboven opnieuw in, zodat het ook voor IMAP gebruikt kan worden.",
+  "Enter the IMAP password.":
+    "Vul het IMAP-wachtwoord in.",
   "Save this timezone as my default for new flight schedules":
     "Deze tijdzone opslaan als mijn standaard voor nieuwe Flight Schedules",
   // Send volume warnings
@@ -1124,6 +1139,21 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // IMAP (replies)
+  "Replies (IMAP)":
+    "Antworten (IMAP)",
+  "Lets Emailcopilot see who replied, so replies show up in your stats. Without IMAP, replies stay at 0.":
+    "Damit sieht Emailcopilot, wer geantwortet hat, und Antworten erscheinen in deinen Statistiken. Ohne IMAP bleiben Antworten bei 0.",
+  "IMAP Host":
+    "IMAP-Host",
+  "Use the same password as SMTP":
+    "Dasselbe Passwort wie für SMTP verwenden",
+  "IMAP Password / Token":
+    "IMAP-Passwort / Token",
+  "Enter your password above again so it can also be used for IMAP.":
+    "Gib dein Passwort oben erneut ein, damit es auch für IMAP verwendet werden kann.",
+  "Enter the IMAP password.":
+    "Gib das IMAP-Passwort ein.",
   "Save this timezone as my default for new flight schedules":
     "Diese Zeitzone als Standard für neue Flight Schedules speichern",
   // Send volume warnings
@@ -2254,6 +2284,21 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // IMAP (replies)
+  "Replies (IMAP)":
+    "Réponses (IMAP)",
+  "Lets Emailcopilot see who replied, so replies show up in your stats. Without IMAP, replies stay at 0.":
+    "Permet à Emailcopilot de voir qui a répondu, pour que les réponses apparaissent dans vos statistiques. Sans IMAP, les réponses restent à 0.",
+  "IMAP Host":
+    "Hôte IMAP",
+  "Use the same password as SMTP":
+    "Utiliser le même mot de passe que pour SMTP",
+  "IMAP Password / Token":
+    "Mot de passe IMAP / jeton",
+  "Enter your password above again so it can also be used for IMAP.":
+    "Saisissez à nouveau votre mot de passe ci-dessus pour qu'il serve aussi à IMAP.",
+  "Enter the IMAP password.":
+    "Saisissez le mot de passe IMAP.",
   "Save this timezone as my default for new flight schedules":
     "Enregistrer ce fuseau horaire par défaut pour les nouveaux Flight Schedules",
   // Send volume warnings
@@ -3380,6 +3425,21 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // IMAP (replies)
+  "Replies (IMAP)":
+    "Respuestas (IMAP)",
+  "Lets Emailcopilot see who replied, so replies show up in your stats. Without IMAP, replies stay at 0.":
+    "Permite que Emailcopilot vea quién ha respondido, para que las respuestas aparezcan en tus estadísticas. Sin IMAP, las respuestas se quedan en 0.",
+  "IMAP Host":
+    "Host IMAP",
+  "Use the same password as SMTP":
+    "Usar la misma contraseña que para SMTP",
+  "IMAP Password / Token":
+    "Contraseña IMAP / token",
+  "Enter your password above again so it can also be used for IMAP.":
+    "Vuelve a introducir tu contraseña arriba para que también se use para IMAP.",
+  "Enter the IMAP password.":
+    "Introduce la contraseña IMAP.",
   "Save this timezone as my default for new flight schedules":
     "Guardar esta zona horaria como predeterminada para nuevos Flight Schedules",
   // Send volume warnings
