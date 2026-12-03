@@ -36,7 +36,10 @@ const FEATURES = [
 
 function WhatIsCopilot() {
   return (
-    <section className="w-full bg-blue-50 mt-16 py-16 sm:py-20 px-5">
+    <section
+      id="how-it-works"
+      className="w-full bg-blue-50 mt-16 py-16 sm:py-20 px-5 scroll-mt-20"
+    >
       <div className="max-w-5xl mx-auto flex flex-col gap-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
           <div className="flex flex-col gap-4">

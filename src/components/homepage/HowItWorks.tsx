@@ -391,8 +391,7 @@ function InboxCard() {
 export default function HowItWorks() {
   return (
     <section
-      id="how-it-works"
-      className="relative scroll-mt-20 py-16 lg:pt-[132px] px-4 max-w-315 w-full overflow-hidden"
+      className="relative py-16 lg:pt-[132px] px-4 max-w-315 w-full overflow-hidden"
     >
       {/* Decorative dot grid (top-left) */}
       <div
