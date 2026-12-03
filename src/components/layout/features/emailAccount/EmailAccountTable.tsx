@@ -7,7 +7,9 @@ import gmailIcon from "../../../../../public/gmail.svg";
 import Image from "next/image";
 import EmailAccountMenu from "@/components/ui/emailAccount/EmailAccountMenu";
 import { EmailAccount, EmailProvider } from "@/lib/types";
-import EmailAccountStatus from "@/components/ui/emailAccount/EmailAccountStatus";
+import EmailAccountStatus, {
+  RepliesTrackingNote,
+} from "@/components/ui/emailAccount/EmailAccountStatus";
 import TemplatesPagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
 import { useI18n } from "@/lib/i18n";
@@ -209,8 +211,9 @@ function AccountRow({ account, readOnly }: { account: EmailAccount; readOnly?: b
           </span>
         )}
 
-        <span>
+        <span className="flex flex-col items-start gap-1">
           <EmailAccountStatus status={account.status} />
+          <RepliesTrackingNote account={account} />
         </span>
 
         <div className="flex items-center">
@@ -240,8 +243,9 @@ function AccountRow({ account, readOnly }: { account: EmailAccount; readOnly?: b
               )}
               {formatDate(account.createdAt, locale)}
             </div>
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <EmailAccountStatus status={account.status} />
+              <RepliesTrackingNote account={account} />
             </div>
           </div>
           {!readOnly && <EmailAccountMenu account={account} />}

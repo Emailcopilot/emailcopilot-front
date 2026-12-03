@@ -8,6 +8,19 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // Replies tracking (IMAP) status
+  "Replies not tracked":
+    "Reacties niet gemeten",
+  "Replies: IMAP error":
+    "Reacties: IMAP-fout",
+  "Could not log in to IMAP.":
+    "Inloggen op IMAP is mislukt.",
+  "Sending works, but replies aren't counted. Add your IMAP settings via Edit.":
+    "Versturen werkt, maar reacties worden niet geteld. Voeg je IMAP-instellingen toe via Bewerken.",
+  "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.":
+    "Versturen werkt, maar reacties worden nog niet geteld. Voeg je IMAP-instellingen toe via Bewerken.",
+  "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.":
+    "Versturen werkt, maar IMAP is mislukt, dus reacties worden niet geteld. Controleer je IMAP-instellingen via Bewerken.",
   // IMAP (replies)
   "Replies (IMAP)":
     "Reacties (IMAP)",
@@ -1139,6 +1152,19 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // Replies tracking (IMAP) status
+  "Replies not tracked":
+    "Antworten nicht erfasst",
+  "Replies: IMAP error":
+    "Antworten: IMAP-Fehler",
+  "Could not log in to IMAP.":
+    "Anmeldung bei IMAP fehlgeschlagen.",
+  "Sending works, but replies aren't counted. Add your IMAP settings via Edit.":
+    "Versand funktioniert, aber Antworten werden nicht gezählt. Füge deine IMAP-Einstellungen über Bearbeiten hinzu.",
+  "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.":
+    "Versand funktioniert, aber Antworten werden noch nicht gezählt. Füge deine IMAP-Einstellungen über Bearbeiten hinzu.",
+  "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.":
+    "Versand funktioniert, aber IMAP ist fehlgeschlagen, daher werden Antworten nicht gezählt. Prüfe deine IMAP-Einstellungen über Bearbeiten.",
   // IMAP (replies)
   "Replies (IMAP)":
     "Antworten (IMAP)",
@@ -2284,6 +2310,19 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // Replies tracking (IMAP) status
+  "Replies not tracked":
+    "Réponses non suivies",
+  "Replies: IMAP error":
+    "Réponses : erreur IMAP",
+  "Could not log in to IMAP.":
+    "Connexion IMAP impossible.",
+  "Sending works, but replies aren't counted. Add your IMAP settings via Edit.":
+    "L'envoi fonctionne, mais les réponses ne sont pas comptées. Ajoutez vos paramètres IMAP via Modifier.",
+  "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.":
+    "L'envoi fonctionne, mais les réponses ne sont pas encore comptées. Ajoutez vos paramètres IMAP via Modifier.",
+  "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.":
+    "L'envoi fonctionne, mais IMAP a échoué, les réponses ne sont donc pas comptées. Vérifiez vos paramètres IMAP via Modifier.",
   // IMAP (replies)
   "Replies (IMAP)":
     "Réponses (IMAP)",
@@ -3425,6 +3464,19 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // Replies tracking (IMAP) status
+  "Replies not tracked":
+    "Respuestas no registradas",
+  "Replies: IMAP error":
+    "Respuestas: error IMAP",
+  "Could not log in to IMAP.":
+    "No se pudo iniciar sesión en IMAP.",
+  "Sending works, but replies aren't counted. Add your IMAP settings via Edit.":
+    "El envío funciona, pero las respuestas no se cuentan. Añade tus ajustes IMAP en Editar.",
+  "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.":
+    "El envío funciona, pero las respuestas aún no se cuentan. Añade tus ajustes IMAP en Editar.",
+  "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.":
+    "El envío funciona, pero IMAP ha fallado, así que las respuestas no se cuentan. Revisa tus ajustes IMAP en Editar.",
   // IMAP (replies)
   "Replies (IMAP)":
     "Respuestas (IMAP)",

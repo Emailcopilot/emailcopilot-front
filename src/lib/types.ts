@@ -86,6 +86,7 @@ export type EmailAccount = {
   imapHost?: string | null;
   imapPort?: number | null;
   imapConfigured?: boolean;
+  lastImapError?: string | null;
   smtpHost: string;
   smtpPort: number;
   sentToday: number;

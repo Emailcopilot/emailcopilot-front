@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { getRepliesTracking } from "@/lib/emailAccountHealth";
 import { toast } from "sonner";
 import { emailAccountsApi } from "@/lib/api";
 import { EmailAccount } from "@/lib/types";
@@ -96,7 +97,24 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
           ),
         );
       } else {
-        toast.success(t("Email account verified successfully"));
+        const account =
+          get().accounts.find((a) => a.id === id) ?? result.data;
+        const tracking = getRepliesTracking(account);
+        if (tracking === "error") {
+          toast.warning(
+            t(
+              "Sending works, but IMAP failed, so replies aren't counted. Check your IMAP settings via Edit.",
+            ),
+          );
+        } else if (tracking === "off") {
+          toast.warning(
+            t(
+              "Sending works, but replies aren't counted yet. Add your IMAP settings via Edit.",
+            ),
+          );
+        } else {
+          toast.success(t("Email account verified successfully"));
+        }
       }
     } catch (error) {
       console.error(error);
