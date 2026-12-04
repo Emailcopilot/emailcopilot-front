@@ -742,6 +742,7 @@ export default function Step3ScrapeProfile() {
         selectedLabel={
           profiles.find((p) => p.id === copilotData.targetAudienceId)?.name
         }
+        selectedId={copilotData.targetAudienceId}
         search={profileSearch}
         onSearchChange={setProfileSearch}
         searchPlaceholder="Search by name, country or city…"

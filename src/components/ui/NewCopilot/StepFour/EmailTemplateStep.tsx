@@ -944,6 +944,7 @@ export default function EmailTemplateStep() {
         selectedLabel={
           templates.find((tpl) => tpl.id === copilotData.templateId)?.name
         }
+        selectedId={copilotData.templateId}
         search={templateSearch}
         onSearchChange={setTemplateSearch}
         searchPlaceholder="Search by name or subject…"

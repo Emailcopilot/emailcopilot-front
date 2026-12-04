@@ -11,6 +11,8 @@ type SavedListSectionProps = {
   count: number;
   /** Name of the currently selected item, shown in the header. */
   selectedLabel?: string | null;
+  /** Id of the currently selected item. When it changes to a new item while the panel is open, the panel collapses. */
+  selectedId?: string | number | null;
   search: string;
   onSearchChange: (value: string) => void;
   /** English placeholder, translated here. */
@@ -32,6 +34,7 @@ export default function SavedListSection({
   title,
   count,
   selectedLabel,
+  selectedId,
   search,
   onSearchChange,
   searchPlaceholder,
@@ -43,6 +46,21 @@ export default function SavedListSection({
   const [open, setOpen] = useState(false);
   const [openedByTour, setOpenedByTour] = useState(false);
   const { prepareAction } = useTour();
+  const headerRef = useRef<HTMLButtonElement>(null);
+  const prevSelectedId = useRef(selectedId);
+
+  // Collapse after the user picks an item, and bring the header back into view
+  // (on phones the list is long, so they would otherwise be left far down).
+  useEffect(() => {
+    const prev = prevSelectedId.current;
+    prevSelectedId.current = selectedId;
+    if (!open || openedByTour) return;
+    if (selectedId == null || selectedId === prev) return;
+    setOpen(false);
+    requestAnimationFrame(() =>
+      headerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+    );
+  }, [selectedId, open, openedByTour]);
 
   useEffect(() => {
     if (!openOnPrepare) return;
@@ -58,6 +76,7 @@ export default function SavedListSection({
   return (
     <div className="pt-8 pb-4">
       <button
+        ref={headerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
