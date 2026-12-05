@@ -13,14 +13,14 @@ function Footer() {
         <div className="flex flex-col lg:flex-row  items-start md:items-center lg:items-end justify-between w-full gap-6 lg:gap-0 mb-10">
           <span
             className="order-3 lg:order-1 text-left lg:text-center mt-2 lg:mt-0"
-            style={{ fontSize: "0.8rem", color: "#a0a0b0" }}
+            style={{ fontSize: "0.8rem", color: "#6b6b7b" }}
           >
             Powered by{" "}
             <a
               href="https://www.achieve.nl"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#a0a0b0] hover:text-primary transition-colors"
+              className="text-[#6b6b7b] hover:text-primary transition-colors"
             >
               Achieve.nl
             </a>{" "}
@@ -32,7 +32,7 @@ function Footer() {
             <div className="flex flex-col md:flex-row items-start lg:items-center gap-3 lg:gap-6">
               <Link href="/terms">
                 <span
-                  className="text-[#a0a0b0] hover:text-primary transition-colors"
+                  className="text-[#6b6b7b] hover:text-primary transition-colors"
                   style={{ fontSize: "0.8rem" }}
                 >
                   General terms
@@ -40,7 +40,7 @@ function Footer() {
               </Link>
               <Link href="/disclaimer">
                 <span
-                  className="text-[#a0a0b0] hover:text-primary transition-colors"
+                  className="text-[#6b6b7b] hover:text-primary transition-colors"
                   style={{ fontSize: "0.8rem" }}
                 >
                   Disclaimer
@@ -48,7 +48,7 @@ function Footer() {
               </Link>
               <Link href="/privacy">
                 <span
-                  className="text-[#a0a0b0] hover:text-primary transition-colors"
+                  className="text-[#6b6b7b] hover:text-primary transition-colors"
                   style={{ fontSize: "0.8rem" }}
                 >
                   Privacy Statement
@@ -59,7 +59,7 @@ function Footer() {
 
           <span
             className="order-2 lg:order-3 text-left lg:text-center"
-            style={{ fontSize: "0.8rem", color: "#a0a0b0" }}
+            style={{ fontSize: "0.8rem", color: "#6b6b7b" }}
           >
             2026 © EmailCopilot. All rights reserved.
           </span>

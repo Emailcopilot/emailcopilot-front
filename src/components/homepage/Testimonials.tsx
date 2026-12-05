@@ -129,7 +129,7 @@ function Testimonials() {
                       >
                         {t.name}
                       </div>
-                      <div style={{ fontSize: "0.8rem", color: "#a0a0b0" }}>
+                      <div style={{ fontSize: "0.8rem", color: "#6b6b7b" }}>
                         {t.role}
                       </div>
                     </div>
@@ -145,28 +145,44 @@ function Testimonials() {
           style={{
             display: "flex",
             justifyContent: "center",
-            gap: 8,
-            marginTop: 32,
+            gap: 0,
+            marginTop: 24,
           }}
         >
           {TESTIMONIALS.map((_, i) => (
             <button
               key={i}
+              type="button"
+              aria-label={`Show testimonial ${i + 1}`}
+              aria-current={i === activeTestimonial ? "true" : undefined}
               onClick={() => setActiveTestimonial(i)}
               style={{
-                width: i === activeTestimonial ? 24 : 8,
-                height: 8,
-                borderRadius: 99,
-                background:
-                  i === activeTestimonial
-                    ? "var(--color-primary)"
-                    : "rgba(0,0,0,0.15)",
+                // 24px tap target (accessibility), the visible dot is drawn inside
+                minWidth: 24,
+                height: 24,
+                padding: "8px 4px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "none",
                 border: "none",
                 cursor: "pointer",
-                transition: "all 0.3s",
-                padding: 0,
               }}
-            />
+            >
+              <span
+                style={{
+                  display: "block",
+                  width: i === activeTestimonial ? 24 : 8,
+                  height: 8,
+                  borderRadius: 99,
+                  background:
+                    i === activeTestimonial
+                      ? "var(--color-primary)"
+                      : "rgba(0,0,0,0.15)",
+                  transition: "all 0.3s",
+                }}
+              />
+            </button>
           ))}
         </div>
       </div>

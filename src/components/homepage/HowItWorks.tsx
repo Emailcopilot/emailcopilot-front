@@ -247,7 +247,7 @@ function AutoOutboundCard() {
           <div className="bg-gray-50 rounded-xl border border-gray-200 overflow-hidden text-[11.5px]">
             {/* From */}
             <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100">
-              <span className="text-gray-400 text-[11px] min-w-[36px]">
+              <span className="text-gray-500 text-[11px] min-w-[36px]">
                 From
               </span>
               <span className="text-gray-700">you@yourdomain.com</span>
@@ -255,7 +255,7 @@ function AutoOutboundCard() {
 
             {/* To */}
             <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100">
-              <span className="text-gray-400 text-[11px] min-w-[36px]">To</span>
+              <span className="text-gray-500 text-[11px] min-w-[36px]">To</span>
               <div className="flex items-center">
                 {avatars.map((av, i) => (
                   <div
@@ -273,10 +273,10 @@ function AutoOutboundCard() {
 
             {/* Subject */}
             <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100">
-              <span className="text-gray-400 text-[11px] min-w-[36px]">
+              <span className="text-gray-500 text-[11px] min-w-[36px]">
                 Subject
               </span>
-              <span className="text-gray-400 italic">
+              <span className="text-gray-500 italic">
                 Quick idea for {"{{company}}"}
               </span>
             </div>
@@ -321,7 +321,7 @@ function InboxCard() {
       <div className="relative z-10 p-5 flex flex-col gap-8 min-h-[220px] flex-1">
         <div className="flex items-center gap-2">
           <StepBadge number={4} color="light" />
-          <span className="text-[13.5px] font-bold text-light">
+          <span className="text-[13.5px] font-bold text-cyan-700">
             Straight to your inbox
           </span>
         </div>

@@ -18,7 +18,7 @@ export default function RootLayout({
     <>
       <Nav />
       {/* <AnimatedBackground /> */}
-      {children}
+      <main>{children}</main>
       <Footer />
       <FloatingWhatsApp />
     </>

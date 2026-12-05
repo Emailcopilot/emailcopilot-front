@@ -129,16 +129,16 @@ const PLAN_CONTENT: Record<string, PlanContent> = {
     theme: {
       card: "bg-white border border-cyan-200",
       iconBox: "bg-cyan-50 text-cyan-500",
-      title: "text-cyan-500",
+      title: "text-cyan-700",
       subtitle: "text-gray-500",
       divider: "bg-gray-100",
-      price: "text-cyan-500",
+      price: "text-cyan-700",
       period: "text-gray-500",
-      badge: "bg-cyan-50 text-cyan-600",
+      badge: "bg-cyan-50 text-cyan-700",
       check: "text-cyan-500",
       feature: "text-gray-700",
       infoIcon: "bg-cyan-500 text-white",
-      cta: "bg-cyan-50 text-cyan-600 hover:bg-cyan-100",
+      cta: "bg-cyan-50 text-cyan-700 hover:bg-cyan-100",
     },
   },
 };
@@ -337,7 +337,7 @@ function Pricing({ plans }: PricingProps) {
           >
             Annual
             {annualDiscount > 0 && (
-              <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-600">
+              <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                 Save up to {annualDiscount}%
               </span>
             )}

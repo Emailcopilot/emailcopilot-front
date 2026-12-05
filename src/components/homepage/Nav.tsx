@@ -108,6 +108,8 @@ function Nav() {
           {/* Mobile Menu Button */}
           <button
             className="mobile-menu-btn block lg:hidden"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{ zIndex: 51 }}
           >

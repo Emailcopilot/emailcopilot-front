@@ -65,7 +65,7 @@ export const TESTIMONIALS = [
     name: "Karim Saber",
     role: "Founder, Achieve",
     avatar: "KS",
-    color: "#6366f1",
+    color: "#4f46e5",
   },
   {
     quote:
@@ -73,7 +73,7 @@ export const TESTIMONIALS = [
     name: "Laura Meijer",
     role: "Head of Sales, Bloom Agency",
     avatar: "LM",
-    color: "#0ea5e9",
+    color: "#0369a1",
   },
   {
     quote:
@@ -81,7 +81,7 @@ export const TESTIMONIALS = [
     name: "Tomas Varga",
     role: "CEO, ScaleStack",
     avatar: "TV",
-    color: "#22c55e",
+    color: "#15803d",
   },
   {
     quote:
@@ -89,7 +89,7 @@ export const TESTIMONIALS = [
     name: "Nina Hofmann",
     role: "Marketing Lead, Pureform",
     avatar: "NH",
-    color: "#f59e0b",
+    color: "#b45309",
   },
 ];
 
