@@ -38,7 +38,7 @@ const TRUST_ITEMS = [
 
 function HeroCopy() {
   return (
-    <div className="max-w-[560px] w-full mx-auto lg:mx-0 animate-[fadeUp_0.7s_ease_both] flex flex-col items-center lg:items-start text-center lg:text-left gap-3 sm:gap-5">
+    <div className="max-w-[560px] w-full mx-auto lg:mx-0 animate-[heroRise_0.7s_ease_both] flex flex-col items-center lg:items-start text-center lg:text-left gap-3 sm:gap-5">
       {/* Badge — matches page.tsx `.pill` style */}
       <div
         className="

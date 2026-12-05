@@ -122,39 +122,65 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
         ? scrollContainerRef.current
         : window;
 
-    const charElements = el.querySelectorAll(".word");
+    let anim: gsap.core.Tween | null = null;
 
-    const anim = gsap.fromTo(
-      charElements,
-      {
-        willChange: "opacity, transform",
-        opacity: 0,
-        x: -30,
-        yPercent: 0,
-        scaleY: 1,
-        scaleX: 1,
-        transformOrigin: "0% 50%",
-      },
-      {
-        duration: animationDuration,
-        ease: ease,
-        opacity: 1,
-        x: 0,
-        yPercent: 0,
-        scaleY: 1,
-        scaleX: 1,
-        stagger: stagger,
-        scrollTrigger: {
-          trigger: el,
-          scroller,
-          start: scrollStart,
-          toggleActions: "play reset complete reset",
+    // Set up the animation only when the heading gets close to the viewport
+    // (instead of for every heading at page load) — keeps the first load light.
+    const setup = () => {
+      const charElements = el.querySelectorAll(".word");
+
+      anim = gsap.fromTo(
+        charElements,
+        {
+          willChange: "opacity, transform",
+          opacity: 0,
+          x: -30,
+          yPercent: 0,
+          scaleY: 1,
+          scaleX: 1,
+          transformOrigin: "0% 50%",
         },
-      },
-    );
+        {
+          duration: animationDuration,
+          ease: ease,
+          opacity: 1,
+          x: 0,
+          yPercent: 0,
+          scaleY: 1,
+          scaleX: 1,
+          stagger: stagger,
+          scrollTrigger: {
+            trigger: el,
+            scroller,
+            start: scrollStart,
+            toggleActions: "play reset complete reset",
+          },
+        },
+      );
+    };
+
+    // Custom scroll containers keep the old behaviour (set up right away).
+    if (scroller !== window || typeof IntersectionObserver === "undefined") {
+      setup();
+    }
+    const io =
+      scroller === window && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                io?.disconnect();
+                setup();
+              }
+            },
+            // start ~half a screen before the heading scrolls into view
+            { rootMargin: "0px 0px 50% 0px" },
+          )
+        : null;
+    io?.observe(el);
 
     return () => {
-      anim.kill();
+      io?.disconnect();
+      anim?.kill();
       ScrollTrigger.getAll().forEach((t) => {
         if (t.trigger === el) {
           t.kill();

@@ -45,6 +45,11 @@ export default function HeroSection() {
           from { opacity: 0; transform: translateY(24px); }
           to   { opacity: 1; transform: translateY(0); }
         }
+        /* Hero text: slide only, no fade, so it's visible right away (LCP). */
+        @keyframes heroRise {
+          from { transform: translateY(24px); }
+          to   { transform: translateY(0); }
+        }
         @keyframes floatA {
           0%, 100% { transform: translateY(0px) rotate(-1deg); }
           50%       { transform: translateY(-12px) rotate(-0.5deg); }
