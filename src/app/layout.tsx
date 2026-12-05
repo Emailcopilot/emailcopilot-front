@@ -16,6 +16,10 @@ export default function RootLayout({
   return (
     <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-up" signInForceRedirectUrl="/dashboard">
       <html lang="en" suppressHydrationWarning>
+        <head>
+          <link rel="preload" href="/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/fonts/dm-serif-display-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        </head>
         <body>
           {children}
           <ThemedToaster />
