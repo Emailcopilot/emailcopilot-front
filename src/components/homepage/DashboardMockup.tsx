@@ -230,14 +230,14 @@ export default function DashboardMockup() {
             <div>
               <div className="border-b border-gray-200 px-[18px] pb-4 pt-[18px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/EmailcopilotLogo.svg" alt="" className="h-6 w-auto" />
+                <img src="/EmailcopilotLogo.svg" alt="" width={155} height={24} className="h-6 w-auto" />
               </div>
               <div className="px-2.5 py-2">
                 {NAV_MAIN.map((item) => (
                   <NavItem key={item.label} {...item} />
                 ))}
                 <div className="mx-1 my-2 border-t border-gray-200" />
-                <div className="px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-gray-400">
+                <div className="px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-gray-500">
                   Setup
                 </div>
                 {NAV_SETUP.map((item) => (
@@ -292,8 +292,8 @@ export default function DashboardMockup() {
                   </div>
                   {change !== undefined ? (
                     <div className="mt-3.5 flex items-center gap-1 text-[10.5px]">
-                      <ArrowUp size={13} strokeWidth={2.5} className="text-emerald-500" />
-                      <b className="text-emerald-500">{change}%</b>
+                      <ArrowUp size={13} strokeWidth={2.5} className="text-emerald-700" />
+                      <b className="text-emerald-700">{change}%</b>
                       <span className="text-gray-500">vs Nov 10 – Nov 16</span>
                     </div>
                   ) : (
@@ -356,7 +356,7 @@ export default function DashboardMockup() {
                   >
                     <div className="flex-1">
                       <div className="font-semibold">{d.name}</div>
-                      <div className="text-[10.5px] text-gray-400">{d.city}</div>
+                      <div className="text-[10.5px] text-gray-500">{d.city}</div>
                     </div>
                     <StatusPill status={d.status} />
                   </div>

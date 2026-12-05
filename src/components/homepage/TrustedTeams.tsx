@@ -4,14 +4,14 @@ import ScrollFloat from './ScrollFloat'
 import LogoLoop from './LogoLoop'
 
 const TEAM_LOGOS = [
-  { src: "/logos/Vector.svg", alt: "Stripe" },
-  { src: "/logos/Group.svg", alt: "Shopify" },
-  { src: "/logos/Greenteam logo 1.svg", alt: "Airbnb" },
-  { src: "/logos/LOGO.svg", alt: "Netflix" },
-  { src: "/logos/Vector2.svg", alt: "Spotify" },
-  { src: "/logos/Sharkys 1.svg", alt: "Spotify" },
-  { src: "/logos/Layer_1.svg", alt: "Spotify" },
-  { src: "/logos/Vector3.svg", alt: "Spotify" },
+  { src: "/logos/Vector.svg", width: 110, height: 26, alt: "Stripe" },
+  { src: "/logos/Group.svg", width: 120, height: 34, alt: "Shopify" },
+  { src: "/logos/Greenteam logo 1.svg", width: 96, height: 40, alt: "Airbnb" },
+  { src: "/logos/LOGO.svg", width: 120, height: 27, alt: "Netflix" },
+  { src: "/logos/Vector2.svg", width: 120, height: 24, alt: "Spotify" },
+  { src: "/logos/Sharkys 1.svg", width: 100, height: 70, alt: "Spotify" },
+  { src: "/logos/Layer_1.svg", width: 150, height: 51, alt: "Spotify" },
+  { src: "/logos/Vector3.svg", width: 150, height: 32, alt: "Spotify" },
 ];
 
 function TrustedTeams() {
@@ -39,7 +39,9 @@ function TrustedTeams() {
                   <img
                     src={logo.src}
                     alt={logo.alt}
-                    className="h-6 grayscale opacity-80"
+                    width={logo.width}
+                    height={logo.height}
+                    className="h-6 w-auto grayscale opacity-80"
                   />
                 );
               }}
