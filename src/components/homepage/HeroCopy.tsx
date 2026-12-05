@@ -76,7 +76,7 @@ function HeroCopy() {
       <span className="block mb-4 sm:mb-6">
         <Image
           src="/you-welcome.svg"
-          alt="Welcome sparkle"
+          alt="You're welcome"
           width={250}
           height={60}
           className="w-[180px] sm:w-[250px] h-auto"

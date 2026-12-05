@@ -4,14 +4,14 @@ import ScrollFloat from './ScrollFloat'
 import LogoLoop from './LogoLoop'
 
 const TEAM_LOGOS = [
-  { src: "/logos/Vector.svg", width: 110, height: 26, alt: "Stripe" },
-  { src: "/logos/Group.svg", width: 120, height: 34, alt: "Shopify" },
-  { src: "/logos/Greenteam logo 1.svg", width: 96, height: 40, alt: "Airbnb" },
-  { src: "/logos/LOGO.svg", width: 120, height: 27, alt: "Netflix" },
-  { src: "/logos/Vector2.svg", width: 120, height: 24, alt: "Spotify" },
-  { src: "/logos/Sharkys 1.svg", width: 100, height: 70, alt: "Spotify" },
-  { src: "/logos/Layer_1.svg", width: 150, height: 51, alt: "Spotify" },
-  { src: "/logos/Vector3.svg", width: 150, height: 32, alt: "Spotify" },
+  { src: "/logos/Vector.svg", width: 110, height: 26, alt: "Achieve Digital Agency" },
+  { src: "/logos/Group.svg", width: 120, height: 34, alt: "PlanLes" },
+  { src: "/logos/Greenteam logo 1.svg", width: 96, height: 40, alt: "Green Team Duurzame Renovaties" },
+  { src: "/logos/LOGO.svg", width: 120, height: 27, alt: "Buru Construction" },
+  { src: "/logos/Vector2.svg", width: 120, height: 24, alt: "Algemene Horeca Reparatie Service" },
+  { src: "/logos/Sharkys 1.svg", width: 100, height: 70, alt: "Sharkys Gym" },
+  { src: "/logos/Layer_1.svg", width: 150, height: 51, alt: "Sushi Today" },
+  { src: "/logos/Vector3.svg", width: 150, height: 32, alt: "Digital Crossover" },
 ];
 
 function TrustedTeams() {

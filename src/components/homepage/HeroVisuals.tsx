@@ -46,7 +46,7 @@ function HeroVisuals() {
             src="/inbox.webp"
             srcSet="/inbox-480.webp 480w, /inbox.webp 880w"
             sizes="(min-width: 1024px) 426px, 70vw"
-            alt="EmailCopilot Inbox"
+            alt="Emailcopilot inbox with replies from leads"
             width={880}
             height={587}
             decoding="async"
@@ -66,7 +66,7 @@ function HeroVisuals() {
               src="/replies-to-inbox.webp"
               srcSet="/replies-to-inbox-200.webp 200w, /replies-to-inbox.webp 320w"
               sizes="(min-width: 640px) 148px, 114px"
-              alt="Replies to inbox"
+              alt="Replies go straight to your inbox"
               width={320}
               height={169}
               decoding="async"

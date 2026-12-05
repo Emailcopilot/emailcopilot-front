@@ -33,7 +33,7 @@ export default function MobileMenu() {
         <Link href="/dashboard" aria-label="Overview">
           <Image
             src="/EmailcopilotLogo.svg"
-            alt="Emailcopilot"
+            alt="Emailcopilot.io"
             width={146}
             height={28}
             loading="eager"
@@ -41,7 +41,7 @@ export default function MobileMenu() {
           />
           <Image
             src="/EmailcopilotLogo-dark.svg"
-            alt="Emailcopilot"
+            alt="Emailcopilot.io"
             width={146}
             height={28}
             loading="eager"

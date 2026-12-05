@@ -40,12 +40,12 @@ const PROVIDER_META: Record<
 > = {
   gmail: {
     label: "Gmail",
-    icon: <Image src={gmailIcon} width={20} height={20} alt="gmail logo" />,
+    icon: <Image src={gmailIcon} width={20} height={20} alt="Gmail" />,
     iconClass: "bg-red-50 text-red-500",
   },
   outlook: {
     label: "Outlook",
-    icon: <Image src={outlookIcon} width={20} height={20} alt="outlook logo" />,
+    icon: <Image src={outlookIcon} width={20} height={20} alt="Outlook" />,
     iconClass: "bg-blue-50 text-blue-600",
   },
   smtp: {
