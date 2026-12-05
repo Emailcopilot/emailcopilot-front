@@ -10,8 +10,13 @@ export default clerkMiddleware(async (auth, req) => {
 });
 
 export const config = {
+  // Only run Clerk where auth is needed. The public marketing pages (/, /privacy,
+  // /terms, /disclaimer) skip the middleware, so first-time visitors don't get a
+  // Clerk handshake redirect before the homepage loads (big LCP win).
   matcher: [
-    "/((?!_next|[^?]*\\.(?:css|js|png|jpg|jpeg|svg|ico)).*)",
+    "/dashboard(.*)",
+    "/sign-in(.*)",
+    "/sign-up(.*)",
     "/(api|trpc)(.*)",
   ],
 };
