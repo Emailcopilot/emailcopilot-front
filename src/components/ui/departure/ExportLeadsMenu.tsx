@@ -31,6 +31,73 @@ function quickRange(kind: "7d" | "month" | "all"): { from: string; to: string } 
   return { from: isoDay(start), to: isoDay(today) };
 }
 
+/** Intl locale for showing dates: English uses day/month/year too (en-GB). */
+function dateLocale(locale: string): string {
+  return locale === "en" ? "en-GB" : locale;
+}
+
+/** "dd/mm/yyyy"-style placeholder in the order the locale writes dates. */
+function datePattern(locale: string): string {
+  const parts = new Intl.DateTimeFormat(dateLocale(locale), {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).formatToParts(new Date(2000, 0, 31));
+  const names: Record<string, string> = { day: "dd", month: "mm", year: "yyyy" };
+  return parts.map((p) => names[p.type] ?? p.value).join("");
+}
+
+/**
+ * Date field that shows the value in the app language's format (dd/mm/yyyy
+ * etc.). The browser's own date input follows the browser/OS language instead,
+ * so it is kept invisible on top and only used to open the native picker.
+ */
+function DateField({
+  value,
+  onChange,
+  min,
+  max,
+  locale,
+  className,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  min?: string;
+  max?: string;
+  locale: string;
+  className: string;
+}) {
+  const shown = value
+    ? new Intl.DateTimeFormat(dateLocale(locale), {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }).format(new Date(`${value}T00:00:00`))
+    : "";
+  return (
+    <div className={`relative mt-1 ${className}`}>
+      <span className={shown ? "text-fg" : "text-fg-subtle"}>
+        {shown || datePattern(locale)}
+      </span>
+      <input
+        type="date"
+        value={value}
+        min={min}
+        max={max}
+        onChange={(e) => onChange(e.target.value)}
+        onClick={(e) => {
+          try {
+            e.currentTarget.showPicker?.();
+          } catch {
+            /* older browsers: the input still opens on its own */
+          }
+        }}
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+      />
+    </div>
+  );
+}
+
 /** Reads the error message out of a blob error response, if there is one. */
 async function errorMessage(error: unknown): Promise<string | null> {
   if (!isAxiosError(error)) return null;
@@ -50,7 +117,7 @@ async function errorMessage(error: unknown): Promise<string | null> {
  * CSV or PDF, then download GET /leads/export.
  */
 export default function ExportLeadsMenu() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -158,22 +225,22 @@ export default function ExportLeadsMenu() {
           <div className="mt-3 grid grid-cols-2 gap-2">
             <label className="text-xs text-fg-muted">
               {t("From")}
-              <input
-                type="date"
+              <DateField
                 value={from}
                 max={to || undefined}
-                onChange={(e) => setFrom(e.target.value)}
-                className={`mt-1 ${inputClass}`}
+                onChange={setFrom}
+                locale={locale}
+                className={inputClass}
               />
             </label>
             <label className="text-xs text-fg-muted">
               {t("To")}
-              <input
-                type="date"
+              <DateField
                 value={to}
                 min={from || undefined}
-                onChange={(e) => setTo(e.target.value)}
-                className={`mt-1 ${inputClass}`}
+                onChange={setTo}
+                locale={locale}
+                className={inputClass}
               />
             </label>
           </div>
