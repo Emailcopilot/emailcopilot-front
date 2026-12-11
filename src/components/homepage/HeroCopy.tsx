@@ -1,7 +1,7 @@
 import { ArrowRight, Check, CheckCircle, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import HowItWorksButton from "./HowItWorksButton";
+import TrialLink from "./TrialLink";
 
 const TRUST_ITEMS = [
   {
@@ -50,7 +50,7 @@ function HeroCopy() {
       "
       >
         <span className="w-1.5 h-1.5 rounded-full  bg-primary shadow-[0_0_6px_#22c55e] animate-[pulse_2s_ease-in-out_infinite]" />
-        Starting from €19/month
+        1 month free · no credit card needed
       </div>
 
       {/* Headline */}
@@ -92,14 +92,13 @@ function HeroCopy() {
 
       {/* CTA buttons — mirrors page.tsx btn-cta / btn-outline */}
       <div className="flex items-center gap-3 sm:gap-3.5 flex-wrap mb-6 sm:mb-9 justify-center lg:justify-start">
-        <Link
-          href="#pricing"
+        <TrialLink
           className="btn-main btn-cta"
           style={{ padding: "9px 20px", fontSize: "0.85rem" }}
         >
-          Start Flying
+          Start free trial
           <ArrowRight size={16} />
-        </Link>
+        </TrialLink>
         <HowItWorksButton
           className="btn-main btn-outline"
           style={{ padding: "9px 20px", fontSize: "0.85rem" }}

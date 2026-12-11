@@ -56,7 +56,11 @@ export async function getPublicPlans(): Promise<PublicPlan[]> {
     const data: unknown = await response.json();
     if (!Array.isArray(data)) return FALLBACK_PLANS;
 
-    const plans = data.filter(isPublicPlan);
+    // The free trial (planId "trial", €0) is offered separately, not as a
+    // price card — keep it out of the "Start as low as" price too.
+    const plans = data
+      .filter(isPublicPlan)
+      .filter((plan) => plan.id !== "trial");
     return plans.length > 0 ? plans : FALLBACK_PLANS;
   } catch {
     return FALLBACK_PLANS;

@@ -105,7 +105,10 @@ export function emailQuota(
 export function currentPlanId(
   limits: LimitsResponse | null | undefined,
 ): PlanId | null {
-  return limits && limits.hasActivePlan ? limits.planId : null;
+  // The free trial is not a paid tier: every paid plan is an upgrade from it.
+  return limits && limits.hasActivePlan && limits.planId !== "trial"
+    ? limits.planId
+    : null;
 }
 
 /** Plans above the current one, cheapest first. */

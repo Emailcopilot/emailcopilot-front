@@ -1,4 +1,4 @@
-export type PlanId = "starter" | "growth" | "scale";
+export type PlanId = "starter" | "growth" | "scale" | "trial";
 
 export type PlanLimits = {
   emailsPerMonth: number;

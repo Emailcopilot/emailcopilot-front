@@ -28,7 +28,8 @@ export interface Plan {
 export interface Subscription {
     id: number;
     userId: number;
-    planId: PlanId;
+    // "trial" is the one-time free trial (POST /billing/trial), not a paid plan.
+    planId: PlanId | "trial";
     status: "active" | "canceled" | "past_due" | "trialing" | "pending" | "suspended";
     billingInterval?: string | null;
     mollieCustomerId: string | null;
@@ -73,7 +74,12 @@ export function useBilling() {
 
     const plansQuery = useQuery<Plan[]>({
         queryKey: billingKeys.plans(),
-        queryFn: () => billingApi.getPlans().then((r) => r.data),
+        // GET /billing/plans also lists the free trial (€0); it has its own
+        // start flow, so it is not a selectable plan here.
+        queryFn: () =>
+            billingApi
+                .getPlans()
+                .then((r) => (r.data as Plan[]).filter((p) => (p.id as string) !== "trial")),
         staleTime: 5 * 60 * 1000, // plans rarely change — cache for 5 min
     });
 
@@ -137,6 +143,16 @@ export function useBilling() {
         },
     });
 
+    // One-time free trial: no card, no checkout. Re-read subscription and
+    // limits so the dashboard unlocks straight away.
+    const startTrialMutation = useMutation({
+        mutationFn: () => billingApi.startTrial().then((r) => r.data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: billingKeys.subscription() });
+            queryClient.invalidateQueries({ queryKey: billingKeys.limits() });
+        },
+    });
+
     // Mollie owns the card details, so updating one means bouncing through their
     // hosted flow when a checkout URL comes back; otherwise just re-read the subscription.
     const updatePaymentMethodMutation = useMutation({
@@ -174,6 +190,20 @@ export function useBilling() {
     const attemptedPlan = isInactiveAttempt
         ? plans.find((plan) => plan.id === subscription?.planId) ?? null
         : null;
+
+    // Free trial. The backend keeps one subscription row per user, so a row
+    // with planId "trial" (trialing, or canceled once expired) means the
+    // one-time trial is used up.
+    const isTrial = hasActivePlan && limits?.planId === "trial";
+    const trialUsed = subscription?.planId === "trial";
+    const canStartTrial =
+        !hasActivePlan && !trialUsed && subscription?.status !== "pending";
+    const trialEndsAt = isTrial
+        ? (limits?.hasActivePlan ? limits.periodEnd : null) ??
+          subscription?.currentPeriodEnd ??
+          null
+        : null;
+    const trialDaysLeft = trialEndsAt ? daysUntil(trialEndsAt) : null;
 
     // Unified loading — true until all four queries have settled at least once
     const loading =
@@ -221,6 +251,7 @@ export function useBilling() {
         subscribe: (planId: PlanId, interval: "month" | "year") =>
             subscribeMutation.mutateAsync({ planId, interval }),
         cancel: () => cancelMutation.mutateAsync(),
+        startTrial: () => startTrialMutation.mutateAsync(),
         updatePaymentMethod: () => updatePaymentMethodMutation.mutateAsync(),
 
         // Explicit refresh for e.g. post-Mollie redirect return pages
@@ -236,9 +267,15 @@ export function useBilling() {
         // Mutation loading states — useful for disabling buttons
         isSubscribing: subscribeMutation.isPending,
         isCanceling: cancelMutation.isPending,
+        isStartingTrial: startTrialMutation.isPending,
         isUpdatingPaymentMethod: updatePaymentMethodMutation.isPending,
 
         // ── Helpers ───────────────────────────────────────────────────────────────
+        isTrial,
+        trialUsed,
+        canStartTrial,
+        trialEndsAt,
+        trialDaysLeft,
         isActive: subscription?.status === "active",
         isPending: subscription?.status === "pending",
         // A subscription counts as "has subscription" while it is active,
@@ -254,4 +291,11 @@ export function useBilling() {
                 cents / 100
             ),
     };
+}
+
+/** Whole days left until `iso` (rounded up, never negative). */
+export function daysUntil(iso: string, now: number = Date.now()): number {
+    const end = new Date(iso).getTime();
+    if (Number.isNaN(end)) return 0;
+    return Math.max(0, Math.ceil((end - now) / 86_400_000));
 }

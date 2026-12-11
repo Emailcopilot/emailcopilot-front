@@ -35,3 +35,11 @@ export function billingRedirectFromSearchParams(
 
   return `/dashboard/billing?plan=${encodeURIComponent(intent.plan)}&interval=${intent.interval}`;
 }
+
+/** Free-trial links: Billing starts the trial when it sees `?trial=1`. */
+export const TRIAL_BILLING_PATH = "/dashboard/billing?trial=1";
+export const TRIAL_SIGN_UP_PATH = "/sign-up?trial=1";
+
+export function isTrialIntent(trialParam: SearchParamValue) {
+  return firstValue(trialParam)?.trim() === "1";
+}

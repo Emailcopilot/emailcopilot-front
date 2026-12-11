@@ -8,6 +8,7 @@ import {
   ChartSpline,
   CircleCheck,
   Clock,
+  Gift,
   Mail,
   Plane,
   Rocket,
@@ -16,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import ScrollFloat from "./ScrollFloat";
+import TrialLink from "./TrialLink";
 import { BILLING_SUPPORT_EMAIL } from "@/lib/billingFaq";
 import { maxAnnualDiscountPercent } from "@/lib/helpers";
 import type { PublicPlan } from "@/lib/publicPlans";
@@ -343,6 +345,25 @@ function Pricing({ plans }: PricingProps) {
             )}
           </button>
         </div>
+      </div>
+
+      {/* Free trial */}
+      <div className="mb-8 flex flex-col items-center gap-4 rounded-2xl border border-indigo-100 bg-indigo-50/60 px-6 py-5 text-center md:flex-row md:text-left">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
+          <Gift size={20} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-bold text-gray-900">
+            Not ready to pay yet? Try it free for 1 month.
+          </p>
+          <p className="mt-1 text-sm text-gray-500">
+            1,200 emails, 3 Copilots and 3 email accounts. No credit card
+            needed, and nothing is charged when the month ends.
+          </p>
+        </div>
+        <TrialLink className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700">
+          Start free trial <span aria-hidden>→</span>
+        </TrialLink>
       </div>
 
       {/* Plan cards */}

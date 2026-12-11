@@ -1,6 +1,6 @@
-import Link from "next/link";
 import React from "react";
 import ScrollFloat from "./ScrollFloat";
+import TrialLink from "./TrialLink";
 
 function Cta() {
   return (
@@ -32,12 +32,10 @@ function Cta() {
           meetings.
         </p>
 
-        <Link
-          href="#pricing"
-          className="inline-flex items-center rounded-xl bg-[#fafafa] px-8 py-3.5 font-bold text-primary shadow-[0_4px_24px_rgba(255,255,255,0.1)] transition hover:scale-[1.02]"
-        >
-          Hire your own copilot now →
-        </Link>
+        <TrialLink className="inline-flex items-center rounded-xl bg-[#fafafa] px-8 py-3.5 font-bold text-primary shadow-[0_4px_24px_rgba(255,255,255,0.1)] transition hover:scale-[1.02]">
+          Hire your own copilot free for a month →
+        </TrialLink>
+        <p className="mt-4 text-sm text-white/80">No credit card needed.</p>
       </div>
     </section>
   );

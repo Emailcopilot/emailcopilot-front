@@ -27,6 +27,8 @@ export const handlePlanNameChange = (planName: string): string => {
       return "Business Class";
     case "scale":
       return "First Class";
+    case "trial":
+      return "Free trial";
     default:
       return "Unknown Plan";
   }

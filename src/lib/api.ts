@@ -150,6 +150,8 @@ export const billingApi = {
   subscribe: (planId: string, interval: "month" | "year") =>
     api.post("/billing/subscribe", { planId, interval }),
   cancel: () => api.post("/billing/cancel"),
+  // One-time free trial (1 month, no card). 403 when it was already used.
+  startTrial: () => api.post("/billing/trial"),
   updatePaymentMethod: (data: Record<string, unknown>) =>
     api.put("/billing/payment-method", data),
 };

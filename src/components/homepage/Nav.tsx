@@ -5,6 +5,7 @@ import HowItWorksButton from "./HowItWorksButton";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/dist/client/link";
 import Logo from "./Logo";
+import TrialLink from "./TrialLink";
 import { Menu, X } from "lucide-react";
 
 const sectionLinks = [
@@ -139,13 +140,12 @@ function Nav() {
                     Sign Up
                   </button>
                 </SignUpButton>
-                <Link
-                  href="/#pricing"
+                <TrialLink
                   className="btn-main btn-cta "
                   style={{ padding: "9px 20px", fontSize: "0.85rem" }}
                 >
-                  Get started →
-                </Link>
+                  Start free trial →
+                </TrialLink>
               </div>
             </Show>
             <Show when="signed-in">
@@ -251,8 +251,7 @@ function Nav() {
                     Sign Up
                   </button>
                 </SignUpButton>
-                <Link
-                  href="/#pricing"
+                <TrialLink
                   onClick={() => setMobileMenuOpen(false)}
                   className="btn-main btn-cta"
                   style={{
@@ -262,8 +261,8 @@ function Nav() {
                     fontSize: "0.85rem",
                   }}
                 >
-                  Get started →
-                </Link>
+                  Start free trial →
+                </TrialLink>
               </Show>
               <Show when="signed-in">
                 <UserButton />

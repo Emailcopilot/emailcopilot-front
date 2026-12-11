@@ -1,5 +1,9 @@
 import Logo from "@/components/homepage/Logo";
-import { billingRedirectFromSearchParams } from "@/lib/billingIntent";
+import {
+  billingRedirectFromSearchParams,
+  isTrialIntent,
+  TRIAL_BILLING_PATH,
+} from "@/lib/billingIntent";
 import { SignUp } from "@clerk/nextjs";
 
 interface SignUpPageProps {
@@ -8,9 +12,10 @@ interface SignUpPageProps {
 
 export default async function SignUpPage({ searchParams }: SignUpPageProps) {
   const params = await searchParams;
-  const redirectUrl =
-    billingRedirectFromSearchParams(params.plan, params.interval) ??
-    "/dashboard/billing?required=plan";
+  const redirectUrl = isTrialIntent(params.trial)
+    ? TRIAL_BILLING_PATH
+    : (billingRedirectFromSearchParams(params.plan, params.interval) ??
+      "/dashboard/billing?required=plan");
 
   return (
     <div

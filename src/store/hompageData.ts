@@ -121,7 +121,7 @@ export const FAQS = [
 
   {
     q: "Is there a free test flight?",
-    a: "Yes. We figured asking people to trust an AI copilot without a test flight would be slightly insane. You can explore the dashboard for free before spending a single euro. Paid plans start at €19/month.",
+    a: "Yes. We figured asking people to trust an AI copilot without a test flight would be slightly insane. Your first month is free: 1,200 emails, 3 Copilots and 3 email accounts, no credit card needed. When the month ends your copilots simply pause and nothing is charged. Paid plans start at €19/month.",
   },
 ];
 

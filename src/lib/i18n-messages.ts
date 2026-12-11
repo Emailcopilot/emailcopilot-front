@@ -8,6 +8,28 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // Free trial (POST /billing/trial)
+  "Try Emailcopilot free for 1 month": "Probeer Emailcopilot 1 maand gratis",
+  "1,200 emails per month": "1.200 e-mails per maand",
+  "3 Copilots": "3 Copilots",
+  "No credit card needed": "Geen creditcard nodig",
+  "After the month your Copilots pause. Nothing is charged automatically.": "Na de maand pauzeren je Copilots. Er wordt niets automatisch afgeschreven.",
+  "Starting trial...": "Proefperiode starten...",
+  "Start free trial": "Start gratis proefperiode",
+  "Free trial": "Gratis proefperiode",
+  "1 day left": "Nog 1 dag",
+  "{days} days left": "Nog {days} dagen",
+  "ends on {date}": "eindigt op {date}",
+  "{count} Copilots": "{count} Copilots",
+  "{count} email accounts": "{count} e-mailaccounts",
+  "When the trial ends your Copilots pause and nothing is charged. Choose a plan to keep sending.": "Als de proefperiode afloopt, pauzeren je Copilots en wordt er niets afgeschreven. Kies een abonnement om te blijven versturen.",
+  "Choose a plan": "Kies een abonnement",
+  "Free trial: last day (until {date}). Your Copilots pause when it ends.": "Gratis proefperiode: laatste dag (tot {date}). Daarna pauzeren je Copilots.",
+  "Free trial: {days} days left (until {date}). Your Copilots pause when it ends.": "Gratis proefperiode: nog {days} dagen (tot {date}). Daarna pauzeren je Copilots.",
+  "Your free trial has started. Enjoy your month!": "Je gratis proefperiode is gestart. Veel plezier!",
+  "You have already used your free trial. Choose a plan below.": "Je hebt je gratis proefperiode al gebruikt. Kies hieronder een abonnement.",
+  "Could not start the free trial. Try again.": "De gratis proefperiode kon niet starten. Probeer het opnieuw.",
+  "Your free trial has ended and your Copilots are paused. Choose a plan below to start sending again.": "Je gratis proefperiode is afgelopen en je Copilots staan op pauze. Kies hieronder een abonnement om weer te versturen.",
   "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
     "Versturen werkt, maar reacties worden niet geteld. Klik op Verifiëren, of koppel het account opnieuw als dat niet helpt.",
   "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
@@ -1158,6 +1180,28 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // Free trial (POST /billing/trial)
+  "Try Emailcopilot free for 1 month": "Teste Emailcopilot 1 Monat kostenlos",
+  "1,200 emails per month": "1.200 E-Mails pro Monat",
+  "3 Copilots": "3 Copilots",
+  "No credit card needed": "Keine Kreditkarte nötig",
+  "After the month your Copilots pause. Nothing is charged automatically.": "Nach dem Monat pausieren deine Copilots. Es wird nichts automatisch abgebucht.",
+  "Starting trial...": "Testphase wird gestartet...",
+  "Start free trial": "Kostenlose Testphase starten",
+  "Free trial": "Kostenlose Testphase",
+  "1 day left": "Noch 1 Tag",
+  "{days} days left": "Noch {days} Tage",
+  "ends on {date}": "endet am {date}",
+  "{count} Copilots": "{count} Copilots",
+  "{count} email accounts": "{count} E-Mail-Konten",
+  "When the trial ends your Copilots pause and nothing is charged. Choose a plan to keep sending.": "Wenn die Testphase endet, pausieren deine Copilots und es wird nichts abgebucht. Wähle einen Plan, um weiter zu versenden.",
+  "Choose a plan": "Plan wählen",
+  "Free trial: last day (until {date}). Your Copilots pause when it ends.": "Kostenlose Testphase: letzter Tag (bis {date}). Danach pausieren deine Copilots.",
+  "Free trial: {days} days left (until {date}). Your Copilots pause when it ends.": "Kostenlose Testphase: noch {days} Tage (bis {date}). Danach pausieren deine Copilots.",
+  "Your free trial has started. Enjoy your month!": "Deine kostenlose Testphase hat begonnen. Viel Erfolg!",
+  "You have already used your free trial. Choose a plan below.": "Du hast deine kostenlose Testphase bereits genutzt. Wähle unten einen Plan.",
+  "Could not start the free trial. Try again.": "Die kostenlose Testphase konnte nicht gestartet werden. Versuche es erneut.",
+  "Your free trial has ended and your Copilots are paused. Choose a plan below to start sending again.": "Deine kostenlose Testphase ist abgelaufen und deine Copilots sind pausiert. Wähle unten einen Plan, um wieder zu versenden.",
   "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
     "Versand funktioniert, aber Antworten werden nicht gezählt. Klicke auf Verifizieren oder verbinde das Konto neu, falls das nicht hilft.",
   "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
@@ -2322,6 +2366,28 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // Free trial (POST /billing/trial)
+  "Try Emailcopilot free for 1 month": "Essayez Emailcopilot gratuitement pendant 1 mois",
+  "1,200 emails per month": "1 200 e-mails par mois",
+  "3 Copilots": "3 Copilots",
+  "No credit card needed": "Aucune carte bancaire requise",
+  "After the month your Copilots pause. Nothing is charged automatically.": "Après le mois, vos Copilots se mettent en pause. Rien n'est prélevé automatiquement.",
+  "Starting trial...": "Démarrage de l'essai...",
+  "Start free trial": "Démarrer l'essai gratuit",
+  "Free trial": "Essai gratuit",
+  "1 day left": "1 jour restant",
+  "{days} days left": "{days} jours restants",
+  "ends on {date}": "se termine le {date}",
+  "{count} Copilots": "{count} Copilots",
+  "{count} email accounts": "{count} comptes e-mail",
+  "When the trial ends your Copilots pause and nothing is charged. Choose a plan to keep sending.": "À la fin de l'essai, vos Copilots se mettent en pause et rien n'est prélevé. Choisissez une offre pour continuer à envoyer.",
+  "Choose a plan": "Choisir une offre",
+  "Free trial: last day (until {date}). Your Copilots pause when it ends.": "Essai gratuit : dernier jour (jusqu'au {date}). Vos Copilots se mettent ensuite en pause.",
+  "Free trial: {days} days left (until {date}). Your Copilots pause when it ends.": "Essai gratuit : {days} jours restants (jusqu'au {date}). Vos Copilots se mettent ensuite en pause.",
+  "Your free trial has started. Enjoy your month!": "Votre essai gratuit a commencé. Bon mois !",
+  "You have already used your free trial. Choose a plan below.": "Vous avez déjà utilisé votre essai gratuit. Choisissez une offre ci-dessous.",
+  "Could not start the free trial. Try again.": "Impossible de démarrer l'essai gratuit. Réessayez.",
+  "Your free trial has ended and your Copilots are paused. Choose a plan below to start sending again.": "Votre essai gratuit est terminé et vos Copilots sont en pause. Choisissez une offre ci-dessous pour reprendre les envois.",
   "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
     "L'envoi fonctionne, mais les réponses ne sont pas comptées. Cliquez sur Vérifier, ou reconnectez le compte si cela ne suffit pas.",
   "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":
@@ -3482,6 +3548,28 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // Free trial (POST /billing/trial)
+  "Try Emailcopilot free for 1 month": "Prueba Emailcopilot gratis durante 1 mes",
+  "1,200 emails per month": "1.200 correos al mes",
+  "3 Copilots": "3 Copilots",
+  "No credit card needed": "Sin tarjeta de crédito",
+  "After the month your Copilots pause. Nothing is charged automatically.": "Después del mes tus Copilots se pausan. No se cobra nada automáticamente.",
+  "Starting trial...": "Iniciando prueba...",
+  "Start free trial": "Empezar prueba gratis",
+  "Free trial": "Prueba gratis",
+  "1 day left": "Queda 1 día",
+  "{days} days left": "Quedan {days} días",
+  "ends on {date}": "termina el {date}",
+  "{count} Copilots": "{count} Copilots",
+  "{count} email accounts": "{count} cuentas de correo",
+  "When the trial ends your Copilots pause and nothing is charged. Choose a plan to keep sending.": "Cuando termine la prueba, tus Copilots se pausan y no se cobra nada. Elige un plan para seguir enviando.",
+  "Choose a plan": "Elegir un plan",
+  "Free trial: last day (until {date}). Your Copilots pause when it ends.": "Prueba gratis: último día (hasta el {date}). Después tus Copilots se pausan.",
+  "Free trial: {days} days left (until {date}). Your Copilots pause when it ends.": "Prueba gratis: quedan {days} días (hasta el {date}). Después tus Copilots se pausan.",
+  "Your free trial has started. Enjoy your month!": "Tu prueba gratis ha empezado. ¡Disfruta tu mes!",
+  "You have already used your free trial. Choose a plan below.": "Ya has usado tu prueba gratis. Elige un plan abajo.",
+  "Could not start the free trial. Try again.": "No se pudo iniciar la prueba gratis. Inténtalo de nuevo.",
+  "Your free trial has ended and your Copilots are paused. Choose a plan below to start sending again.": "Tu prueba gratis ha terminado y tus Copilots están en pausa. Elige un plan abajo para volver a enviar.",
   "Sending works, but replies aren't counted. Click Verify, or reconnect the account if that doesn't help.":
     "El envío funciona, pero las respuestas no se cuentan. Haz clic en Verificar o vuelve a conectar la cuenta si no basta.",
   "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.":

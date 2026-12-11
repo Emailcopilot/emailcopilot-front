@@ -1,5 +1,9 @@
 import Logo from "@/components/homepage/Logo";
-import { billingRedirectFromSearchParams } from "@/lib/billingIntent";
+import {
+  billingRedirectFromSearchParams,
+  isTrialIntent,
+  TRIAL_BILLING_PATH,
+} from "@/lib/billingIntent";
 import { SignIn } from "@clerk/nextjs";
 
 interface SignInPageProps {
@@ -8,9 +12,10 @@ interface SignInPageProps {
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const params = await searchParams;
-  const redirectUrl =
-    billingRedirectFromSearchParams(params.plan, params.interval) ??
-    "/dashboard";
+  const redirectUrl = isTrialIntent(params.trial)
+    ? TRIAL_BILLING_PATH
+    : (billingRedirectFromSearchParams(params.plan, params.interval) ??
+      "/dashboard");
 
   return (
     <div
