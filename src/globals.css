@@ -679,3 +679,23 @@ tr {
 .editor p {
   margin-bottom: 16px;
 }
+
+/* December snowfall on the homepage (components/homepage/Snowfall.tsx) */
+.snowflake {
+  position: absolute;
+  top: -24px;
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift, 0px), 105vh, 0)
+      rotate(var(--snow-spin, 180deg));
+  }
+}

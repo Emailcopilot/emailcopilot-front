@@ -7,6 +7,7 @@ import Testimonials from "@/components/homepage/Testimonials";
 import TrustedTeams from "@/components/homepage/TrustedTeams";
 import WhatIsCopilot from "@/components/homepage/WhatIsCopilot";
 import RibbonsLazy from "@/components/homepage/RibbonsLazy";
+import Snowfall from "@/components/homepage/Snowfall";
 import { getPublicPlans } from "@/lib/publicPlans";
 
 export default async function HomePage() {
@@ -23,6 +24,7 @@ export default async function HomePage() {
       className="flex flex-col gap-0 items-center relative"
     >
       <RibbonsLazy />
+      <Snowfall />
 
       {/* ── Hero ── */}
       <HeroSection />
