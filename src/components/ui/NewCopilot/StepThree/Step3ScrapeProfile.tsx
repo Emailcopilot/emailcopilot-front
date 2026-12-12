@@ -21,6 +21,7 @@ import type { TargetAudienceLocation } from "@/store/copilotStore";
 import { useWizardTargetAudiences } from "@/lib/useWizardOptions";
 import { targetAudiencesApi } from "@/lib/api";
 import { toast } from "sonner";
+import { SINGLE_LOCATION_ONLY, limitLocations } from "@/lib/locationLimit";
 import { useI18n } from "@/lib/i18n";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 
@@ -371,7 +372,11 @@ function CountryCard({
                 icon={<MapIcon size={15} />}
                 options={cityOptions}
                 selected={location.cities}
-                onAdd={(value) => onCitiesChange([...location.cities!, value])}
+                onAdd={(value) =>
+                  onCitiesChange(
+                    SINGLE_LOCATION_ONLY ? [value] : [...location.cities!, value],
+                  )
+                }
                 onRemove={(value) =>
                   onCitiesChange(location.cities!.filter((c) => c !== value))
                 }
@@ -421,7 +426,7 @@ export default function Step3ScrapeProfile() {
   const name = profile?.name ?? "";
   const industries = profile?.industries ?? [];
   const locations = profile?.locations?.length
-    ? profile.locations
+    ? limitLocations(profile.locations)
     : [EMPTY_LOCATION];
   const [loading, setLoading] = useState(false);
   const { t } = useI18n();
@@ -492,7 +497,7 @@ export default function Step3ScrapeProfile() {
             ? [selected.name]
             : [],
         locations: fromLocations.length
-          ? fromLocations
+          ? limitLocations(fromLocations)
           : legacy.length
             ? legacy
             : [EMPTY_LOCATION],
@@ -702,7 +707,9 @@ export default function Step3ScrapeProfile() {
           <div>
             <h3 className="text-sm font-bold text-fg">{t("Location")}</h3>
             <p className="text-xs text-fg-muted mt-1">
-              {t("Add a country, then the cities you want inside it.")}
+              {SINGLE_LOCATION_ONLY
+                ? t("Pick a country, then one city or all cities.")
+                : t("Add a country, then the cities you want inside it.")}
             </p>
           </div>
           <div className="lg:col-span-2 space-y-4">
@@ -723,15 +730,17 @@ export default function Step3ScrapeProfile() {
                 }
               />
             ))}
-            <button
-              type="button"
-              onClick={() =>
-                updateLocations([...locations, { ...EMPTY_LOCATION }])
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-fg-2 hover:border-primary hover:text-primary transition-colors"
-            >
-              <Plus size={15} /> {t("Add another country")}
-            </button>
+            {!SINGLE_LOCATION_ONLY && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateLocations([...locations, { ...EMPTY_LOCATION }])
+                }
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-fg-2 hover:border-primary hover:text-primary transition-colors"
+              >
+                <Plus size={15} /> {t("Add another country")}
+              </button>
+            )}
           </div>
         </div>
       </div>

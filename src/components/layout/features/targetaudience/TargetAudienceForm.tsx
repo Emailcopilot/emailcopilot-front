@@ -23,6 +23,7 @@ import { isAdminAreaName } from "@/lib/cities";
 import { toast } from "sonner";
 import { useUser } from "@clerk/nextjs";
 import { useI18n } from "@/lib/i18n";
+import { SINGLE_LOCATION_ONLY, limitLocations } from "@/lib/locationLimit";
 import type { TargetAudience } from "@/store/copilotStore";
 
 interface TagInputProps {
@@ -387,7 +388,11 @@ function LocationCard({
             icon={<MapIcon size={15} />}
             options={cityOptions}
             selected={location.cities}
-            onAdd={(value) => onCitiesChange([...location.cities, value])}
+            onAdd={(value) =>
+              onCitiesChange(
+                SINGLE_LOCATION_ONLY ? [value] : [...location.cities, value],
+              )
+            }
             onRemove={(value) =>
               onCitiesChange(location.cities.filter((c) => c !== value))
             }
@@ -448,7 +453,7 @@ export default function TargetAudienceForm({
         country: location.country,
         cities: location.cities ?? [],
       }));
-    if (fromLocations.length) return fromLocations;
+    if (fromLocations.length) return limitLocations(fromLocations);
     if (initialData?.country) {
       return [
         {
@@ -596,7 +601,9 @@ export default function TargetAudienceForm({
         <div>
           <label className="text-sm font-bold mb-1 block">{t("Location")}</label>
           <p className="text-xs text-fg-muted mb-3">
-            {t("Add a country, then the cities you want inside it.")}
+            {SINGLE_LOCATION_ONLY
+              ? t("Pick a country, then one city or all cities.")
+              : t("Add a country, then the cities you want inside it.")}
           </p>
 
           <div className="space-y-4">
@@ -611,25 +618,28 @@ export default function TargetAudienceForm({
                 }
                 onCitiesChange={(cities) => updateLocation(index, { cities })}
                 onRemove={() =>
-                  setLocations((current) =>
-                    current.filter((_, i) => i !== index),
-                  )
+                  setLocations((current) => {
+                    const next = current.filter((_, i) => i !== index);
+                    return next.length ? next : [{ ...EMPTY_LOCATION }];
+                  })
                 }
               />
             ))}
 
-            <button
-              type="button"
-              onClick={() =>
-                setLocations((current) => [
-                  ...current,
-                  { ...EMPTY_LOCATION },
-                ])
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-primary hover:border-primary hover:bg-primary-light transition-colors"
-            >
-              <Plus size={15} /> {t("Add another country")}
-            </button>
+            {!SINGLE_LOCATION_ONLY && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLocations((current) => [
+                    ...current,
+                    { ...EMPTY_LOCATION },
+                  ])
+                }
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-primary hover:border-primary hover:bg-primary-light transition-colors"
+              >
+                <Plus size={15} /> {t("Add another country")}
+              </button>
+            )}
           </div>
         </div>
       </div>
