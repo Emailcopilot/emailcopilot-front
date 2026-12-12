@@ -1177,6 +1177,18 @@ const nl: Messages = {
   "Retrying…": "Opnieuw proberen…",
   "Try again": "Opnieuw proberen",
   "Couldn't load your plan": "Kon je abonnement niet laden",
+  "Choose a country and, if you like, one city.":
+    "Kies een land en, als je wilt, één stad.",
+  "Pick one city, or leave empty to search all of {country}.":
+    "Kies één stad, of laat leeg om heel {country} te doorzoeken.",
+  "For now your copilot only searches {location}. Searching more countries and cities is coming soon.":
+    "Je copilot zoekt voorlopig alleen in {location}. Zoeken in meer landen en steden komt binnenkort.",
+  "Search a city…":
+    "Zoek een stad…",
+  "Only {location} is searched for now":
+    "Voorlopig wordt alleen {location} doorzocht",
+  "Only this location is searched for now. More countries and cities are coming soon.":
+    "Voorlopig wordt alleen deze locatie doorzocht. Meer landen en steden komen binnenkort.",
 };
 
 const de: Messages = {
@@ -2363,6 +2375,18 @@ const de: Messages = {
   "Retrying…": "Wird erneut versucht…",
   "Try again": "Erneut versuchen",
   "Couldn't load your plan": "Dein Tarif konnte nicht geladen werden",
+  "Choose a country and, if you like, one city.":
+    "Wähle ein Land und, wenn du möchtest, eine Stadt.",
+  "Pick one city, or leave empty to search all of {country}.":
+    "Wähle eine Stadt oder lass das Feld leer, um ganz {country} zu durchsuchen.",
+  "For now your copilot only searches {location}. Searching more countries and cities is coming soon.":
+    "Dein Copilot sucht vorerst nur in {location}. Die Suche in weiteren Ländern und Städten kommt bald.",
+  "Search a city…":
+    "Stadt suchen…",
+  "Only {location} is searched for now":
+    "Vorerst wird nur {location} durchsucht",
+  "Only this location is searched for now. More countries and cities are coming soon.":
+    "Vorerst wird nur dieser Ort durchsucht. Weitere Länder und Städte kommen bald.",
 };
 
 const fr: Messages = {
@@ -3545,6 +3569,18 @@ const fr: Messages = {
   "Retrying…": "Nouvelle tentative…",
   "Try again": "Réessayer",
   "Couldn't load your plan": "Impossible de charger votre formule",
+  "Choose a country and, if you like, one city.":
+    "Choisissez un pays et, si vous le souhaitez, une ville.",
+  "Pick one city, or leave empty to search all of {country}.":
+    "Choisissez une ville, ou laissez vide pour rechercher dans tout le pays ({country}).",
+  "For now your copilot only searches {location}. Searching more countries and cities is coming soon.":
+    "Pour l'instant, votre copilot recherche uniquement à {location}. La recherche dans plusieurs pays et villes arrive bientôt.",
+  "Search a city…":
+    "Rechercher une ville…",
+  "Only {location} is searched for now":
+    "Pour l'instant, seul {location} est recherché",
+  "Only this location is searched for now. More countries and cities are coming soon.":
+    "Pour l'instant, seul ce lieu est recherché. D'autres pays et villes arrivent bientôt.",
 };
 
 const es: Messages = {
@@ -4719,6 +4755,18 @@ const es: Messages = {
   "Retrying…": "Reintentando…",
   "Try again": "Intentar de nuevo",
   "Couldn't load your plan": "No se pudo cargar tu plan",
+  "Choose a country and, if you like, one city.":
+    "Elige un país y, si quieres, una ciudad.",
+  "Pick one city, or leave empty to search all of {country}.":
+    "Elige una ciudad o déjalo vacío para buscar en todo {country}.",
+  "For now your copilot only searches {location}. Searching more countries and cities is coming soon.":
+    "Por ahora tu copilot solo busca en {location}. La búsqueda en más países y ciudades llegará pronto.",
+  "Search a city…":
+    "Buscar una ciudad…",
+  "Only {location} is searched for now":
+    "Por ahora solo se busca en {location}",
+  "Only this location is searched for now. More countries and cities are coming soon.":
+    "Por ahora solo se busca en esta ubicación. Más países y ciudades llegarán pronto.",
 };
 
 export const MESSAGES: Record<string, Messages> = { nl, de, fr, es };
