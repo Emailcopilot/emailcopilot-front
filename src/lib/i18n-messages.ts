@@ -480,6 +480,7 @@ const nl: Messages = {
   Remove: "Verwijderen",
   "Add another country": "Nog een land toevoegen",
   "Select a country": "Selecteer een land",
+  "Pick a country, then one city or all cities.": "Kies een land en daarna één stad, of alle steden.",
   "Add a country, then the cities you want inside it.":
     "Voeg een land toe en daarna de steden die je daarbinnen wilt bereiken.",
   "Cities in {country}": "Steden in {country}",
@@ -1656,6 +1657,7 @@ const de: Messages = {
   Remove: "Entfernen",
   "Add another country": "Weiteres Land hinzufügen",
   "Select a country": "Land auswählen",
+  "Pick a country, then one city or all cities.": "Wähle ein Land und dann eine Stadt oder alle Städte.",
   "Add a country, then the cities you want inside it.":
     "Füge ein Land und dann die Städte darin hinzu, die du erreichen möchtest.",
   "Cities in {country}": "Städte in {country}",
@@ -2837,6 +2839,7 @@ const fr: Messages = {
   Remove: "Supprimer",
   "Add another country": "Ajouter un autre pays",
   "Select a country": "Sélectionner un pays",
+  "Pick a country, then one city or all cities.": "Choisissez un pays, puis une ville ou toutes les villes.",
   "Add a country, then the cities you want inside it.":
     "Ajoutez un pays, puis les villes que vous souhaitez cibler à l'intérieur.",
   "Cities in {country}": "Villes en {country}",
@@ -4020,6 +4023,7 @@ const es: Messages = {
   Remove: "Eliminar",
   "Add another country": "Añadir otro país",
   "Select a country": "Seleccionar un país",
+  "Pick a country, then one city or all cities.": "Elige un país y después una ciudad o todas las ciudades.",
   "Add a country, then the cities you want inside it.":
     "Añade un país y después las ciudades que quieres dentro de él.",
   "Cities in {country}": "Ciudades en {country}",
