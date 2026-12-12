@@ -20,6 +20,11 @@ import {
 import { Country, City, ICountry, ICity } from "country-state-city";
 import { targetAudiencesApi } from "@/lib/api";
 import { isAdminAreaName } from "@/lib/cities";
+import {
+  MULTI_LOCATION_ENABLED,
+  hasMultipleLocations,
+  searchedLocationLabel,
+} from "@/lib/locations";
 import { toast } from "sonner";
 import { useUser } from "@clerk/nextjs";
 import { useI18n } from "@/lib/i18n";
@@ -271,6 +276,7 @@ const EMPTY_LOCATION: ModalLocation = { country: "", cities: [] };
 
 function LocationCard({
   index,
+  showNumber,
   location,
   takenCountries,
   onCountryChange,
@@ -278,6 +284,7 @@ function LocationCard({
   onRemove,
 }: {
   index: number;
+  showNumber: boolean;
   location: ModalLocation;
   takenCountries: string[];
   onCountryChange: (country: string) => void;
@@ -305,7 +312,8 @@ function LocationCard({
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <span className="text-xs font-bold uppercase tracking-wide text-fg-muted">
-          {t("Country")} {index + 1}
+          {t("Country")}
+          {showNumber ? ` ${index + 1}` : ""}
         </span>
         <button
           type="button"
@@ -387,7 +395,11 @@ function LocationCard({
             icon={<MapIcon size={15} />}
             options={cityOptions}
             selected={location.cities}
-            onAdd={(value) => onCitiesChange([...location.cities, value])}
+            onAdd={(value) =>
+              onCitiesChange(
+                MULTI_LOCATION_ENABLED ? [...location.cities, value] : [value],
+              )
+            }
             onRemove={(value) =>
               onCitiesChange(location.cities.filter((c) => c !== value))
             }
@@ -399,10 +411,15 @@ function LocationCard({
           />
           <p className="mt-2 text-xs text-fg-muted">
             {location.country
-              ? t(
-                  "Leave empty and your copilot will search all cities within {country}.",
-                  { country: location.country },
-                )
+              ? MULTI_LOCATION_ENABLED
+                ? t(
+                    "Leave empty and your copilot will search all cities within {country}.",
+                    { country: location.country },
+                  )
+                : t(
+                    "Pick one city, or leave empty to search all of {country}.",
+                    { country: location.country },
+                  )
               : t(
                   "Choose a country first, then add cities (or leave empty for the whole country).",
                 )}
@@ -596,14 +613,28 @@ export default function TargetAudienceForm({
         <div>
           <label className="text-sm font-bold mb-1 block">{t("Location")}</label>
           <p className="text-xs text-fg-muted mb-3">
-            {t("Add a country, then the cities you want inside it.")}
+            {MULTI_LOCATION_ENABLED
+              ? t("Add a country, then the cities you want inside it.")
+              : t("Choose a country and, if you like, one city.")}
           </p>
 
           <div className="space-y-4">
+            {!MULTI_LOCATION_ENABLED && hasMultipleLocations({ locations }) && (
+              <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                <p className="text-xs leading-relaxed text-amber-800">
+                  {t(
+                    "For now your copilot only searches {location}. Searching more countries and cities is coming soon.",
+                    { location: searchedLocationLabel({ locations }) },
+                  )}
+                </p>
+              </div>
+            )}
             {locations.map((location, index) => (
               <LocationCard
                 key={index}
                 index={index}
+                showNumber={MULTI_LOCATION_ENABLED || locations.length > 1}
                 location={location}
                 takenCountries={locations.map((l) => l.country)}
                 onCountryChange={(country) =>
@@ -618,18 +649,20 @@ export default function TargetAudienceForm({
               />
             ))}
 
-            <button
-              type="button"
-              onClick={() =>
-                setLocations((current) => [
-                  ...current,
-                  { ...EMPTY_LOCATION },
-                ])
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-primary hover:border-primary hover:bg-primary-light transition-colors"
-            >
-              <Plus size={15} /> {t("Add another country")}
-            </button>
+            {MULTI_LOCATION_ENABLED && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLocations((current) => [
+                    ...current,
+                    { ...EMPTY_LOCATION },
+                  ])
+                }
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-primary hover:border-primary hover:bg-primary-light transition-colors"
+              >
+                <Plus size={15} /> {t("Add another country")}
+              </button>
+            )}
           </div>
         </div>
       </div>

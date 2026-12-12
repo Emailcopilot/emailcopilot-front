@@ -6,6 +6,11 @@ import { useRowsPerPage } from "@/lib/hooks";
 import { formatDate } from "@/lib/helpers";
 import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
+import {
+  MULTI_LOCATION_ENABLED,
+  hasMultipleLocations,
+  searchedLocationLabel,
+} from "@/lib/locations";
 
 export interface TargetAudienceTableProps {
   targetAudiences: TargetAudience[];
@@ -106,6 +111,13 @@ function AudienceRow({
           count: cityCount,
         })
       : t("All cities");
+  // Until the scraper uses every location, say which one is really searched.
+  const onlySearched =
+    !MULTI_LOCATION_ENABLED && hasMultipleLocations(audience)
+      ? t("Only {location} is searched for now", {
+          location: searchedLocationLabel(audience),
+        })
+      : null;
   const menu = (
     <>
       <button
@@ -181,7 +193,14 @@ function AudienceRow({
           )}
         </div>
 
-        <span className="text-sm text-fg">{cityLabel}</span>
+        <div className="min-w-0 pr-3">
+          <span className="text-sm text-fg">{cityLabel}</span>
+          {onlySearched && (
+            <p className="mt-1 text-xs leading-snug text-amber-700">
+              {onlySearched}
+            </p>
+          )}
+        </div>
 
         {AUDIENCE_SIZE_LIVE ? (
           <span className="text-sm text-fg">
@@ -236,6 +255,9 @@ function AudienceRow({
                 </>
               )}
               <span>{cityLabel}</span>
+              {onlySearched && (
+                <span className="basis-full text-amber-700">{onlySearched}</span>
+              )}
               {AUDIENCE_SIZE_LIVE && (
                 <>
                   {" · "}

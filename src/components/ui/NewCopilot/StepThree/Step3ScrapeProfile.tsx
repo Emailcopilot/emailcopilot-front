@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import { Country, City, ICountry, ICity } from "country-state-city";
 import { isAdminAreaName } from "@/lib/cities";
+import {
+  MULTI_LOCATION_ENABLED,
+  hasMultipleLocations,
+  searchedLocationLabel,
+} from "@/lib/locations";
 import StepsActions from "../StepsActions";
 import SavedListSection from "../SavedListSection";
 import { useCopilotStore } from "@/store/copilotStore";
@@ -253,6 +258,7 @@ function isBannedCountry(country: string): boolean {
 
 function CountryCard({
   index,
+  showNumber,
   location,
   takenCountries,
   onCountryChange,
@@ -260,6 +266,7 @@ function CountryCard({
   onRemove,
 }: {
   index: number;
+  showNumber: boolean;
   location: TargetAudienceLocation;
   takenCountries: string[];
   onCountryChange: (country: string) => void;
@@ -281,7 +288,8 @@ function CountryCard({
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <span className="text-xs font-bold uppercase tracking-wide text-fg-muted">
-          {t("Country")} {index + 1}
+          {t("Country")}
+          {showNumber ? ` ${index + 1}` : ""}
         </span>
         <button
           type="button"
@@ -371,14 +379,22 @@ function CountryCard({
                 icon={<MapIcon size={15} />}
                 options={cityOptions}
                 selected={location.cities}
-                onAdd={(value) => onCitiesChange([...location.cities!, value])}
+                onAdd={(value) =>
+                  onCitiesChange(
+                    MULTI_LOCATION_ENABLED
+                      ? [...location.cities!, value]
+                      : [value],
+                  )
+                }
                 onRemove={(value) =>
                   onCitiesChange(location.cities!.filter((c) => c !== value))
                 }
                 onClearAll={() => onCitiesChange([])}
                 placeholder={
                   location.country
-                    ? t("Search cities…")
+                    ? MULTI_LOCATION_ENABLED
+                      ? t("Search cities…")
+                      : t("Search a city…")
                     : t("Select a country first…")
                 }
                 emptyMessage={
@@ -702,14 +718,28 @@ export default function Step3ScrapeProfile() {
           <div>
             <h3 className="text-sm font-bold text-fg">{t("Location")}</h3>
             <p className="text-xs text-fg-muted mt-1">
-              {t("Add a country, then the cities you want inside it.")}
+              {MULTI_LOCATION_ENABLED
+                ? t("Add a country, then the cities you want inside it.")
+                : t("Choose a country and, if you like, one city.")}
             </p>
           </div>
           <div className="lg:col-span-2 space-y-4">
+            {!MULTI_LOCATION_ENABLED && hasMultipleLocations({ locations }) && (
+              <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                <p className="text-xs leading-relaxed text-amber-800">
+                  {t(
+                    "For now your copilot only searches {location}. Searching more countries and cities is coming soon.",
+                    { location: searchedLocationLabel({ locations }) },
+                  )}
+                </p>
+              </div>
+            )}
             {locations.map((location, index) => (
               <CountryCard
                 key={index}
                 index={index}
+                showNumber={MULTI_LOCATION_ENABLED || locations.length > 1}
                 location={location}
                 takenCountries={locations.map((l) => l.country)}
                 onCountryChange={(country) =>
@@ -723,15 +753,17 @@ export default function Step3ScrapeProfile() {
                 }
               />
             ))}
-            <button
-              type="button"
-              onClick={() =>
-                updateLocations([...locations, { ...EMPTY_LOCATION }])
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-fg-2 hover:border-primary hover:text-primary transition-colors"
-            >
-              <Plus size={15} /> {t("Add another country")}
-            </button>
+            {MULTI_LOCATION_ENABLED && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateLocations([...locations, { ...EMPTY_LOCATION }])
+                }
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong py-2.5 text-sm font-medium text-fg-2 hover:border-primary hover:text-primary transition-colors"
+              >
+                <Plus size={15} /> {t("Add another country")}
+              </button>
+            )}
           </div>
         </div>
       </div>

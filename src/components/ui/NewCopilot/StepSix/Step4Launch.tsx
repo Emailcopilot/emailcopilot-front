@@ -28,6 +28,10 @@ import EmailLimitDialog from "@/components/ui/limits/EmailLimitDialog";
 import TestEmailGateModal from "./TestEmailGateModal";
 import { formatAllDayAvailability } from "@/lib/sending-schedule";
 import { useI18n } from "@/lib/i18n";
+import {
+  MULTI_LOCATION_ENABLED,
+  hasMultipleLocations,
+} from "@/lib/locations";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 
 function ReadinessItem({ done, label }: { done: boolean; label: string }) {
@@ -156,6 +160,10 @@ export default function Step4Launch({
     ).join(", ");
   const audienceLocation =
     [audienceCountry, audienceCity].filter(Boolean).join(", ") || t("All");
+  // The scraper only searches the audience's single country + city for now.
+  const audienceHasExtraLocations =
+    !MULTI_LOCATION_ENABLED &&
+    hasMultipleLocations({ locations: profileLocations });
 
   // Sequence/touches: wizard-built templates have no steps array (one email).
   const sequenceCount = selectedTemplate?.steps?.length ?? 1;
@@ -387,6 +395,13 @@ export default function Step4Launch({
                 </div>
                 <div className="text-fg-muted group-hover:text-blue-500">
                   {audienceLocation}
+                  {audienceHasExtraLocations && (
+                    <p className="mt-1 text-xs text-amber-700">
+                      {t(
+                        "Only this location is searched for now. More countries and cities are coming soon.",
+                      )}
+                    </p>
+                  )}
                 </div>
                 <div className="font-semibold text-fg group-hover:text-primary">
                   {t("Est. audience size")}
