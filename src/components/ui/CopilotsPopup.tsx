@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, Mail, Loader2, Search } from "lucide-react";
-import type { PaginatedMeta } from "@/lib/types";
 import { Pagination } from "./Pagination";
 import { copilotsApi } from "@/lib/api";
 import CopilotStatus from "./CopilotStatus";
@@ -39,6 +38,8 @@ interface CopilotDataPopup {
   };
 }
 
+const PAGE_SIZE = 12;
+
 export function CopilotsPopup({
   isOpen,
   onClose,
@@ -47,18 +48,28 @@ export function CopilotsPopup({
   const { t } = useI18n();
   const { isDemo } = useDemoMode();
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
   const [loading, setLoading] = useState(false);
   const [copilotsList, setCopilotsList] = useState<CopilotDataPopup[]>([]);
-  const [meta, setMeta] = useState<PaginatedMeta | null>(null);
+  const [search, setSearch] = useState("");
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setSearch("");
+      setPage(1);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [page]);
 
   const fetchCopilots = async () => {
     setLoading(true);
     await copilotsApi
       .getAll()
       .then((res) => {
-        setCopilotsList(res.data);
-        setMeta(res.data.meta);
+        setCopilotsList(Array.isArray(res.data) ? res.data : []);
       })
       .catch((err) => {
         console.error("Failed to fetch copilots", err);
@@ -73,25 +84,32 @@ export function CopilotsPopup({
 
     if (isDemo) {
       setCopilotsList(demoCopilots ?? []);
-      setMeta({
-        total: demoCopilots?.length ?? 0,
-        page: 1,
-        limit: demoCopilots?.length ?? 10,
-        totalPages: 1,
-      });
       setLoading(false);
       return;
     }
 
     fetchCopilots();
-  }, [isOpen, page, limit, isDemo, demoCopilots]);
+  }, [isOpen, isDemo, demoCopilots]);
 
   if (!isOpen) return null;
 
-  const handleLimitChange = (newLimit: number) => {
-    setLimit(newLimit);
-    setPage(1);
-  };
+  const query = search.trim().toLowerCase();
+  const visibleCopilots = query
+    ? (copilotsList ?? []).filter((c) =>
+        [c.name, c.description, c.targetAudience?.name]
+          .filter(Boolean)
+          .some((v) => v!.toLowerCase().includes(query)),
+      )
+    : (copilotsList ?? []);
+
+  // All copilots come back in one response, so search and paging run here:
+  // search looks through every copilot, then the matches are split into pages.
+  const totalPages = Math.max(1, Math.ceil(visibleCopilots.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageCopilots = visibleCopilots.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   return (
     <>
@@ -113,16 +131,39 @@ export function CopilotsPopup({
               <span>{t("Select one to view activity")}</span>
             </div>
           </div>
-          <button
-            onClick={() => onClose()}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted text-fg-subtle hover:text-fg-soft transition-colors shrink-0"
-          >
-            <X size={20} />
-          </button>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative w-48 sm:w-64">
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
+              />
+              <input
+                autoFocus
+                type="search"
+                className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-line-strong focus:ring-2 focus:ring-line-subtle"
+                placeholder={t("Search copilots...")}
+                aria-label={t("Search copilots...")}
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+            <button
+              onClick={() => onClose()}
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted text-fg-subtle hover:text-fg-soft transition-colors shrink-0"
+            >
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         {/* Content (scrollable) */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 bg-subtle/50">
+        <div
+          ref={contentRef}
+          className="flex-1 overflow-y-auto px-6 py-5 bg-subtle/50"
+        >
           {loading ? (
             <div className="flex justify-center py-16 text-fg-subtle">
               <Loader2 className="animate-spin" size={24} />
@@ -131,9 +172,13 @@ export function CopilotsPopup({
             <div className="text-center py-16 text-fg-muted text-sm">
               {t("No copilot found.")}
             </div>
+          ) : visibleCopilots.length === 0 ? (
+            <div className="text-center py-16 text-fg-muted text-sm">
+              {t("No copilots match your filter.")}
+            </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {copilotsList?.map((copilot) => (
+              {pageCopilots.map((copilot) => (
                 <div
                   key={copilot?.id}
                   onClick={() => onClose(copilot?.id, copilot?.name)}
@@ -183,13 +228,17 @@ export function CopilotsPopup({
             </div>
           )}
 
-          {meta && (
+          {!loading && totalPages > 1 && (
             <div className="mt-6">
               <Pagination
-                meta={meta}
-                currentPage={page}
+                meta={{
+                  total: visibleCopilots.length,
+                  page: currentPage,
+                  limit: PAGE_SIZE,
+                  totalPages,
+                }}
+                currentPage={currentPage}
                 onPageChange={setPage}
-                onLimitChange={handleLimitChange}
                 showLimitSelector={false}
               />
             </div>
