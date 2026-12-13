@@ -227,23 +227,24 @@ export function CopilotsPopup({
               ))}
             </div>
           )}
-
-          {!loading && totalPages > 1 && (
-            <div className="mt-6">
-              <Pagination
-                meta={{
-                  total: visibleCopilots.length,
-                  page: currentPage,
-                  limit: PAGE_SIZE,
-                  totalPages,
-                }}
-                currentPage={currentPage}
-                onPageChange={setPage}
-                showLimitSelector={false}
-              />
-            </div>
-          )}
         </div>
+
+        {/* Pagination: fixed at the bottom, outside the scroll area */}
+        {!loading && totalPages > 1 && (
+          <div className="shrink-0 border-t border-line-subtle bg-subtle/50 px-6 py-4">
+            <Pagination
+              meta={{
+                total: visibleCopilots.length,
+                page: currentPage,
+                limit: PAGE_SIZE,
+                totalPages,
+              }}
+              currentPage={currentPage}
+              onPageChange={setPage}
+              showLimitSelector={false}
+            />
+          </div>
+        )}
       </div>
     </>
   );
