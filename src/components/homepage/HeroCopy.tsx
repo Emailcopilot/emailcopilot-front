@@ -50,7 +50,7 @@ function HeroCopy() {
       "
       >
         <span className="w-1.5 h-1.5 rounded-full  bg-primary shadow-[0_0_6px_#22c55e] animate-[pulse_2s_ease-in-out_infinite]" />
-        1 month free · no credit card needed
+        1 month free · no payment until you choose a plan
       </div>
 
       {/* Headline */}

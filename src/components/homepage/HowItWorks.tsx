@@ -63,7 +63,7 @@ function PricingCard() {
             {[
               { label: "Grow as you go", icon: "check" },
               { label: "Cancel anytime", icon: "x" },
-              { label: "No credit card required", icon: "lock" },
+              { label: "No payment until you choose a plan", icon: "lock" },
             ].map(({ label, icon }) => (
               <li
                 key={label}

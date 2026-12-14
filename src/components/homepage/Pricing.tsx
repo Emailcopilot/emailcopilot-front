@@ -24,6 +24,9 @@ import type { PublicPlan } from "@/lib/publicPlans";
 
 type Billing = "monthly" | "annual";
 
+/** The plan the free month gives you (Business Class). */
+const TRIAL_PLAN_ID = "growth";
+
 type Theme = {
   card: string;
   iconBox: string;
@@ -282,6 +285,9 @@ function Pricing({ plans }: PricingProps) {
     .filter((price): price is number => price != null);
   const startingAnnualPrice =
     annualPrices.length > 0 ? Math.min(...annualPrices) : null;
+  // The free trial is a month of Business Class.
+  const trialPlanPrice =
+    plans.find((plan) => plan.id === TRIAL_PLAN_ID)?.price ?? null;
 
   return (
     <section
@@ -347,18 +353,29 @@ function Pricing({ plans }: PricingProps) {
         </div>
       </div>
 
-      {/* Free trial */}
+      {/* Free trial: a full month of Business Class */}
       <div className="mb-8 flex flex-col items-center gap-4 rounded-2xl border border-indigo-100 bg-indigo-50/60 px-6 py-5 text-center md:flex-row md:text-left">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
           <Gift size={20} />
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold text-gray-900">
-            Not ready to pay yet? Try it free for 1 month.
+            Try <span className="text-indigo-600">Business Class</span> free
+            for 1 month.{" "}
+            {trialPlanPrice != null && (
+              <span className="whitespace-nowrap">
+                <span className="font-medium text-gray-400 line-through">
+                  {formatEuro(trialPlanPrice)}
+                </span>{" "}
+                <span className="text-cyan-600">€0</span>
+              </span>
+            )}{" "}
+            for your first month
           </p>
           <p className="mt-1 text-sm text-gray-500">
-            1,200 emails, 3 Copilots and 3 email accounts. No credit card
-            needed, and nothing is charged when the month ends.
+            Everything in our most popular plan: 1,200 emails a month, 3
+            Copilots and 3 connected email accounts. No payment is taken until
+            you choose a plan.
           </p>
         </div>
         <TrialLink className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700">
@@ -381,6 +398,7 @@ function Pricing({ plans }: PricingProps) {
                 }
               : null;
           const price = yearly ? yearly.price : plan.price;
+          const isTrialPlan = plan.id === TRIAL_PLAN_ID;
           const href =
             plan.price === null
               ? plan.href
@@ -393,10 +411,19 @@ function Pricing({ plans }: PricingProps) {
               key={plan.id}
               className={`relative flex flex-col rounded-2xl p-5 ${t.card}`}
             >
-              {plan.tag && (
-                <span className="absolute -top-3 right-4 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-indigo-600 shadow-sm">
-                  {plan.tag}
-                </span>
+              {(plan.tag || isTrialPlan) && (
+                <div className="absolute -top-3 right-4 flex items-center gap-1.5">
+                  {plan.tag && (
+                    <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-indigo-600 shadow-sm">
+                      {plan.tag}
+                    </span>
+                  )}
+                  {isTrialPlan && (
+                    <span className="rounded-full bg-cyan-500 px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
+                      1st month free
+                    </span>
+                  )}
+                </div>
               )}
 
               {/* Header */}
@@ -476,18 +503,36 @@ function Pricing({ plans }: PricingProps) {
                 })}
               </ul>
 
-              {/* CTA */}
-              <Link
-                href={href}
-                className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold transition-colors ${t.cta}`}
-              >
-                {plan.cta}
-                <span aria-hidden>→</span>
-              </Link>
+              {/* CTA — Business Class starts with the free month */}
+              {isTrialPlan && price !== null ? (
+                <TrialLink
+                  className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold transition-colors ${t.cta}`}
+                >
+                  Start free, then {formatEuro(price)}{" "}
+                  {yearly ? "/ year" : "/ month"}
+                  <span aria-hidden>→</span>
+                </TrialLink>
+              ) : (
+                <Link
+                  href={href}
+                  className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold transition-colors ${t.cta}`}
+                >
+                  {plan.cta}
+                  <span aria-hidden>→</span>
+                </Link>
+              )}
             </div>
           );
         })}
       </div>
+
+      {trialPlanPrice != null && (
+        <p className="mt-8 text-center text-xs text-gray-500">
+          When your first month ends, keep Business Class at{" "}
+          {formatEuro(trialPlanPrice)} / month, switch plan, or stop. You are
+          never charged without choosing to.
+        </p>
+      )}
 
       {/* Trust strip */}
       <div className="mt-10 grid grid-cols-1 gap-6 rounded-2xl bg-slate-50 p-6 sm:grid-cols-2 lg:grid-cols-4">

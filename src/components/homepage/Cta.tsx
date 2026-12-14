@@ -35,7 +35,7 @@ function Cta() {
         <TrialLink className="inline-flex items-center rounded-xl bg-[#fafafa] px-8 py-3.5 font-bold text-primary shadow-[0_4px_24px_rgba(255,255,255,0.1)] transition hover:scale-[1.02]">
           Hire your own copilot free for a month →
         </TrialLink>
-        <p className="mt-4 text-sm text-white/80">No credit card needed.</p>
+        <p className="mt-4 text-sm text-white/80">No payment is taken until you choose a plan.</p>
       </div>
     </section>
   );

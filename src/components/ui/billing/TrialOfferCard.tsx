@@ -12,7 +12,7 @@ const TRIAL_FEATURES = [
   "1,200 emails per month",
   "3 Copilots",
   "3 email accounts",
-  "No credit card needed",
+  "No payment until you choose a plan",
 ];
 
 /** Shown on Billing to users without a plan who have not used the trial yet. */
