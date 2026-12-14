@@ -22,6 +22,9 @@ export interface CopilotCardsListProps {
   onRefresh?: () => void;
   readOnly?: boolean;
   className?: string;
+  /** Ids of the checked cards. When given together with onSelectionChange, each card gets a checkbox. */
+  selectedIds?: Set<number>;
+  onSelectionChange?: (ids: Set<number>) => void;
 }
 
 function CopilotCardsList({
@@ -31,7 +34,17 @@ function CopilotCardsList({
   onRefresh,
   readOnly = false,
   className = "",
+  selectedIds,
+  onSelectionChange,
 }: CopilotCardsListProps) {
+  const selectable = !!selectedIds && !!onSelectionChange && !readOnly;
+  const toggle = (id: number) => {
+    if (!selectedIds || !onSelectionChange) return;
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    onSelectionChange(next);
+  };
   const [menuCopilotId, setMenuCopilotId] = React.useState<number | null>(null);
   if (!copilots || copilots.length === 0) {
     return (
@@ -59,6 +72,8 @@ function CopilotCardsList({
           onMenuClose={() => setMenuCopilotId(null)}
           onRefresh={onRefresh || (() => {})}
           readOnly={readOnly}
+          selected={selectable ? selectedIds.has(copilot.id) : undefined}
+          onToggleSelect={selectable ? () => toggle(copilot.id) : undefined}
         />
       ))}
     </div>

@@ -147,6 +147,9 @@ export interface CopilotCardProps {
   onRefresh?: () => void;
   readOnly?: boolean;
   className?: string;
+  /** When set, the card shows a checkbox for bulk actions. */
+  selected?: boolean;
+  onToggleSelect?: () => void;
 }
 
 function CopilotCard({
@@ -159,6 +162,8 @@ function CopilotCard({
   onRefresh,
   readOnly = false,
   className = "",
+  selected,
+  onToggleSelect,
 }: CopilotCardProps) {
   const { t, locale } = useI18n();
   const failedCount = useSendFailures([copilot]).byId.get(copilot.id)?.failed ?? 0;
@@ -254,7 +259,7 @@ function CopilotCard({
         }
       }}
       tabIndex={0}
-      className={`flex h-full w-full flex-col gap-3 rounded-lg border border-line bg-surface p-4 relative cursor-pointer focus-visible:outline-2 focus-visible:outline-primary/40 ${className}`}
+      className={`flex h-full w-full flex-col gap-3 rounded-lg border p-4 relative cursor-pointer focus-visible:outline-2 focus-visible:outline-primary/40 border-line ${selected ? "bg-primary-light" : "bg-surface"} ${className}`}
     >
       {/* 1. What is it: name + status */}
       <div className="flex items-start justify-between gap-2">
@@ -264,19 +269,32 @@ function CopilotCard({
           </h3>
           <CopilotStatus status={copilot.status} isSmall />
         </div>
-        {!readOnly && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onActionsClick?.();
-            }}
-            aria-label={t("Copilot actions")}
-            className="shrink-0 text-fg-faint transition-colors hover:text-fg-muted"
-          >
-            {showMenu ? <X size={18} /> : <MoreVertical size={18} />}
-          </button>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {onToggleSelect && (
+            <input
+              type="checkbox"
+              aria-label={`Select ${copilot.name}`}
+              checked={!!selected}
+              onChange={onToggleSelect}
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+              className="size-4 cursor-pointer accent-primary"
+            />
+          )}
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onActionsClick?.();
+              }}
+              aria-label={t("Copilot actions")}
+              className="shrink-0 text-fg-faint transition-colors hover:text-fg-muted"
+            >
+              {showMenu ? <X size={18} /> : <MoreVertical size={18} />}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 2. How is it going */}

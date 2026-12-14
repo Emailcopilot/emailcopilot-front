@@ -279,10 +279,8 @@ function CopilotTable({
   const { t } = useI18n();
   const sendStats = useSendFailures(copilots);
   const selectable = !!selectedIds && !!onSelectionChange;
-  // Archived copilots can't be archived again, so they can't be selected.
-  const selectableIds = copilots
-    .filter((c) => c.status !== "archived")
-    .map((c) => c.id);
+  // Every copilot can be selected; the bulk bar only offers the actions that fit.
+  const selectableIds = copilots.map((c) => c.id);
   const allSelected =
     selectable &&
     selectableIds.length > 0 &&
@@ -296,6 +294,11 @@ function CopilotTable({
     else selectableIds.forEach((id) => next.add(id));
     onSelectionChange(next);
   };
+  // Sticky cells need their own background; keep it in step with the row.
+  const stickyBg = (id: number) =>
+    selectable && selectedIds.has(id)
+      ? "bg-primary-light"
+      : "bg-surface group-hover/row:bg-subtle";
   const toggleOne = (id: number) => {
     if (!selectable) return;
     const next = new Set(selectedIds);
@@ -406,7 +409,7 @@ function CopilotTable({
                     }
                   }}
                   tabIndex={0}
-                  className="group/row cursor-pointer border-b border-line align-top last:border-b-0 hover:bg-subtle transition-colors focus-visible:outline-2 focus-visible:outline-primary/40"
+                  className={`group/row cursor-pointer border-b border-line align-top last:border-b-0 transition-colors focus-visible:outline-2 focus-visible:outline-primary/40 ${selectable && selectedIds.has(copilot.id) ? "bg-primary-light" : "hover:bg-subtle"}`}
                 >
                   {selectable && (
                     <td
@@ -418,13 +421,7 @@ function CopilotTable({
                         aria-label={`Select ${copilot.name}`}
                         checked={selectedIds.has(copilot.id)}
                         onChange={() => toggleOne(copilot.id)}
-                        disabled={copilot.status === "archived"}
-                        title={
-                          copilot.status === "archived"
-                            ? t("Already archived")
-                            : undefined
-                        }
-                        className="size-4 cursor-pointer accent-primary align-middle disabled:cursor-not-allowed disabled:opacity-40"
+                        className="size-4 cursor-pointer accent-primary align-middle"
                       />
                     </td>
                   )}
@@ -470,13 +467,13 @@ function CopilotTable({
                     </div>
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
-                  <td className="w-px whitespace-nowrap sticky right-22 bg-surface group-hover/row:bg-subtle z-40 shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 align-middle">
+                  <td className={`w-px whitespace-nowrap sticky right-22 ${stickyBg(copilot.id)} z-40 shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 align-middle`}>
                     {/* <StatusBadge status={copilot.status} /> */}
                     <CopilotStatus status={copilot.status} />
                   </td>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td
-                    className="sticky right-0 z-40 w-22 min-w-22 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 text-center align-middle"
+                    className={`sticky right-0 z-40 w-22 min-w-22 ${stickyBg(copilot.id)} shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 text-center align-middle`}
                     onClick={(e) => e.stopPropagation()}
                   >
                     {!readOnly && (

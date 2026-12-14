@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useState, useEffect, useRef } from "react";
-import { Archive, Loader2, Plus, Send, X } from "lucide-react";
-import { toast } from "sonner";
+import { Plus, Send } from "lucide-react";
 import { copilotsApi } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import CopilotTable, {
   type Copilot,
 } from "@/components/layout/features/copilots/CopilotTable";
 import CopilotCardsList from "@/components/layout/features/copilots/CopilotCardsList";
+import CopilotBulkBar from "@/components/ui/copilots/CopilotBulkBar";
 import CopilotToolbar from "@/components/ui/copilots/CopilotToolBar";
 import TemplatesPagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
@@ -37,10 +37,8 @@ export default function CopilotsPage() {
   const [status, setStatus] = useState("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
 
-  // Bulk selection (list view): check rows, then archive them in one go.
+  // Bulk selection: check rows or cards, then act on them in one go.
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
-  const [confirmArchive, setConfirmArchive] = useState(false);
-  const [archiving, setArchiving] = useState(false);
 
   // Pagination state — same responsive rows-per-page as the templates table
   const [currentPage, setCurrentPage] = useState(1);
@@ -153,38 +151,7 @@ export default function CopilotsPage() {
   // Only rows you can see stay selected.
   useEffect(() => {
     setSelectedIds(new Set());
-    setConfirmArchive(false);
   }, [status, search, safeCurrentPage, perPage, viewMode]);
-
-  async function handleBulkArchive() {
-    const ids = [...selectedIds];
-    if (ids.length === 0) return;
-    setArchiving(true);
-    const results = await Promise.allSettled(
-      ids.map((id) => copilotsApi.updateStatus(id, "archived")),
-    );
-    const failedIds = ids.filter((_, i) => results[i].status === "rejected");
-    const archived = ids.length - failedIds.length;
-    if (archived > 0)
-      toast.success(
-        archived === 1
-          ? t("1 copilot archived.")
-          : t("{count} copilots archived.", { count: archived }),
-      );
-    if (failedIds.length > 0)
-      toast.error(
-        failedIds.length === 1
-          ? t("1 copilot could not be archived. Please try again.")
-          : t("{count} copilots could not be archived. Please try again.", {
-              count: failedIds.length,
-            }),
-      );
-    // Keep the ones that failed selected so the user can retry.
-    setSelectedIds(new Set(failedIds));
-    setConfirmArchive(false);
-    setArchiving(false);
-    fetchCopilots();
-  }
 
   return (
     <div data-setup-feedback-copilots aria-busy={loading} className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-8 py-4 sm:py-5 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:min-h-full [@media(min-height:1081px)]:flex-col">
@@ -200,17 +167,26 @@ export default function CopilotsPage() {
       />
 
 
-      {/* Toolbar */}
-      <div className="w-full p-2 border border-line mb-3 bg-surface rounded-lg">
-        <CopilotToolbar
-          search={search}
-          onSearchChange={setSearch}
-          status={status}
-          onStatusChange={setStatus}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
+      {/* Toolbar — while copilots are selected it turns into the bulk action bar */}
+      {!isDemo && selectedIds.size > 0 ? (
+        <CopilotBulkBar
+          selected={copilots.filter((c) => selectedIds.has(c.id))}
+          onSelectionChange={setSelectedIds}
+          onDone={fetchCopilots}
+          onCopilotLimit={() => setLimitDialogOpen(true)}
         />
-      </div>
+      ) : (
+        <div className="w-full p-2 border border-line mb-3 bg-surface rounded-lg">
+          <CopilotToolbar
+            search={search}
+            onSearchChange={setSearch}
+            status={status}
+            onStatusChange={setStatus}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+          />
+        </div>
+      )}
 
       {/* Content */}
       <div className="min-h-0 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:flex-1 [@media(min-height:1081px)]:flex-col">
@@ -249,6 +225,8 @@ export default function CopilotsPage() {
               copilots={paginatedData}
               onRefresh={fetchCopilots}
               readOnly={isDemo}
+              selectedIds={isDemo ? undefined : selectedIds}
+              onSelectionChange={isDemo ? undefined : setSelectedIds}
             />
           </div>
         ) : (
@@ -258,6 +236,8 @@ export default function CopilotsPage() {
               <CopilotCardsList
                 copilots={paginatedData}
                 onRefresh={fetchCopilots}
+                selectedIds={isDemo ? undefined : selectedIds}
+                onSelectionChange={isDemo ? undefined : setSelectedIds}
               />
             </div>
             <div className="hidden md:contents">
@@ -266,10 +246,7 @@ export default function CopilotsPage() {
                 onRefresh={fetchCopilots}
                 readOnly={isDemo}
                 selectedIds={selectedIds}
-                onSelectionChange={(ids) => {
-                  setSelectedIds(ids);
-                  setConfirmArchive(false);
-                }}
+                onSelectionChange={setSelectedIds}
               />
             </div>
           </>
@@ -284,70 +261,6 @@ export default function CopilotsPage() {
             totalPages={totalPages}
             onPageChange={setCurrentPage}
           />
-        </div>
-      )}
-
-      {/* Bulk action bar — floats at the bottom while rows are selected */}
-      {viewMode === "list" && selectedIds.size > 0 && (
-        <div
-          role="toolbar"
-          aria-label="Bulk actions"
-          className="fixed bottom-6 left-1/2 z-60 flex -translate-x-1/2 items-center gap-3 rounded-xl bg-gray-900 dark:bg-slate-700 dark:ring-1 dark:ring-line-strong py-2 pl-4 pr-2 text-sm text-white shadow-2xl"
-        >
-          {confirmArchive ? (
-            <>
-              <span className="whitespace-nowrap">
-                {selectedIds.size === 1
-                  ? t("Archive 1 copilot? It stops sending.")
-                  : t("Archive {count} copilots? They stop sending.", {
-                      count: selectedIds.size,
-                    })}
-              </span>
-              <button
-                type="button"
-                onClick={() => setConfirmArchive(false)}
-                disabled={archiving}
-                className="rounded-lg px-3 py-1.5 font-medium text-fg-faint transition-colors hover:bg-surface/10 hover:text-white disabled:opacity-50"
-              >
-                {t("Cancel")}
-              </button>
-              <button
-                type="button"
-                onClick={handleBulkArchive}
-                disabled={archiving}
-                className="flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 font-medium text-fg transition-colors hover:bg-muted disabled:opacity-70"
-              >
-                {archiving ? (
-                  <Loader2 size={14} className="animate-spin" />
-                ) : (
-                  <Archive size={14} />
-                )}
-                {archiving ? t("Archiving...") : t("Archive")}
-              </button>
-            </>
-          ) : (
-            <>
-              <span className="whitespace-nowrap font-medium">
-                {t("{count} selected", { count: selectedIds.size })}
-              </span>
-              <span className="h-5 w-px bg-surface/20" />
-              <button
-                type="button"
-                onClick={() => setConfirmArchive(true)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors hover:bg-surface/10"
-              >
-                <Archive size={14} /> {t("Archive")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedIds(new Set())}
-                aria-label="Clear selection"
-                className="rounded-lg p-1.5 text-fg-subtle transition-colors hover:bg-surface/10 hover:text-white"
-              >
-                <X size={16} />
-              </button>
-            </>
-          )}
         </div>
       )}
 
