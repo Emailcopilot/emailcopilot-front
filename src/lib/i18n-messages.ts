@@ -463,6 +463,7 @@ const nl: Messages = {
   "Email account created successfully": "E-mailaccount aangemaakt",
   "Email account deleted successfully": "E-mailaccount verwijderd",
   "Email account verified successfully": "E-mailaccount geverifieerd",
+  "Checking the connection...": "Verbinding controleren...",
   "Emails sent per account isn't live yet":
     "Verzonden e-mails per account is nog niet live",
   "Failed to add the email account.": "E-mailaccount toevoegen mislukt.",
@@ -1678,6 +1679,7 @@ const de: Messages = {
   "Email account created successfully": "E-Mail-Konto erstellt",
   "Email account deleted successfully": "E-Mail-Konto gelöscht",
   "Email account verified successfully": "E-Mail-Konto verifiziert",
+  "Checking the connection...": "Verbindung wird geprüft...",
   "Emails sent per account isn't live yet":
     "Gesendete E-Mails pro Konto sind noch nicht live",
   "Failed to add the email account.":
@@ -2904,6 +2906,7 @@ const fr: Messages = {
   "Email account created successfully": "Compte e-mail créé",
   "Email account deleted successfully": "Compte e-mail supprimé",
   "Email account verified successfully": "Compte e-mail vérifié",
+  "Checking the connection...": "Vérification de la connexion...",
   "Emails sent per account isn't live yet":
     "Les e-mails envoyés par compte ne sont pas encore disponibles",
   "Failed to add the email account.": "Échec de l'ajout du compte e-mail.",
@@ -4130,6 +4133,7 @@ const es: Messages = {
   "Email account created successfully": "Cuenta de correo creada",
   "Email account deleted successfully": "Cuenta de correo eliminada",
   "Email account verified successfully": "Cuenta de correo verificada",
+  "Checking the connection...": "Comprobando la conexión...",
   "Emails sent per account isn't live yet":
     "Los correos enviados por cuenta aún no están disponibles",
   "Failed to add the email account.": "No se pudo añadir la cuenta de correo.",

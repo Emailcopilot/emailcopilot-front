@@ -86,6 +86,8 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
 
   verifyAccount: async (id) => {
     set({ verifyingId: id });
+    // One toast that turns into the result, so the user sees the check running.
+    const toastId = toast.loading(t("Checking the connection..."));
     try {
       const result = await emailAccountsApi.verify(id);
       await get().fetchAccounts();
@@ -95,6 +97,7 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
           t(
             "Email account verification failed. Please make sure the account is correctly configured.",
           ),
+          { id: toastId },
         );
       } else {
         const account =
@@ -110,6 +113,7 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
               : t(
                   "Sending works, but reading replies failed, so replies aren't counted. Try reconnecting the account.",
                 ),
+            { id: toastId },
           );
         } else if (tracking === "off") {
           toast.warning(
@@ -120,14 +124,17 @@ export const useEmailAccountStore = create<EmailAccountStore>((set, get) => ({
               : t(
                   "Sending works, but replies aren't counted yet. Try reconnecting the account.",
                 ),
+            { id: toastId },
           );
         } else {
-          toast.success(t("Email account verified successfully"));
+          toast.success(t("Email account verified successfully"), {
+            id: toastId,
+          });
         }
       }
     } catch (error) {
       console.error(error);
-      toast.error(t("Failed to verify email account"));
+      toast.error(t("Failed to verify email account"), { id: toastId });
     } finally {
       set({ verifyingId: null });
     }
