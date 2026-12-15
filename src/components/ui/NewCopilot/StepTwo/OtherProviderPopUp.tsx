@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown, Loader2 } from "lucide-react";
 import { emailAccountsApi } from "@/lib/api";
 import { useCopilotStore } from "../../../../store/copilotStore";
+import { useEmailAccountStore } from "@/store/emailAccountStore";
 import { useUser } from "@clerk/nextjs";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
@@ -107,6 +108,8 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
           ...imapFields,
         });
         onClose(true);
+        // Check the new settings right away (result shows as a toast).
+        void useEmailAccountStore.getState().verifyAccount(editProfile.id);
       } else {
         const res = await emailAccountsApi.create({
           ...form,
@@ -117,6 +120,9 @@ function OtherProviderPopUp({ onClose, editProfile }: OtherProviderPopUpProps) {
           updateCopilotData({ emailAccountId: res.data.id });
         }
         onClose(true);
+        if (res.data?.id) {
+          void useEmailAccountStore.getState().verifyAccount(res.data.id);
+        }
       }
     } catch (error) {
       toast.error(
