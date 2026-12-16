@@ -89,7 +89,7 @@ export const handleCardProp = (status: string) => {
         badgeClass,
         progressBarColor: "bg-error",
         subtitle: "Campaign is currently paused",
-        buttonLabel: "Resume",
+        buttonLabel: "Re-launch",
         buttonEnabled: true,
         icon: <Pause size={15} />,
       };
@@ -186,12 +186,12 @@ function CopilotCard({
     try {
       await copilotsApi.run(copilot.id);
 
-      toast.success(t("Copilot resumed successfully."));
+      toast.success(t("Copilot re-launched."));
       if (onRefresh) {
         onRefresh();
       }
     } catch (error) {
-      toast.error(t("Error resuming copilot. Please try again."));
+      toast.error(t("Error re-launching copilot. Please try again."));
       console.error("Error resuming copilot:", error);
     } finally {
       setIsLoading(false);
@@ -213,7 +213,7 @@ function CopilotCard({
             }
           : {
               action: () => handleResume(),
-              label: "Resume",
+              label: "Re-launch",
             };
       case "draft":
         return {

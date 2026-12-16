@@ -211,7 +211,7 @@ export default function CopilotMenu({
   return (
     <>
       <div className="fixed inset-0 z-10" onClick={() => onClose?.()} />
-      <div className="absolute right-0 top-0 bg-surface border border-line rounded-xl shadow-lg z-20 w-44 py-1 overflow-hidden">
+      <div className="absolute right-0 top-0 bg-surface border border-line rounded-xl shadow-lg z-20 w-max min-w-44 whitespace-nowrap py-1 overflow-hidden">
         <Link
           href={`/dashboard/copilots/new?edit=${copilot.id}`}
           onClick={() => onClose?.()}
@@ -277,7 +277,7 @@ export default function CopilotMenu({
             title={
               isComplete
                 ? undefined
-                : t("Complete all setup steps before resuming")
+                : t("Complete all setup steps before re-launching")
             }
           >
             <button
@@ -285,7 +285,7 @@ export default function CopilotMenu({
               disabled={!isComplete}
               className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Play size={13} /> {t("Resume")}
+              <Play size={13} /> {t("Re-launch")}
             </button>
           </span>
         ) : null}

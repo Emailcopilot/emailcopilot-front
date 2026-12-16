@@ -35,9 +35,12 @@ export type BulkAction =
   | "duplicate"
   | "delete";
 
-const isRunning = (c: Copilot) => c.status === "running" || c.status === "active";
+/** API status, lower-cased so "Running" / "RUNNING" still match. */
+const statusOf = (c: Copilot) => String(c.status ?? "").toLowerCase();
+const isRunning = (c: Copilot) =>
+  statusOf(c) === "running" || statusOf(c) === "active";
 
-// Same rule as the row menu: only fully set-up copilots can be resumed.
+// Same rule as the row menu: only fully set-up copilots can be re-launched.
 const isComplete = (c: Copilot) =>
   !!c.name?.trim() &&
   c.emailAccountId != null &&
@@ -51,11 +54,11 @@ export function eligibleFor(action: BulkAction, copilots: Copilot[]): Copilot[] 
     case "pause":
       return copilots.filter(isRunning);
     case "resume":
-      return copilots.filter((c) => c.status === "paused" && isComplete(c));
+      return copilots.filter((c) => statusOf(c) === "paused" && isComplete(c));
     case "archive":
-      return copilots.filter((c) => c.status !== "archived");
+      return copilots.filter((c) => statusOf(c) !== "archived");
     case "unarchive":
-      return copilots.filter((c) => c.status === "archived");
+      return copilots.filter((c) => statusOf(c) === "archived");
     case "duplicate":
     case "delete":
       return copilots;
@@ -127,7 +130,7 @@ export default function CopilotBulkBar({
 
   const count = (action: BulkAction) => eligibleFor(action, selected).length;
   const pausedIncomplete = selected.filter(
-    (c) => c.status === "paused" && !isComplete(c),
+    (c) => statusOf(c) === "paused" && !isComplete(c),
   ).length;
 
   /** "Pause" or "Pause (2)" when it only applies to part of the selection. */
@@ -206,7 +209,7 @@ export default function CopilotBulkBar({
   function successText(action: BulkAction, n: number) {
     const one: Record<BulkAction, string> = {
       pause: "1 copilot paused.",
-      resume: "1 copilot resumed.",
+      resume: "1 copilot re-launched.",
       archive: "1 copilot archived.",
       unarchive: "1 copilot unarchived. It is paused.",
       duplicate: "1 copilot duplicated as a draft.",
@@ -214,7 +217,7 @@ export default function CopilotBulkBar({
     };
     const many: Record<BulkAction, string> = {
       pause: "{count} copilots paused.",
-      resume: "{count} copilots resumed.",
+      resume: "{count} copilots re-launched.",
       archive: "{count} copilots archived.",
       unarchive: "{count} copilots unarchived. They are paused.",
       duplicate: "{count} copilots duplicated as drafts.",
@@ -226,16 +229,16 @@ export default function CopilotBulkBar({
   function confirmText(action: BulkAction) {
     const n = count(action);
     const one: Record<BulkAction, string> = {
-      pause: "Pause 1 copilot? It stops sending until you resume it.",
-      resume: "Resume 1 copilot? It starts sending again.",
+      pause: "Pause 1 copilot? It stops sending until you re-launch it.",
+      resume: "Re-launch 1 copilot? It starts sending again.",
       archive: "Archive 1 copilot? It stops sending.",
       unarchive: "Unarchive 1 copilot? It comes back paused.",
       duplicate: "Duplicate 1 copilot? The copy is a new draft.",
       delete: "Delete 1 copilot? This can't be undone.",
     };
     const many: Record<BulkAction, string> = {
-      pause: "Pause {count} copilots? They stop sending until you resume them.",
-      resume: "Resume {count} copilots? They start sending again.",
+      pause: "Pause {count} copilots? They stop sending until you re-launch them.",
+      resume: "Re-launch {count} copilots? They start sending again.",
       archive: "Archive {count} copilots? They stop sending.",
       unarchive: "Unarchive {count} copilots? They come back paused.",
       duplicate: "Duplicate {count} copilots? Each copy is a new draft.",
@@ -246,7 +249,7 @@ export default function CopilotBulkBar({
 
   const busyText: Record<BulkAction, string> = {
     pause: "Pausing...",
-    resume: "Resuming...",
+    resume: "Re-launching...",
     archive: "Archiving...",
     unarchive: "Unarchiving...",
     duplicate: "Duplicating...",
@@ -254,7 +257,7 @@ export default function CopilotBulkBar({
   };
   const actionText: Record<BulkAction, string> = {
     pause: "Pause",
-    resume: "Resume",
+    resume: "Re-launch",
     archive: "Archive",
     unarchive: "Unarchive",
     duplicate: "Duplicate",
@@ -330,9 +333,9 @@ export default function CopilotBulkBar({
               {pausedIncomplete > 0 && count("resume") === 0 && (
                 <span
                   className="whitespace-nowrap px-2 text-xs text-fg-subtle"
-                  title={t("Complete all setup steps before resuming")}
+                  title={t("Complete all setup steps before re-launching")}
                 >
-                  {t("Can't resume: setup not complete")}
+                  {t("Can't re-launch: setup not complete")}
                 </span>
               )}
             </div>
