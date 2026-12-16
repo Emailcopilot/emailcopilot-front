@@ -19,6 +19,9 @@ import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import ExportLeadsMenu from "@/components/ui/departure/ExportLeadsMenu";
+import DepartureColumnsMenu, {
+  useDepartureColumns,
+} from "@/components/ui/departure/DepartureColumnsMenu";
 import CopilotToolbar, {
   type StatusOption,
   type ViewMode,
@@ -184,6 +187,12 @@ function LeadsPageContent() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const {
+    hidden: hiddenColumns,
+    isVisible,
+    toggle: toggleColumn,
+    reset: resetColumns,
+  } = useDepartureColumns();
   const [loadingAll, setLoadingAll] = useState(false);
   // All leads for one copilot + search, kept while only the status changes.
   const allLeadsCacheRef = useRef<{ key: string; leads: Lead[] } | null>(null);
@@ -474,7 +483,20 @@ function LeadsPageContent() {
           viewMode={viewMode}
           onViewModeChange={setViewMode}
           searchPlaceholder="Search company, email, website or phone..."
-          actions={<ExportLeadsMenu />}
+          actions={
+            <>
+              {viewMode === "list" && (
+                <div className="hidden lg:block">
+                  <DepartureColumnsMenu
+                    hidden={hiddenColumns}
+                    onToggle={toggleColumn}
+                    onReset={resetColumns}
+                  />
+                </div>
+              )}
+              <ExportLeadsMenu />
+            </>
+          }
         />
       </div>
 
@@ -622,30 +644,46 @@ function LeadsPageContent() {
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       Copilot
                     </th>
+                    {isVisible("company") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Company")}
                     </th>
+                    )}
+                    {isVisible("address") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Address")}
                     </th>
+                    )}
+                    {isVisible("website") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Website")}
                     </th>
+                    )}
+                    {isVisible("email") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Email")}
                     </th>
+                    )}
+                    {isVisible("phone") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Phone")}
                     </th>
+                    )}
+                    {isVisible("audience") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 bg-surface text-fg-subtle px-6 py-3">
                       {t("Target Audience")}
                     </th>
+                    )}
+                    {isVisible("sentAt") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Sent at")}
                     </th>
+                    )}
+                    {isVisible("template") && (
                     <th className="sticky top-0 z-30 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5 text-fg-subtle px-6 py-3">
                       {t("Template")}
                     </th>
+                    )}
                     <th className="sticky top-0 right-22 z-40 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] font-normal text-left text-xs leading-5  text-fg-subtle px-6 py-3">
                       {t("Status")}
                     </th>
@@ -674,6 +712,7 @@ function LeadsPageContent() {
                           </Tooltip>
                         </div>
                       </td>
+                      {isVisible("company") && (
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-2">
                           <Tooltip text={lead.companyName}>
@@ -683,6 +722,8 @@ function LeadsPageContent() {
                           </Tooltip>
                         </div>
                       </td>
+                      )}
+                      {isVisible("address") && (
                       <td className="px-6 py-5  ">
                         <div className=" text-fg-subtle hover:text-blue-500  gap-2 hover:bg-blue-50 rounded-lg transition-colors inline-flex items-center ">
                           {lead.address ? (
@@ -701,6 +742,8 @@ function LeadsPageContent() {
                           )}
                         </div>
                       </td>
+                      )}
+                      {isVisible("website") && (
                       <td className="px-6 py-5 ">
                         <div className="flex items-center gap-3">
                           <Tooltip text={lead?.website}>
@@ -715,6 +758,8 @@ function LeadsPageContent() {
                           </Tooltip>
                         </div>
                       </td>
+                      )}
+                      {isVisible("email") && (
                       <td className="px-6 py-5 relative">
                         <a
                           href={`mailto:${lead.email}`}
@@ -734,7 +779,9 @@ function LeadsPageContent() {
                           </Tooltip>
                         </a>
                       </td>
+                      )}
 
+                      {isVisible("phone") && (
                       <td className="px-6 py-5  text-fg-soft">
                         <div className="flex items-center gap-2 group relative ">
                           {lead.phone ? (
@@ -755,6 +802,8 @@ function LeadsPageContent() {
                           )}
                         </div>
                       </td>
+                      )}
+                      {isVisible("audience") && (
                       <td className="px-6 py-5  text-fg-soft">
                         <div className="flex items-center gap-2">
                           {lead.sourceQuery ? (
@@ -773,7 +822,9 @@ function LeadsPageContent() {
                           )}
                         </div>
                       </td>
+                      )}
 
+                      {isVisible("sentAt") && (
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-2">
                           <Tooltip
@@ -791,6 +842,8 @@ function LeadsPageContent() {
                           </Tooltip>
                         </div>
                       </td>
+                      )}
+                      {isVisible("template") && (
                       <td className="px-6 py-5 relative">
                         <div
                           className=" text-fg-subtle   gap-2  rounded-lg transition-colors inline-flex items-center justify-center cursor-pointer"
@@ -808,6 +861,7 @@ function LeadsPageContent() {
                           </div>
                         </div>
                       </td>
+                      )}
                       <td className="px-6 py-5 sticky right-22 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] align-middle transition-colors">
                         <div className="flex items-center gap-2 ">
                           <Tooltip
