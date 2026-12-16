@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { useI18n } from "@/lib/i18n";
 import { useSendFailures } from "@/lib/useSendFailures";
 import FailedBadge from "@/components/ui/copilots/FailedBadge";
+import type { CopilotColumn } from "@/components/ui/ColumnsMenu";
 
 /* ------------------------------------------------------------------ */
 /* Types — trimmed to the fields this component actually reads.       */
@@ -263,6 +264,8 @@ export interface CopilotTableProps {
   onSelectionChange?: (ids: Set<number>) => void;
   readOnly?: boolean;
   className?: string;
+  /** Columns the user hid via the Columns menu. */
+  hiddenColumns?: CopilotColumn[];
 }
 
 function CopilotTable({
@@ -275,8 +278,10 @@ function CopilotTable({
   onSelectionChange,
   readOnly = false,
   className = "",
+  hiddenColumns = [],
 }: CopilotTableProps) {
   const { t } = useI18n();
+  const isVisible = (key: CopilotColumn) => !hiddenColumns.includes(key);
   const sendStats = useSendFailures(copilots);
   const selectable = !!selectedIds && !!onSelectionChange;
   // Every copilot can be selected; the bulk bar only offers the actions that fit.
@@ -367,14 +372,18 @@ function CopilotTable({
               <th className="sticky top-0 z-40 w-px rounded-tl-lg bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Copilots")}
               </th>
+              {isVisible("workflow") && (<>
               <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
               <th className="sticky top-0 z-40 w-px bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Workflow status")}
               </th>
+              </>)}
+              {isVisible("sent") && (<>
               <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
               <th className="sticky top-0 z-40 w-px bg-surface shadow-[inset_0_-1px_0_var(--color-line)] whitespace-nowrap px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Sent")}
               </th>
+              </>)}
               <th aria-hidden className="sticky top-0 z-40 w-1/4 bg-surface p-0 shadow-[inset_0_-1px_0_var(--color-line)]" />
               <th className="w-px whitespace-nowrap sticky right-22 top-0 z-50 bg-surface shadow-[inset_0_-1px_0_var(--color-line)] px-5 py-2.5 text-left font-normal text-xs leading-5 text-fg-subtle">
                 {t("Status")}
@@ -442,6 +451,7 @@ function CopilotTable({
                       )}
                     </div>
                   </td>
+                  {isVisible("workflow") && (<>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td
                     className="w-px whitespace-nowrap px-5 py-4 align-middle"
@@ -455,6 +465,8 @@ function CopilotTable({
                       />
                     </div>
                   </td>
+                  </>)}
+                  {isVisible("sent") && (<>
                   <td aria-hidden className="w-1/4 p-0" />
                   <td className="w-px whitespace-nowrap px-5 py-4 text-sm align-middle text-fg">
                     <div className="flex flex-col items-start gap-1">
@@ -466,6 +478,7 @@ function CopilotTable({
                       />
                     </div>
                   </td>
+                  </>)}
                   <td aria-hidden className="w-1/4 p-0" />
                   <td className={`w-px whitespace-nowrap sticky right-22 ${stickyBg(copilot.id)} z-40 shadow-[inset_0_-1px_0_var(--color-line)] [tr:last-child>&]:shadow-none px-5 py-4 align-middle`}>
                     {/* <StatusBadge status={copilot.status} /> */}
