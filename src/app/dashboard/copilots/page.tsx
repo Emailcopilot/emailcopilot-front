@@ -10,6 +10,10 @@ import CopilotTable, {
 import CopilotCardsList from "@/components/layout/features/copilots/CopilotCardsList";
 import CopilotBulkBar from "@/components/ui/copilots/CopilotBulkBar";
 import CopilotToolbar from "@/components/ui/copilots/CopilotToolBar";
+import ColumnsMenu, {
+  COPILOT_COLUMNS,
+  useCopilotColumns,
+} from "@/components/ui/ColumnsMenu";
 import TemplatesPagination from "@/components/ui/templates/Pagination";
 import { useRowsPerPage } from "@/lib/hooks";
 import DashboardHeader from "@/components/layout/DashboardHeader";
@@ -36,6 +40,11 @@ export default function CopilotsPage() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
+  const {
+    hidden: hiddenColumns,
+    toggle: toggleColumn,
+    reset: resetColumns,
+  } = useCopilotColumns();
 
   // Bulk selection: check rows or cards, then act on them in one go.
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -184,6 +193,19 @@ export default function CopilotsPage() {
             onStatusChange={setStatus}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
+            actions={
+              viewMode === "list" && (
+                <div className="hidden md:block">
+                  <ColumnsMenu
+                    columns={COPILOT_COLUMNS}
+                    locked={["Copilots", "Status", "Actions"]}
+                    hidden={hiddenColumns}
+                    onToggle={toggleColumn}
+                    onReset={resetColumns}
+                  />
+                </div>
+              )
+            }
           />
         </div>
       )}
@@ -247,6 +269,7 @@ export default function CopilotsPage() {
                 readOnly={isDemo}
                 selectedIds={selectedIds}
                 onSelectionChange={setSelectedIds}
+                hiddenColumns={hiddenColumns}
               />
             </div>
           </>
