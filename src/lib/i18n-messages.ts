@@ -255,6 +255,10 @@ const nl: Messages = {
   "{n} a day":
     "{n} per dag",
   "Export leads": "Leads exporteren",
+  "Columns": "Kolommen",
+  "Show columns": "Kolommen tonen",
+  "Reset to default": "Standaard herstellen",
+  "Always shown": "Altijd zichtbaar",
   "All leads of all copilots, optionally within a date range.": "Alle leads van alle copilots, eventueel binnen een periode.",
   "This month": "Deze maand",
   "The end date must be on or after the start date.": "De einddatum moet op of na de startdatum liggen.",
@@ -1467,6 +1471,10 @@ const de: Messages = {
   "{n} a day":
     "{n} pro Tag",
   "Export leads": "Leads exportieren",
+  "Columns": "Spalten",
+  "Show columns": "Spalten anzeigen",
+  "Reset to default": "Auf Standard zurücksetzen",
+  "Always shown": "Immer sichtbar",
   "All leads of all copilots, optionally within a date range.": "Alle Leads aller Copilots, optional in einem Zeitraum.",
   "This month": "Dieser Monat",
   "The end date must be on or after the start date.": "Das Enddatum muss am oder nach dem Startdatum liegen.",
@@ -2695,6 +2703,10 @@ const fr: Messages = {
   "{n} a day":
     "{n} par jour",
   "Export leads": "Exporter les leads",
+  "Columns": "Colonnes",
+  "Show columns": "Afficher les colonnes",
+  "Reset to default": "Rétablir par défaut",
+  "Always shown": "Toujours affiché",
   "All leads of all copilots, optionally within a date range.": "Tous les leads de tous les copilots, éventuellement sur une période.",
   "This month": "Ce mois-ci",
   "The end date must be on or after the start date.": "La date de fin doit être égale ou postérieure à la date de début.",
@@ -3921,6 +3933,10 @@ const es: Messages = {
   "{n} a day":
     "{n} al día",
   "Export leads": "Exportar leads",
+  "Columns": "Columnas",
+  "Show columns": "Mostrar columnas",
+  "Reset to default": "Restablecer valores predeterminados",
+  "Always shown": "Siempre visible",
   "All leads of all copilots, optionally within a date range.": "Todos los leads de todos los copilots, opcionalmente en un rango de fechas.",
   "This month": "Este mes",
   "The end date must be on or after the start date.": "La fecha final debe ser igual o posterior a la inicial.",
