@@ -19,9 +19,10 @@ import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import ExportLeadsMenu from "@/components/ui/departure/ExportLeadsMenu";
-import DepartureColumnsMenu, {
+import ColumnsMenu, {
+  DEPARTURE_COLUMNS,
   useDepartureColumns,
-} from "@/components/ui/departure/DepartureColumnsMenu";
+} from "@/components/ui/ColumnsMenu";
 import CopilotToolbar, {
   type StatusOption,
   type ViewMode,
@@ -487,7 +488,9 @@ function LeadsPageContent() {
             <>
               {viewMode === "list" && (
                 <div className="hidden lg:block">
-                  <DepartureColumnsMenu
+                  <ColumnsMenu
+                    columns={DEPARTURE_COLUMNS}
+                    locked={["Copilot", "Status", "Actions"]}
                     hidden={hiddenColumns}
                     onToggle={toggleColumn}
                     onReset={resetColumns}

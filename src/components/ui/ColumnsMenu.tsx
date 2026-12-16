@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Columns3, Lock } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
+export interface ColumnOption<K extends string = string> {
+  key: K;
+  label: string;
+}
+
 /** Departure table columns the user can show or hide. */
 export const DEPARTURE_COLUMNS = [
   { key: "company", label: "Company" },
@@ -18,18 +23,20 @@ export const DEPARTURE_COLUMNS = [
 
 export type DepartureColumn = (typeof DEPARTURE_COLUMNS)[number]["key"];
 
-/** Columns that are always shown (not in the toggle list). */
-const LOCKED_COLUMNS = ["Copilot", "Status", "Actions"] as const;
+/** Copilots table columns the user can show or hide. */
+export const COPILOT_COLUMNS = [
+  { key: "workflow", label: "Workflow status" },
+  { key: "sent", label: "Sent" },
+] as const;
 
-const STORAGE_KEY = "emailcopilot.departure.hiddenColumns";
-const KEYS = DEPARTURE_COLUMNS.map((c) => c.key) as string[];
+export type CopilotColumn = (typeof COPILOT_COLUMNS)[number]["key"];
 
-function readHidden(): DepartureColumn[] {
+function readHidden<K extends string>(storageKey: string, keys: readonly K[]): K[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed)
-      ? (parsed.filter((k) => KEYS.includes(k)) as DepartureColumn[])
+      ? (parsed.filter((k) => keys.includes(k)) as K[])
       : [];
   } catch {
     return [];
@@ -37,32 +44,37 @@ function readHidden(): DepartureColumn[] {
 }
 
 /**
- * Which Departure columns are hidden, remembered per browser.
+ * Which table columns are hidden, remembered per browser under `storageKey`.
  * All columns are visible until the user hides some.
  */
-export function useDepartureColumns() {
-  const [hidden, setHidden] = useState<DepartureColumn[]>([]);
+export function useHiddenColumns<K extends string>(
+  storageKey: string,
+  columns: readonly ColumnOption<K>[],
+) {
+  const [hidden, setHidden] = useState<K[]>([]);
 
   useEffect(() => {
-    setHidden(readHidden());
-  }, []);
+    setHidden(readHidden(storageKey, columns.map((c) => c.key)));
+    // columns are module constants
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storageKey]);
 
-  const save = useCallback((next: DepartureColumn[]) => {
-    setHidden(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // storage unavailable: the choice lasts until reload
-    }
-  }, []);
-
-  const isVisible = useCallback(
-    (key: DepartureColumn) => !hidden.includes(key),
-    [hidden],
+  const save = useCallback(
+    (next: K[]) => {
+      setHidden(next);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // storage unavailable: the choice lasts until reload
+      }
+    },
+    [storageKey],
   );
 
+  const isVisible = useCallback((key: K) => !hidden.includes(key), [hidden]);
+
   const toggle = useCallback(
-    (key: DepartureColumn) =>
+    (key: K) =>
       save(
         hidden.includes(key)
           ? hidden.filter((k) => k !== key)
@@ -76,14 +88,34 @@ export function useDepartureColumns() {
   return { hidden, isVisible, toggle, reset };
 }
 
-/** "Columns" button + dropdown with a checkbox per column. */
-export default function DepartureColumnsMenu({
+/** Departure: which columns are hidden (Copilot, Status, Actions always shown). */
+export function useDepartureColumns() {
+  return useHiddenColumns(
+    "emailcopilot.departure.hiddenColumns",
+    DEPARTURE_COLUMNS,
+  );
+}
+
+/** Copilots: which columns are hidden (Copilots, Status, Actions always shown). */
+export function useCopilotColumns() {
+  return useHiddenColumns("emailcopilot.copilots.hiddenColumns", COPILOT_COLUMNS);
+}
+
+/**
+ * "Columns" button + dropdown with a checkbox per column. `locked` columns
+ * are listed greyed out with a lock (always shown).
+ */
+export default function ColumnsMenu<K extends string>({
+  columns,
+  locked,
   hidden,
   onToggle,
   onReset,
 }: {
-  hidden: DepartureColumn[];
-  onToggle: (key: DepartureColumn) => void;
+  columns: readonly ColumnOption<K>[];
+  locked: readonly string[];
+  hidden: K[];
+  onToggle: (key: K) => void;
   onReset: () => void;
 }) {
   const { t } = useI18n();
@@ -132,17 +164,17 @@ export default function DepartureColumnsMenu({
             {t("Show columns")}
           </p>
           <ul>
-            {LOCKED_COLUMNS.map((label) => (
+            {locked.map((label) => (
               <li
                 key={label}
                 className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-fg-subtle"
                 title={t("Always shown")}
               >
                 <Lock size={14} className="shrink-0" />
-                {label === "Copilot" ? label : t(label)}
+                {t(label)}
               </li>
             ))}
-            {DEPARTURE_COLUMNS.map(({ key, label }) => {
+            {columns.map(({ key, label }) => {
               const checked = !hidden.includes(key);
               return (
                 <li key={key}>
