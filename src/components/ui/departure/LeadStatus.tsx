@@ -31,8 +31,10 @@ function LeadStatus({
   isSmall?: boolean;
 }) {
   const { t } = useI18n();
-  const style = STATUS_STYLES[status] ?? DEFAULT_STYLE;
-  const isFailed = status === "failed";
+  // Bounced emails count as Failed (same as in the CSV/PDF export).
+  const shown = status === "bounced" ? "failed" : status;
+  const style = STATUS_STYLES[shown] ?? DEFAULT_STYLE;
+  const isFailed = shown === "failed";
 
   return (
     <div
@@ -43,7 +45,7 @@ function LeadStatus({
     >
       {isFailed && <AlertCircle size={isSmall ? 10 : 12} className="shrink-0" />}
       <span className="line-clamp-1">
-        {STATUS_LABELS[status] ? t(STATUS_LABELS[status]) : status || t("Sent")}
+        {STATUS_LABELS[shown] ? t(STATUS_LABELS[shown]) : shown || t("Sent")}
       </span>
     </div>
   );
