@@ -7,6 +7,10 @@ interface EmailPreviewCardProps {
   subject?: string;
   body?: string;
   onClose?: () => void;
+  /** Header text; defaults to the template preview title. */
+  title?: string;
+  /** Optional line above the subject, e.g. who already sent this email. */
+  notice?: React.ReactNode;
 }
 
 function stripHtml(html: string) {
@@ -33,6 +37,8 @@ Would you be open to a quick 15-minute call next week to explore this?
 Best regards,
 {{sender_name}}`,
   onClose,
+  title,
+  notice,
 }: EmailPreviewCardProps) {
   const { t } = useI18n();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -47,7 +53,7 @@ Best regards,
         <div className="flex items-center justify-center gap-2 py-3.5 border-b border-line-subtle relative">
           <Mail size={14} className="text-fg-subtle" />
           <span className="text-xs md:text-sm font-medium text-fg-soft">
-            Intro – Book More Appointments
+            {title ?? "Intro – Book More Appointments"}
           </span>
           <button
             type="button"
@@ -61,6 +67,12 @@ Best regards,
         {/* Content */}
         {/* Mobile: compact card with "View full message"; desktop: bigger, full message (scrolls if long). */}
         <div className="p-5 md:p-7 space-y-4 md:space-y-5 max-h-76 md:max-h-[75vh] overflow-y-auto">
+          {notice && (
+            <div className="rounded-lg bg-primary-light px-3 py-2.5 text-xs md:text-sm text-fg-soft">
+              {notice}
+            </div>
+          )}
+
           {/* Subject line */}
           <div className="space-y-1">
             <p className="text-xs md:text-sm font-semibold text-fg">{t("Subject line")}</p>

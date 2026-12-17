@@ -55,6 +55,19 @@ export type Lead = {
   sentAt: string | null;
   templateId: number | null;
   suppressed: boolean;
+  /** Why the lead was skipped or failed, e.g. "Already contacted from an @achieve.nl account". */
+  errorMessage?: string | null;
+  /** Only on GET /leads/:id: the email a colleague already sent to this address. */
+  previousContact?: PreviousContact | null;
+};
+
+export type PreviousContact = {
+  fromEmail: string;
+  fromName?: string | null;
+  toEmail?: string | null;
+  subject: string;
+  body: string;
+  sentAt: string;
 };
 
 export type PaginatedMeta = {
