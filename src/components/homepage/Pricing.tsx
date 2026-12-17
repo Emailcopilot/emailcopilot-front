@@ -286,8 +286,16 @@ function Pricing({ plans }: PricingProps) {
   const startingAnnualPrice =
     annualPrices.length > 0 ? Math.min(...annualPrices) : null;
   // The free trial is a month of Business Class.
-  const trialPlanPrice =
-    plans.find((plan) => plan.id === TRIAL_PLAN_ID)?.price ?? null;
+  const trialPlan = plans.find((plan) => plan.id === TRIAL_PLAN_ID);
+  const trialPlanPrice = trialPlan?.price ?? null;
+  // After the free month: the yearly price on the Annual tab.
+  const trialPlanAnnualPrice = trialPlan?.annual?.price ?? null;
+  const trialAfterPrice =
+    isAnnual && trialPlanAnnualPrice != null
+      ? `${formatEuro(trialPlanAnnualPrice)} / year`
+      : trialPlanPrice != null
+        ? `${formatEuro(trialPlanPrice)} / month`
+        : null;
 
   return (
     <section
@@ -526,11 +534,10 @@ function Pricing({ plans }: PricingProps) {
         })}
       </div>
 
-      {trialPlanPrice != null && (
+      {trialAfterPrice != null && (
         <p className="mt-8 text-center text-xs text-gray-500">
-          When your first month ends, keep Business Class at{" "}
-          {formatEuro(trialPlanPrice)} / month, switch plan, or stop. You are
-          never charged without choosing to.
+          When your first month ends, keep Business Class at {trialAfterPrice},
+          switch plan, or stop. You are never charged without choosing to.
         </p>
       )}
 
