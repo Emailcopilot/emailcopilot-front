@@ -80,7 +80,15 @@ function reasonText(
 function matchesStatus(lead: Lead, status: string) {
   if (status === "all") return true;
   if (status === "excluded") return !!lead.suppressed;
-  return !lead.suppressed && (lead.status || "sent") === status;
+  const leadStatus = lead.status === "bounced" ? "failed" : lead.status || "sent";
+  return !lead.suppressed && leadStatus === status;
+}
+
+/** Reason from the back-end for a failed, bounced or skipped lead (Freedcamp "a reason per lead"). */
+function failureReason(lead: Lead): string | null {
+  if (lead.suppressed || !lead.errorMessage?.trim()) return null;
+  if (!["failed", "bounced", "skipped"].includes(lead.status)) return null;
+  return lead.errorMessage.trim();
 }
 
 const MOCK_META: PaginatedMeta = {
@@ -937,7 +945,7 @@ function LeadsPageContent() {
                       <td className="px-6 py-5 sticky right-22 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] align-middle transition-colors">
                         <div className="flex items-center gap-2 ">
                           <Tooltip
-                            wide={isAlreadyContacted(lead)}
+                            wide={!!failureReason(lead)}
                             onShow={
                               isAlreadyContacted(lead)
                                 ? () => loadPreviousContact(lead)
@@ -956,12 +964,16 @@ function LeadsPageContent() {
                                     </span>
                                   )}
                                 </>
+                              ) : failureReason(lead) ? (
+                                failureReason(lead)
                               ) : lead.suppressed ? (
                                 t("Excluded")
                               ) : (
                                 t(
-                                  lead.status.charAt(0).toUpperCase() +
-                                    lead.status.slice(1) || "Sent",
+                                  lead.status === "bounced"
+                                    ? "Failed"
+                                    : lead.status.charAt(0).toUpperCase() +
+                                        lead.status.slice(1) || "Sent",
                                 )
                               )
                             }
