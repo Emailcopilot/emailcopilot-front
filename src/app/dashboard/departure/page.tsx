@@ -4,7 +4,7 @@ import { Suspense, useState, useEffect, useRef, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { Users, Search } from "lucide-react";
 import { leadsApi } from "@/lib/api";
-import type { Lead, PaginatedMeta } from "@/lib/types";
+import type { Lead, PaginatedMeta, PreviousContact } from "@/lib/types";
 import LeadStatus from "@/components/ui/departure/LeadStatus";
 import LeadMenu, { getHiddenLeadIds } from "@/components/ui/departure/LeadMenu";
 import { Pagination } from "@/components/ui/Pagination";
@@ -52,6 +52,30 @@ const LEAD_STATUS_OPTIONS: StatusOption[] = [
 // filter we load every lead (limit max 100 per page) and filter here.
 // Switch this to a normal paged request once the back-end filters.
 const API_STATUS_FILTER = false;
+
+/** Skipped because someone on the team already emailed this address (Freedcamp Task 8). */
+function isAlreadyContacted(lead: Lead) {
+  return (
+    !lead.suppressed &&
+    lead.status === "skipped" &&
+    !!lead.errorMessage?.startsWith("Already contacted")
+  );
+}
+
+/** The back-end reason in the app language (falls back to the original text). */
+function reasonText(
+  message: string,
+  t: (key: string, params?: Record<string, string | number>) => string,
+) {
+  const domain = message.match(/^Already contacted from an (\S+) account$/);
+  if (domain) {
+    return t("Already contacted from an {domain} account", { domain: domain[1] });
+  }
+  if (message === "Already contacted through another copilot") {
+    return t("Already contacted through another copilot");
+  }
+  return message;
+}
 
 function matchesStatus(lead: Lead, status: string) {
   if (status === "all") return true;
@@ -108,9 +132,14 @@ function computeTooltipPosition(
 function Tooltip({
   text,
   children,
+  wide = false,
+  onShow,
 }: {
-  text: string | null | undefined;
+  text: React.ReactNode;
   children: React.ReactNode;
+  /** Wider bubble without capitalisation, for a sentence with an email address. */
+  wide?: boolean;
+  onShow?: () => void;
 }) {
   const triggerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -138,7 +167,10 @@ function Tooltip({
     <div
       ref={triggerRef}
       className="relative inline-block"
-      onMouseEnter={() => setVisible(true)}
+      onMouseEnter={() => {
+        setVisible(true);
+        onShow?.();
+      }}
       onMouseLeave={() => setVisible(false)}
     >
       {children}
@@ -149,10 +181,10 @@ function Tooltip({
             ref={tooltipRef}
             role="tooltip"
             style={{ position: "fixed", top: coords.top, left: coords.left }}
-            className="min-w-30 max-w-40 pointer-events-none border border-line-subtle
+            className={`${wide ? "w-60" : "min-w-30 max-w-40 capitalize"} pointer-events-none border border-line-subtle
                        px-3 py-1.5 rounded-md bg-surface text-fg-soft text-[10px]
-                       text-center shadow-md whitespace-normal wrap-break-word capitalize
-                       z-9999"
+                       text-center shadow-md whitespace-normal wrap-break-word
+                       z-9999`}
           >
             {text}
             <div
@@ -202,12 +234,48 @@ function LeadsPageContent() {
     subject?: string;
     body?: string;
   } | null>(null);
+  // Email a colleague already sent, per lead id (null = none found).
+  const [previousContacts, setPreviousContacts] = useState<
+    Record<number, PreviousContact | null>
+  >({});
+  const loadingPreviousRef = useRef(new Set<number>());
+  const [previewSender, setPreviewSender] = useState<PreviousContact | null>(null);
+
+  const loadPreviousContact = async (
+    lead: Lead,
+  ): Promise<PreviousContact | null> => {
+    if (lead.id in previousContacts) return previousContacts[lead.id];
+    if (isDemo || loadingPreviousRef.current.has(lead.id)) return null;
+    loadingPreviousRef.current.add(lead.id);
+    try {
+      const res = await leadsApi.getById(lead.id);
+      const data = res.data?.data || res.data;
+      const contact: PreviousContact | null = data?.previousContact ?? null;
+      setPreviousContacts((prev) => ({ ...prev, [lead.id]: contact }));
+      return contact;
+    } catch {
+      return null;
+    } finally {
+      loadingPreviousRef.current.delete(lead.id);
+    }
+  };
   const abortControllerRef = useRef<AbortController | null>(null);
   const requestSeqRef = useRef(0);
 
   const handleShowPreview = async (lead: Lead) => {
     setActiveLeadId(lead.id);
     setTemplateData(null);
+    setPreviewSender(null);
+
+    // Already emailed by a colleague: show that email instead of the template.
+    if (isAlreadyContacted(lead)) {
+      const contact = await loadPreviousContact(lead);
+      if (contact) {
+        setPreviewSender(contact);
+        setTemplateData({ subject: contact.subject, body: contact.body });
+        return;
+      }
+    }
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -247,6 +315,7 @@ function LeadsPageContent() {
   const handleClosePreview = () => {
     setActiveLeadId(null);
     setTemplateData(null);
+    setPreviewSender(null);
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
@@ -868,13 +937,33 @@ function LeadsPageContent() {
                       <td className="px-6 py-5 sticky right-22 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] align-middle transition-colors">
                         <div className="flex items-center gap-2 ">
                           <Tooltip
+                            wide={isAlreadyContacted(lead)}
+                            onShow={
+                              isAlreadyContacted(lead)
+                                ? () => loadPreviousContact(lead)
+                                : undefined
+                            }
                             text={
-                              lead.suppressed
-                                ? t("Excluded")
-                                : t(
-                                    lead.status.charAt(0).toUpperCase() +
-                                      lead.status.slice(1) || "Sent",
-                                  )
+                              isAlreadyContacted(lead) ? (
+                                <>
+                                  <span className="block font-semibold">
+                                    {reasonText(lead.errorMessage!, t)}
+                                  </span>
+                                  {previousContacts[lead.id] && (
+                                    <span className="block">
+                                      {previousContacts[lead.id]!.fromEmail} ·{" "}
+                                      {formatDateTime(previousContacts[lead.id]!.sentAt)}
+                                    </span>
+                                  )}
+                                </>
+                              ) : lead.suppressed ? (
+                                t("Excluded")
+                              ) : (
+                                t(
+                                  lead.status.charAt(0).toUpperCase() +
+                                    lead.status.slice(1) || "Sent",
+                                )
+                              )
                             }
                           >
                             <LeadStatus
@@ -923,6 +1012,15 @@ function LeadsPageContent() {
 
       {activeLeadId && (
         <EmailPreviewCard
+          title={previewSender ? t("Already sent by a colleague") : undefined}
+          notice={
+            previewSender
+              ? t("Sent by {email} on {date}", {
+                  email: previewSender.fromEmail,
+                  date: formatDateTime(previewSender.sentAt),
+                })
+              : undefined
+          }
           subject={
             templateData?.subject ||
             (templateData === null ? t("Loading...") : undefined)
