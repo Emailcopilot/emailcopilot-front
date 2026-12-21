@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     "http://localhost:3000",
     "local.emailcopilot.io",
   ],
+  async redirects() {
+    return [{ source: "/pricing", destination: "/#pricing", permanent: true }];
+  },
 };
 
 export default nextConfig;
