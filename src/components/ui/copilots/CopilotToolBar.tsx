@@ -277,9 +277,11 @@ function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
 export interface CopilotToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
-  status: string;
-  onStatusChange: (value: string) => void;
+  status?: string;
+  onStatusChange?: (value: string) => void;
   statusOptions?: StatusOption[];
+  /** Replaces the single-select status dropdown (e.g. Departure's multi-select filter). */
+  statusControl?: React.ReactNode;
   // tag: string;
   // onTagChange: (value: string) => void;
   // tagOptions?: TagOption[];
@@ -298,6 +300,7 @@ function CopilotToolbar({
   status,
   onStatusChange,
   statusOptions,
+  statusControl,
   // tag,
   // onTagChange,
   // tagOptions,
@@ -324,11 +327,13 @@ function CopilotToolbar({
         />
       </div>
 
-      <StatusDropdown
-        value={status}
-        onChange={onStatusChange}
-        options={statusOptions}
-      />
+      {statusControl ?? (
+        <StatusDropdown
+          value={status ?? "all"}
+          onChange={onStatusChange ?? (() => {})}
+          options={statusOptions}
+        />
+      )}
       {/* <TagsDropdown
         value={tag}
         onChange={onTagChange}

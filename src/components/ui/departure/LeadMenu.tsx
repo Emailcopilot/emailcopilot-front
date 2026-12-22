@@ -2,17 +2,21 @@
 
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Ban, MailCheck, Printer, Trash2, MoreVertical, X } from "lucide-react";
+import { Ban, MailCheck, Printer, Trash2, MoreVertical, X, Flag, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { leadsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { isDemoMutationBlocked } from "@/lib/demo/demo-storage";
 import type { Lead } from "@/lib/types";
+import { canSetStatus } from "@/lib/lead-statuses";
+import { SetterStatusOptions, useSetterStatus, type LeadPatch } from "./SetterStatusPicker";
 
 interface LeadMenuProps {
   lead: Lead;
   onDeleted: (id: number) => void;
   onSuppressionChange: (id: number, suppressed: boolean) => void;
+  /** Setter status changed via the "Status" item (cards view and mobile hide the table). */
+  onStatusUpdated?: (id: number, patch: LeadPatch) => void;
   /** Tour: keep the menu open while the "actions" step is active. */
   forceOpen?: boolean;
   /** Tour: anchor key placed on the open menu panel. */
@@ -87,6 +91,7 @@ export default function LeadMenu({
   lead,
   onDeleted,
   onSuppressionChange,
+  onStatusUpdated,
   forceOpen = false,
   dataTour,
 }: LeadMenuProps) {
@@ -97,6 +102,13 @@ export default function LeadMenu({
   const menuRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ top: 0, left: 0 });
   const [positioned, setPositioned] = useState(false);
+  const [view, setView] = useState<"actions" | "status">("actions");
+  const applyStatus = useSetterStatus((id, patch) => {
+    if (patch.suppressed !== undefined) onSuppressionChange(id, patch.suppressed);
+    onStatusUpdated?.(id, patch);
+  });
+  const showStatus = !!onStatusUpdated && canSetStatus(lead);
+  const panelWidth = view === "status" ? 224 : 176;
 
   // Glue the panel to its trigger on open and keep it there while the page
   // scrolls. A hidden trigger (the off-screen mobile/desktop twin) yields a
@@ -104,12 +116,13 @@ export default function LeadMenu({
   useEffect(() => {
     if (!open) {
       setPositioned(false);
+      setView("actions");
       return;
     }
     const update = () => {
       const rect = ref.current?.getBoundingClientRect();
       if (!rect || rect.width === 0 || rect.height === 0) return;
-      setPosition({ top: rect.bottom + 4, left: rect.right - 176 });
+      setPosition({ top: rect.bottom + 4, left: Math.max(8, rect.right - panelWidth) });
       setPositioned(true);
     };
     update();
@@ -119,7 +132,7 @@ export default function LeadMenu({
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
-  }, [open]);
+  }, [open, panelWidth]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -212,9 +225,34 @@ export default function LeadMenu({
             ref={menuRef}
             role="menu"
             data-tour={dataTour}
-            className="fixed w-44 bg-surface border border-line rounded-xl shadow-lg z-[9999] py-1 overflow-hidden"
+            className={`fixed ${view === "status" ? "" : "w-44 py-1"} bg-surface border border-line rounded-xl shadow-lg z-[9999] overflow-hidden`}
             style={{ top: position.top, left: position.left }}
           >
+            {view === "status" ? (
+              <SetterStatusOptions
+                lead={lead}
+                onBack={() => setView("actions")}
+                onPick={async (next, date) => {
+                  setInternalOpen(false);
+                  await applyStatus(lead, next, date);
+                }}
+              />
+            ) : (
+            <>
+            {showStatus && (
+              <button
+                role="menuitem"
+                onMouseDown={(e) => {
+                  e.stopPropagation();
+                  setView("status");
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-fg-2 hover:bg-subtle transition-colors"
+              >
+                <Flag size={13} />
+                <span className="flex-1 text-left">{t("Status")}</span>
+                <ChevronRight size={13} className="text-fg-faint" />
+              </button>
+            )}
             {lead.suppressed ? (
               <button
                 role="menuitem"
@@ -263,6 +301,8 @@ export default function LeadMenu({
               <Trash2 size={13} />
               {t("Delete")}
             </button>
+            </>
+            )}
           </div>,
           document.body,
         )}
