@@ -15,6 +15,7 @@ import {
   copilotStatusOf,
   formatFollowUpDate,
   isSetterStatus,
+  shownStatusOf,
 } from "@/lib/lead-statuses";
 import LeadStatus from "./LeadStatus";
 
@@ -100,9 +101,7 @@ export function SetterStatusOptions({
   onBack?: () => void;
 }) {
   const { t } = useI18n();
-  const current = isSetterStatus(lead.setterStatus ?? lead.status)
-    ? (lead.setterStatus ?? lead.status)
-    : null;
+  const current = isSetterStatus(shownStatusOf(lead)) ? shownStatusOf(lead) : null;
   const [askDate, setAskDate] = useState(false);
   const [date, setDate] = useState(lead.followUpDate?.slice(0, 10) ?? "");
 
@@ -225,7 +224,7 @@ export default function LeadStatusCell({
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const status = lead.status || "sent";
+  const status = shownStatusOf(lead);
   const editable = canSetStatus(lead);
 
   useEffect(() => {
@@ -265,7 +264,7 @@ export default function LeadStatusCell({
 
   const badge = <LeadStatus status={status} isSmall={isSmall} />;
   const dateLine =
-    lead.status === "follow_up" && lead.followUpDate ? (
+    status === "follow_up" && lead.followUpDate ? (
       <span className={`whitespace-nowrap text-fg-muted ${isSmall ? "text-[10px]" : "text-xs"}`}>
         {formatFollowUpDate(lead.followUpDate, locale)}
       </span>

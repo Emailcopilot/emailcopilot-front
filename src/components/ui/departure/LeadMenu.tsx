@@ -8,7 +8,7 @@ import { leadsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { isDemoMutationBlocked } from "@/lib/demo/demo-storage";
 import type { Lead } from "@/lib/types";
-import { canSetStatus } from "@/lib/lead-statuses";
+import { canSetStatus, shownStatusOf } from "@/lib/lead-statuses";
 import { SetterStatusOptions, useSetterStatus, type LeadPatch } from "./SetterStatusPicker";
 
 interface LeadMenuProps {
@@ -72,7 +72,7 @@ function exportLeadCsv(lead: Lead) {
     lead.website,
     lead.address,
     lead.sourceQuery,
-    lead.status,
+    shownStatusOf(lead),
     lead.sentAt,
   ];
   const csv = [headers, row.map(escapeCsvCell).join(",")].join("\n");

@@ -5,6 +5,7 @@ import type { Lead } from "@/lib/types";
 import NoData from "./NoData";
 import { useI18n } from "@/lib/i18n";
 import LeadStatus from "../departure/LeadStatus";
+import { shownStatusOf } from "@/lib/lead-statuses";
 import { getHiddenLeadIds } from "../departure/LeadMenu";
 
 export default function DepartureCard({
@@ -47,7 +48,7 @@ export default function DepartureCard({
                   {formatDateTime(item.createdAt)}
                 </td>
                 <td className="py-3 text-right w-[1%] whitespace-nowrap">
-                  <LeadStatus status={item.status || "sent"} isSmall />
+                  <LeadStatus status={shownStatusOf(item)} isSmall />
                 </td>
               </tr>
             ))}

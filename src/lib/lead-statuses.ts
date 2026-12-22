@@ -88,6 +88,11 @@ export function copilotStatusOf(lead: Lead): string {
   return lead.copilotStatus || (isSetterStatus(lead.status) ? "sent" : lead.status) || "sent";
 }
 
+/** The status to show: the setter status when one is set, otherwise the copilot status. */
+export function shownStatusOf(lead: Lead): string {
+  return lead.setterStatus || lead.status || "sent";
+}
+
 /** A setter can only set a status once the copilot has sent the email. */
 export function canSetStatus(lead: Lead): boolean {
   const s = copilotStatusOf(lead);
