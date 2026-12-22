@@ -24,9 +24,15 @@ import ColumnsMenu, {
   useDepartureColumns,
 } from "@/components/ui/ColumnsMenu";
 import CopilotToolbar, {
-  type StatusOption,
   type ViewMode,
 } from "@/components/ui/copilots/CopilotToolBar";
+import LeadStatusFilter from "@/components/ui/departure/LeadStatusFilter";
+import LeadStatusCell, { type LeadPatch } from "@/components/ui/departure/SetterStatusPicker";
+import {
+  ALL_FILTER_VALUES,
+  EXCLUDED_FILTER,
+  LEAD_STATUS_LABELS,
+} from "@/lib/lead-statuses";
 import { useDemoMode } from "@/lib/demo/demo-mode";
 import { useTour } from "@/components/tour";
 import {
@@ -36,22 +42,6 @@ import {
   DEMO_POPUP_COPILOTS,
 } from "@/lib/demo/demo-data";
 import type { DemoPopupCopilot } from "@/lib/demo/demo-data";
-
-/** Lead status filter. "excluded" = suppressed leads (any status). */
-const LEAD_STATUS_OPTIONS: StatusOption[] = [
-  { value: "all", label: "All status", dotClassName: "bg-blue-500" },
-  { value: "new", label: "New", dotClassName: "bg-blue-500" },
-  { value: "sent", label: "Sent", dotClassName: "bg-emerald-500" },
-  { value: "replied", label: "Replied", dotClassName: "bg-violet-500" },
-  { value: "skipped", label: "Skipped", dotClassName: "bg-slate-400" },
-  { value: "failed", label: "Failed", dotClassName: "bg-rose-500" },
-  { value: "excluded", label: "Excluded", dotClassName: "bg-orange-500" },
-];
-
-// The API ignores ?status= (Freedcamp "Status Filters"), so for a status
-// filter we load every lead (limit max 100 per page) and filter here.
-// Switch this to a normal paged request once the back-end filters.
-const API_STATUS_FILTER = false;
 
 /** Skipped because someone on the team already emailed this address (Freedcamp Task 8). */
 function isAlreadyContacted(lead: Lead) {
@@ -77,11 +67,23 @@ function reasonText(
   return message;
 }
 
-function matchesStatus(lead: Lead, status: string) {
-  if (status === "all") return true;
-  if (status === "excluded") return !!lead.suppressed;
+/** Demo mode only: the real filter runs in the API (?status=a,b&excluded=true). */
+function matchesStatusFilter(lead: Lead, filter: string[]) {
+  const statuses = filter.filter((f) => f !== EXCLUDED_FILTER);
+  if (filter.includes(EXCLUDED_FILTER) && !lead.suppressed) return false;
+  if (statuses.length === 0) return true;
   const leadStatus = lead.status === "bounced" ? "failed" : lead.status || "sent";
-  return !lead.suppressed && leadStatus === status;
+  return statuses.includes(leadStatus);
+}
+
+/** Small grey tag under the email: no more automatic emails to this address. */
+function ExcludedLabel() {
+  const { t } = useI18n();
+  return (
+    <span className="mt-1 inline-block rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-fg-muted">
+      {t("Excluded")}
+    </span>
+  );
 }
 
 /** Reason from the back-end for a failed, bounced or skipped lead (Freedcamp "a reason per lead"). */
@@ -226,7 +228,8 @@ function LeadsPageContent() {
   const { activeStep } = useTour();
   const tourActionsStep = activeStep?.id === "dep-actions";
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<string[]>([]);
+  const statusKey = statusFilter.join(",");
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const {
     hidden: hiddenColumns,
@@ -234,9 +237,6 @@ function LeadsPageContent() {
     toggle: toggleColumn,
     reset: resetColumns,
   } = useDepartureColumns();
-  const [loadingAll, setLoadingAll] = useState(false);
-  // All leads for one copilot + search, kept while only the status changes.
-  const allLeadsCacheRef = useRef<{ key: string; leads: Lead[] } | null>(null);
   const [activeLeadId, setActiveLeadId] = useState<number | null>(null);
   const [templateData, setTemplateData] = useState<{
     subject?: string;
@@ -342,52 +342,19 @@ function LeadsPageContent() {
     }
     // e.g. ?status=failed from the Overview banner / copilot "X failed" badge
     const paramStatus = searchParams.get("status");
-    if (paramStatus && LEAD_STATUS_OPTIONS.some((o) => o.value === paramStatus)) {
-      setStatusFilter(paramStatus);
+    if (paramStatus) {
+      const wanted = paramStatus.split(",").filter((v) => ALL_FILTER_VALUES.includes(v));
+      if (wanted.length) setStatusFilter(wanted);
     }
     setPage(1);
   }, [searchParams]);
-
-  async function fetchAllLeads(
-    targetCopilotId: number | null,
-    trimmedSearch: string,
-    seq: number,
-  ): Promise<Lead[] | null> {
-    const key = `${targetCopilotId ?? "all"}|${trimmedSearch}`;
-    if (allLeadsCacheRef.current?.key === key)
-      return allLeadsCacheRef.current.leads;
-    setLoadingAll(true);
-    const params = {
-      limit: 100,
-      ...(trimmedSearch ? { search: trimmedSearch } : {}),
-      ...(targetCopilotId != null ? { copilotId: targetCopilotId } : {}),
-    };
-    const first = await leadsApi.getAll({ ...params, page: 1 });
-    if (seq !== requestSeqRef.current) return null;
-    let all: Lead[] = [...first.data.data];
-    const totalPages: number = first.data.meta?.totalPages ?? 1;
-    // 10 pages at a time keeps it fast without flooding the API.
-    for (let start = 2; start <= totalPages; start += 10) {
-      const pages = Array.from(
-        { length: Math.min(10, totalPages - start + 1) },
-        (_, i) => start + i,
-      );
-      const results = await Promise.all(
-        pages.map((p) => leadsApi.getAll({ ...params, page: p })),
-      );
-      if (seq !== requestSeqRef.current) return null;
-      results.forEach((r) => (all = all.concat(r.data.data)));
-    }
-    allLeadsCacheRef.current = { key, leads: all };
-    return all;
-  }
 
   async function fetchLeads(
     targetPage: number,
     targetLimit: number,
     targetCopilotId: number | null,
     targetSearch: string,
-    targetStatus: string,
+    targetStatus: string[],
   ) {
     // Sequence guard: as-you-type search fires overlapping requests and only
     // the newest response may update the table.
@@ -417,6 +384,8 @@ function LeadsPageContent() {
           );
         }
 
+        data = data.filter((lead) => matchesStatusFilter(lead, targetStatus));
+
         if (seq !== requestSeqRef.current) return;
 
         const start = (targetPage - 1) * targetLimit;
@@ -433,33 +402,15 @@ function LeadsPageContent() {
 
       const trimmedSearch = targetSearch.trim();
       const hidden = getHiddenLeadIds();
-
-      if (targetStatus !== "all" && !API_STATUS_FILTER) {
-        const all = await fetchAllLeads(targetCopilotId, trimmedSearch, seq);
-        if (!all || seq !== requestSeqRef.current) return;
-        const filtered = all.filter(
-          (lead) => !hidden.has(lead.id) && matchesStatus(lead, targetStatus),
-        );
-        const totalPages = Math.max(1, Math.ceil(filtered.length / targetLimit));
-        const safePage = Math.min(targetPage, totalPages);
-        setLeads(
-          filtered.slice((safePage - 1) * targetLimit, safePage * targetLimit),
-        );
-        setMeta({
-          total: filtered.length,
-          page: safePage,
-          limit: targetLimit,
-          totalPages,
-        });
-        return;
-      }
+      const statuses = targetStatus.filter((v) => v !== EXCLUDED_FILTER);
 
       const res = await leadsApi.getAll({
         page: targetPage,
         limit: targetLimit,
         ...(trimmedSearch ? { search: trimmedSearch } : {}),
         ...(targetCopilotId != null ? { copilotId: targetCopilotId } : {}),
-        ...(targetStatus !== "all" ? { status: targetStatus } : {}),
+        ...(statuses.length ? { status: statuses.join(",") } : {}),
+        ...(targetStatus.includes(EXCLUDED_FILTER) ? { excluded: true } : {}),
       });
       if (seq !== requestSeqRef.current) return;
       setLeads(res.data.data.filter((lead: Lead) => !hidden.has(lead.id)));
@@ -471,7 +422,6 @@ function LeadsPageContent() {
     } finally {
       if (seq === requestSeqRef.current) {
         setLoading(false);
-        setLoadingAll(false);
       }
     }
   }
@@ -479,7 +429,7 @@ function LeadsPageContent() {
   useEffect(() => {
     fetchLeads(page, effectiveLimit, copilotId, debouncedSearchTerm, statusFilter);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, effectiveLimit, copilotId, debouncedSearchTerm, statusFilter, isDemo]);
+  }, [page, effectiveLimit, copilotId, debouncedSearchTerm, statusKey, isDemo]);
 
   // When the viewport-derived size changes and the user hasn't picked a
   // manual size, restart from page 1 so the new size applies from the top.
@@ -516,12 +466,10 @@ function LeadsPageContent() {
   };
 
   const handleDeleteLead = (id: number) => {
-    allLeadsCacheRef.current = null;
     setLeads((prev) => prev.filter((lead) => lead.id !== id));
   };
 
   const handleSuppressionChange = (id: number, suppressed: boolean) => {
-    allLeadsCacheRef.current = null;
     setLeads((prev) =>
       prev.map((lead) => (lead.id === id ? { ...lead, suppressed } : lead)),
     );
@@ -532,13 +480,23 @@ function LeadsPageContent() {
     setPage(1);
   };
 
-  const handleStatusChange = (value: string) => {
+  const handleLeadUpdated = (id: number, patch: LeadPatch) => {
+    setLeads((prev) =>
+      prev.map((lead) => (lead.id === id ? { ...lead, ...patch } : lead)),
+    );
+  };
+
+  const handleStatusChange = (value: string[]) => {
     setStatusFilter(value);
     setPage(1);
   };
 
   const statusLabel =
-    LEAD_STATUS_OPTIONS.find((o) => o.value === statusFilter)?.label ?? "";
+    statusFilter.length === 1
+      ? statusFilter[0] === EXCLUDED_FILTER
+        ? "Excluded"
+        : (LEAD_STATUS_LABELS[statusFilter[0]] ?? statusFilter[0])
+      : "";
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-8 py-4 sm:py-5 [@media(min-height:1081px)]:flex [@media(min-height:1081px)]:min-h-full [@media(min-height:1081px)]:flex-col">
@@ -555,9 +513,9 @@ function LeadsPageContent() {
         <CopilotToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          status={statusFilter}
-          onStatusChange={handleStatusChange}
-          statusOptions={LEAD_STATUS_OPTIONS}
+          statusControl={
+            <LeadStatusFilter value={statusFilter} onChange={handleStatusChange} />
+          }
           viewMode={viewMode}
           onViewModeChange={setViewMode}
           searchPlaceholder="Search company, email, website or phone..."
@@ -582,21 +540,20 @@ function LeadsPageContent() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center gap-2 h-48 text-fg-subtle">
-          {loadingAll && <Loader2 size={18} className="animate-spin" />}
-          {loadingAll
-            ? t("Loading all leads to filter by status…")
-            : t("Loading...")}
+          {t("Loading...")}
         </div>
-      ) : leads.length === 0 && statusFilter !== "all" && !search.trim() ? (
+      ) : leads.length === 0 && statusFilter.length > 0 && !search.trim() ? (
         <div className="bg-surface border border-line rounded-lg flex flex-col items-center justify-center py-12 px-6 text-center">
           <h2 className="font-semibold text-sm text-fg mb-1">
             {t("No results found")}
           </h2>
           <p className="text-sm text-fg-muted mb-4">
-            {t('No leads with status "{status}".', { status: t(statusLabel) })}
+            {statusLabel
+              ? t('No leads with status "{status}".', { status: t(statusLabel) })
+              : t("No leads with these statuses.")}
           </p>
           <button
-            onClick={() => handleStatusChange("all")}
+            onClick={() => handleStatusChange([])}
             className="px-4 py-2 border border-line rounded-lg text-sm font-medium text-fg-2 hover:bg-subtle transition-colors"
           >
             {t("Show all")}
@@ -644,9 +601,6 @@ function LeadsPageContent() {
             data-tour="tour-dep-table"
           >
             {leads.map((lead, index) => {
-              const status = lead.suppressed
-                ? "suppressed"
-                : lead.status || "sent";
               return (
                 <div
                   key={lead.id + index}
@@ -669,6 +623,7 @@ function LeadsPageContent() {
                           {lead.email}
                         </a>
                       )}
+                      {lead.suppressed && <ExcludedLabel />}
                       {(lead.website || lead.phone) && (
                         <div className="mt-0.5 truncate text-xs text-fg-muted">
                           {[lead.website, lead.phone]
@@ -680,8 +635,8 @@ function LeadsPageContent() {
                         {lead.copilotName || t("Unknown Copilot")}
                         {lead.sentAt && <> · {formatDateTime(lead.sentAt)}</>}
                       </div>
-                      <div className="mt-2 flex items-center gap-2">
-                        <LeadStatus status={status} isSmall />
+                      <div className="mt-2 flex items-start gap-2">
+                        <LeadStatusCell lead={lead} onUpdated={handleLeadUpdated} isSmall />
                         <button
                           type="button"
                           onClick={() => handleShowPreview(lead)}
@@ -698,6 +653,7 @@ function LeadsPageContent() {
                         lead={lead}
                         onDeleted={handleDeleteLead}
                         onSuppressionChange={handleSuppressionChange}
+                        onStatusUpdated={handleLeadUpdated}
                         forceOpen={index === 0 && tourActionsStep}
                         dataTour={
                           index === 0 && tourActionsStep
@@ -858,6 +814,7 @@ function LeadsPageContent() {
                             </a>
                           </Tooltip>
                         </a>
+                        {lead.suppressed && <ExcludedLabel />}
                       </td>
                       )}
 
@@ -943,49 +900,39 @@ function LeadsPageContent() {
                       </td>
                       )}
                       <td className="px-6 py-5 sticky right-22 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] align-middle transition-colors">
-                        <div className="flex items-center gap-2 ">
-                          <Tooltip
-                            wide={!!failureReason(lead)}
-                            onShow={
-                              isAlreadyContacted(lead)
-                                ? () => loadPreviousContact(lead)
-                                : undefined
-                            }
-                            text={
-                              isAlreadyContacted(lead) ? (
-                                <>
-                                  <span className="block font-semibold">
-                                    {reasonText(lead.errorMessage!, t)}
-                                  </span>
-                                  {previousContacts[lead.id] && (
-                                    <span className="block">
-                                      {previousContacts[lead.id]!.fromEmail} ·{" "}
-                                      {formatDateTime(previousContacts[lead.id]!.sentAt)}
-                                    </span>
-                                  )}
-                                </>
-                              ) : failureReason(lead) ? (
-                                failureReason(lead)
-                              ) : lead.suppressed ? (
-                                t("Excluded")
-                              ) : (
-                                t(
-                                  lead.status === "bounced"
-                                    ? "Failed"
-                                    : lead.status.charAt(0).toUpperCase() +
-                                        lead.status.slice(1) || "Sent",
-                                )
-                              )
-                            }
-                          >
-                            <LeadStatus
-                              status={
-                                lead.suppressed
-                                  ? "suppressed"
-                                  : lead.status || "sent"
+                        <div className="flex flex-col items-start gap-1">
+                          {isAlreadyContacted(lead) || failureReason(lead) ? (
+                            <Tooltip
+                              wide
+                              onShow={
+                                isAlreadyContacted(lead)
+                                  ? () => loadPreviousContact(lead)
+                                  : undefined
                               }
-                            />
-                          </Tooltip>
+                              text={
+                                isAlreadyContacted(lead) ? (
+                                  <>
+                                    <span className="block font-semibold">
+                                      {reasonText(lead.errorMessage!, t)}
+                                    </span>
+                                    {previousContacts[lead.id] && (
+                                      <span className="block">
+                                        {previousContacts[lead.id]!.fromEmail} ·{" "}
+                                        {formatDateTime(previousContacts[lead.id]!.sentAt)}
+                                      </span>
+                                    )}
+                                  </>
+                                ) : (
+                                  failureReason(lead)
+                                )
+                              }
+                            >
+                              <LeadStatus status={lead.status || "sent"} />
+                            </Tooltip>
+                          ) : (
+                            <LeadStatusCell lead={lead} onUpdated={handleLeadUpdated} />
+                          )}
+                          {lead.suppressed && !isVisible("email") && <ExcludedLabel />}
                         </div>
                       </td>
                       <td className="px-5 py-5 sticky w-22 min-w-22 align-middle right-0 z-20 bg-surface group-hover/row:bg-subtle shadow-[inset_0_-1px_0_var(--color-line)] transition-colors">
@@ -994,6 +941,7 @@ function LeadsPageContent() {
                             lead={lead}
                             onDeleted={handleDeleteLead}
                             onSuppressionChange={handleSuppressionChange}
+                            onStatusUpdated={handleLeadUpdated}
                             forceOpen={index === 0 && tourActionsStep}
                             dataTour={
                               index === 0 && tourActionsStep
