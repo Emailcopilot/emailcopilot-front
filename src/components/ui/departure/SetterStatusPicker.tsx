@@ -60,9 +60,18 @@ export function useSetterStatus(onUpdated: (id: number, patch: LeadPatch) => voi
         followUpDate: status === "follow_up" ? followUpDate || null : null,
       });
       if (status === "not_interested" && !lead.suppressed) {
-        toast(t("Marked as not interested. Also exclude {email}?", { email: lead.email }), {
+        toast(t("Marked as not interested."), {
+          description: t("Also exclude {email}?", { email: lead.email }),
           action: { label: t("Exclude"), onClick: () => exclude(lead) },
+          // "No" just closes the toast: the lead stays Not interested, not excluded.
+          cancel: { label: t("No"), onClick: () => {} },
           duration: 8000,
+          classNames: {
+            actionButton:
+              "btn-cta !h-8 !rounded-lg !border !border-transparent !px-3 !text-[13px] !font-medium ![background:var(--btn-gradient)] !text-white",
+            cancelButton:
+              "!h-8 !bg-transparent !px-2 !text-[13px] !font-medium !text-fg-muted hover:!text-fg",
+          },
         });
       } else if (status === null) {
         toast.success(t("Status cleared. The copilot status shows again."));
