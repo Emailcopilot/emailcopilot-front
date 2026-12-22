@@ -1202,6 +1202,12 @@ const nl: Messages = {
   "The recipient's website": "De website van de ontvanger",
   "The recipient's phone number": "Het telefoonnummer van de ontvanger",
   "Your name as the sender": "Je naam als afzender",
+  Recipient: "Ontvanger",
+  "You (sender)": "Jij (afzender)",
+  "Company name": "Bedrijfsnaam",
+  "Phone number": "Telefoonnummer",
+  "Your name": "Je naam",
+  "New template": "Nieuwe template",
   // Billing UX updates and auth guard
   "Could not retry payment. Try again.":
     "Kon de betaling niet opnieuw proberen. Probeer het opnieuw.",
@@ -2462,6 +2468,12 @@ const de: Messages = {
   "The recipient's website": "Die Website des Empfängers",
   "The recipient's phone number": "Die Telefonnummer des Empfängers",
   "Your name as the sender": "Dein Name als Absender",
+  Recipient: "Empfänger",
+  "You (sender)": "Du (Absender)",
+  "Company name": "Firmenname",
+  "Phone number": "Telefonnummer",
+  "Your name": "Dein Name",
+  "New template": "Neue Vorlage",
   // Billing UX updates and auth guard
   "Could not retry payment. Try again.":
     "Zahlung konnte nicht erneut versucht werden. Bitte versuche es erneut.",
@@ -3718,6 +3730,12 @@ const fr: Messages = {
   "The recipient's website": "Le site web du destinataire",
   "The recipient's phone number": "Le numéro de téléphone du destinataire",
   "Your name as the sender": "Votre nom en tant qu'expéditeur",
+  Recipient: "Destinataire",
+  "You (sender)": "Vous (expéditeur)",
+  "Company name": "Nom de l'entreprise",
+  "Phone number": "Numéro de téléphone",
+  "Your name": "Votre nom",
+  "New template": "Nouveau modèle",
   // Billing UX updates and auth guard
   "Could not retry payment. Try again.":
     "Impossible de relancer le paiement. Réessayez.",
@@ -4966,6 +4984,12 @@ const es: Messages = {
   "The recipient's website": "El sitio web del destinatario",
   "The recipient's phone number": "El número de teléfono del destinatario",
   "Your name as the sender": "Tu nombre como remitente",
+  Recipient: "Destinatario",
+  "You (sender)": "Tú (remitente)",
+  "Company name": "Nombre de la empresa",
+  "Phone number": "Número de teléfono",
+  "Your name": "Tu nombre",
+  "New template": "Nueva plantilla",
   // Billing UX updates and auth guard
   "Could not retry payment. Try again.":
     "No se pudo reintentar el pago. Inténtalo de nuevo.",

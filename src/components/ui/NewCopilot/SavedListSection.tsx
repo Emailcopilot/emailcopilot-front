@@ -21,6 +21,8 @@ type SavedListSectionProps = {
   noMatches: boolean;
   /** Tour prepare action that expands this panel while the guided tour is on its stop (never outside the tour). */
   openOnPrepare?: TourPrepareAction;
+  /** Optional button next to the search field (e.g. "New template"). */
+  action?: ReactNode;
   children: ReactNode;
 };
 
@@ -40,6 +42,7 @@ export default function SavedListSection({
   searchPlaceholder,
   noMatches,
   openOnPrepare,
+  action,
   children,
 }: SavedListSectionProps) {
   const { t } = useI18n();
@@ -106,7 +109,8 @@ export default function SavedListSection({
       {open && (
         <div className="mt-4">
           {count > 0 && (
-            <div className="relative mb-4">
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row">
+            <div className="relative flex-1">
               <Search
                 size={14}
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
@@ -118,6 +122,8 @@ export default function SavedListSection({
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
               />
+            </div>
+              {action}
             </div>
           )}
           {noMatches ? (

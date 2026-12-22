@@ -24,6 +24,7 @@ import { toEditorContent } from "@/lib/helpers";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import TextAlign from "@tiptap/extension-text-align";
+import VariableGroups from "./VariableGroups";
 import SubjectLineInput from "@/components/ui/SubjectLineInput";
 import { useI18n } from "@/lib/i18n";
 
@@ -36,63 +37,6 @@ const INITIAL_STEPS: TemplateStep[] = [
     delayDays: 0,
   },
 ];
-
-const VARIABLE_DEFS = [
-  { key: "CompanyName", label: "{{CompanyName}}", hint: "The company name" },
-  { key: "SenderName", label: "{{SenderName}}", hint: "Your name (the sender)" },
-  { key: "Website", label: "{{Website}}", hint: "The company's website" },
-  { key: "Email", label: "{{Email}}", hint: "Email address of the contact" },
-];
-
-function VariableList({
-  selectedVariable,
-  onSelect,
-}: {
-  selectedVariable: string;
-  onSelect: (varName: string) => void;
-}) {
-  const { t } = useI18n();
-  return (
-    <>
-      <div className="flex flex-col gap-2">
-        {VARIABLE_DEFS.map((v) => {
-          const selected = selectedVariable === v.key;
-          return (
-            <button
-              key={v.key}
-              onClick={() => onSelect(v.key)}
-              className={`flex items-center gap-3 p-3 rounded-xl transition-colors cursor-pointer ${
-                selected
-                  ? "bg-blue-50/60 border border-blue-100"
-                  : "bg-surface border border-line hover:border-line-strong"
-              }`}
-            >
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-semibold text-xs ${
-                  selected
-                    ? "bg-blue-600 text-white"
-                    : "bg-muted text-fg-muted border border-line rounded-lg font-medium"
-                }`}
-              >
-                T
-              </div>
-              <div className="min-w-0 text-left">
-                <p className="text-sm font-semibold text-fg font-mono break-all">
-                  {v.label}
-                </p>
-                <p
-                  className={`text-xs mt-0.5 ${selected ? "text-fg-muted" : "text-fg-subtle"}`}
-                >
-                  {t(v.hint)}
-                </p>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-    </>
-  );
-}
 
 export default function TemplateModal({
   editingTemplate,
@@ -116,7 +60,6 @@ export default function TemplateModal({
       : tr("Send {days} days after no reply", { days: step.delayDays });
   const [activeTab, setActiveTab] = useState<"steps" | "variables">("steps");
   const [selectedStep, setSelectedStep] = useState(1);
-  const [selectedVariable, setSelectedVariable] = useState("CompanyName");
   const [steps, setSteps] = useState<TemplateStep[]>(
     initialSteps ?? INITIAL_STEPS,
   );
@@ -281,8 +224,7 @@ export default function TemplateModal({
     });
   }
 
-  function appendVariable(varName: string) {
-    const tag = `{{${varName}}}`;
+  function appendVariable(tag: string) {
     if (lastFocusedField === "body" && editor) {
       editor.chain().focus().insertContent(tag).run();
       onFormChange({ ...form, body: editor.getHTML() });
@@ -292,7 +234,6 @@ export default function TemplateModal({
         [lastFocusedField]: form[lastFocusedField] + tag,
       });
     }
-    setSelectedVariable(varName);
   }
 
   return (
@@ -550,10 +491,7 @@ export default function TemplateModal({
           {/* Variables Content */}
           {activeTab === "variables" && (
             <div className="mb-5 lg:hidden">
-              <VariableList
-                selectedVariable={selectedVariable}
-                onSelect={appendVariable}
-              />
+              <VariableGroups onSelect={appendVariable} />
             </div>
           )}
             </div>
@@ -562,10 +500,7 @@ export default function TemplateModal({
               <p className="text-xs text-fg-muted mt-1 mb-3">
                 {tr("Click to insert at your cursor")}
               </p>
-              <VariableList
-                selectedVariable={selectedVariable}
-                onSelect={appendVariable}
-              />
+              <VariableGroups onSelect={appendVariable} />
             </aside>
           </div>
 
