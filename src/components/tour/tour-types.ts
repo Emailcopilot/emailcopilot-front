@@ -1,4 +1,4 @@
-export type TourLocale = "en" | "fr";
+export type TourLocale = "en" | "fr" | "nl" | "de" | "es";
 
 export type TourMode = "essentials" | "full";
 
