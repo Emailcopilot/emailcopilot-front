@@ -8,6 +8,29 @@
 export type Messages = Record<string, string>;
 
 const nl: Messages = {
+  // Departure: setter statuses (Freedcamp Task 7)
+  "Follow-up": "Opvolgen",
+  "Unreachable": "Onbereikbaar",
+  "Meeting booked": "Afspraak gepland",
+  "No-show": "Niet verschenen",
+  "Not interested": "Geen interesse",
+  "Not a fit": "Past niet",
+  "Wrong contact": "Verkeerd contact",
+  "Automatic": "Automatisch",
+  "Meeting": "Afspraak",
+  "Closed": "Afgesloten",
+  "Set by the copilot": "Gezet door de copilot",
+  "Set by the setter": "Gezet door de setter",
+  "Marked as not interested. Also exclude {email}?": "Gemarkeerd als geen interesse. {email} ook uitsluiten?",
+  "Status cleared. The copilot status shows again.": "Status gewist. De status van de copilot is weer zichtbaar.",
+  "Status changed to {status}.": "Status gewijzigd naar {status}.",
+  "Follow-up date (optional)": "Opvolgdatum (optioneel)",
+  "Clear status": "Status wissen",
+  "Change status": "Status wijzigen",
+  "{count} statuses": "{count} statussen",
+  "Nothing ticked = all leads": "Niets aangevinkt = alle leads",
+  "Clear": "Wissen",
+  "No leads with these statuses.": "Geen leads met deze statussen.",
   // Copilots page: bulk actions
   "1 copilot paused.": "1 copilot gepauzeerd.",
   "{count} copilots paused.": "{count} copilots gepauzeerd.",
@@ -1229,6 +1252,29 @@ const nl: Messages = {
 };
 
 const de: Messages = {
+  // Departure: setter statuses (Freedcamp Task 7)
+  "Follow-up": "Nachfassen",
+  "Unreachable": "Nicht erreichbar",
+  "Meeting booked": "Termin vereinbart",
+  "No-show": "Nicht erschienen",
+  "Not interested": "Kein Interesse",
+  "Not a fit": "Passt nicht",
+  "Wrong contact": "Falscher Kontakt",
+  "Automatic": "Automatisch",
+  "Meeting": "Termin",
+  "Closed": "Abgeschlossen",
+  "Set by the copilot": "Vom Copilot gesetzt",
+  "Set by the setter": "Vom Setter gesetzt",
+  "Marked as not interested. Also exclude {email}?": "Als kein Interesse markiert. {email} auch ausschließen?",
+  "Status cleared. The copilot status shows again.": "Status entfernt. Der Copilot-Status wird wieder angezeigt.",
+  "Status changed to {status}.": "Status geändert zu {status}.",
+  "Follow-up date (optional)": "Nachfassdatum (optional)",
+  "Clear status": "Status entfernen",
+  "Change status": "Status ändern",
+  "{count} statuses": "{count} Status",
+  "Nothing ticked = all leads": "Nichts ausgewählt = alle Leads",
+  "Clear": "Löschen",
+  "No leads with these statuses.": "Keine Leads mit diesen Status.",
   // Copilots page: bulk actions
   "1 copilot paused.": "1 Copilot pausiert.",
   "{count} copilots paused.": "{count} Copilots pausiert.",
@@ -2464,6 +2510,29 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  // Departure: setter statuses (Freedcamp Task 7)
+  "Follow-up": "À relancer",
+  "Unreachable": "Injoignable",
+  "Meeting booked": "Rendez-vous fixé",
+  "No-show": "Absent",
+  "Not interested": "Pas intéressé",
+  "Not a fit": "Ne correspond pas",
+  "Wrong contact": "Mauvais contact",
+  "Automatic": "Automatique",
+  "Meeting": "Rendez-vous",
+  "Closed": "Clôturé",
+  "Set by the copilot": "Défini par le copilot",
+  "Set by the setter": "Défini par le setter",
+  "Marked as not interested. Also exclude {email}?": "Marqué comme pas intéressé. Exclure aussi {email} ?",
+  "Status cleared. The copilot status shows again.": "Statut effacé. Le statut du copilot s'affiche à nouveau.",
+  "Status changed to {status}.": "Statut changé en {status}.",
+  "Follow-up date (optional)": "Date de relance (facultatif)",
+  "Clear status": "Effacer le statut",
+  "Change status": "Changer le statut",
+  "{count} statuses": "{count} statuts",
+  "Nothing ticked = all leads": "Rien coché = tous les leads",
+  "Clear": "Effacer",
+  "No leads with these statuses.": "Aucun lead avec ces statuts.",
   // Copilots page: bulk actions
   "1 copilot paused.": "1 copilot mis en pause.",
   "{count} copilots paused.": "{count} copilots mis en pause.",
@@ -3695,6 +3764,29 @@ const fr: Messages = {
 };
 
 const es: Messages = {
+  // Departure: setter statuses (Freedcamp Task 7)
+  "Follow-up": "Seguimiento",
+  "Unreachable": "Ilocalizable",
+  "Meeting booked": "Reunión agendada",
+  "No-show": "No se presentó",
+  "Not interested": "No interesado",
+  "Not a fit": "No encaja",
+  "Wrong contact": "Contacto incorrecto",
+  "Automatic": "Automático",
+  "Meeting": "Reunión",
+  "Closed": "Cerrado",
+  "Set by the copilot": "Lo pone el copilot",
+  "Set by the setter": "Lo pone el setter",
+  "Marked as not interested. Also exclude {email}?": "Marcado como no interesado. ¿Excluir también {email}?",
+  "Status cleared. The copilot status shows again.": "Estado borrado. Se vuelve a mostrar el estado del copilot.",
+  "Status changed to {status}.": "Estado cambiado a {status}.",
+  "Follow-up date (optional)": "Fecha de seguimiento (opcional)",
+  "Clear status": "Borrar estado",
+  "Change status": "Cambiar estado",
+  "{count} statuses": "{count} estados",
+  "Nothing ticked = all leads": "Nada marcado = todos los leads",
+  "Clear": "Borrar",
+  "No leads with these statuses.": "No hay leads con estos estados.",
   // Copilots page: bulk actions
   "1 copilot paused.": "1 copilot pausado.",
   "{count} copilots paused.": "{count} copilots pausados.",

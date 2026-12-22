@@ -72,6 +72,10 @@
   --chip-error-bg: #fff6f7;   --chip-error-fg: #d9485f;
   --chip-warning-bg: #fff4e9; --chip-warning-fg: #e97a1c;
   --chip-neutral-bg: #f1f5f9; --chip-neutral-fg: #64748b;
+  /* Setter status families: follow-up, meeting, closed */
+  --chip-followup-bg: #f3f0ff; --chip-followup-fg: #6d28d9;
+  --chip-meeting-bg: #d1fae5;  --chip-meeting-fg: #047857;
+  --chip-closed-bg: #ffe4e6;   --chip-closed-fg: #be123c;
 }
 
 @theme {
@@ -136,6 +140,9 @@
   --chip-error-bg: #33161c;   --chip-error-fg: #fda4af;
   --chip-warning-bg: #33210f; --chip-warning-fg: #fdba74;
   --chip-neutral-bg: #1c2533; --chip-neutral-fg: #a3aec0;
+  --chip-followup-bg: #2a1f4a; --chip-followup-fg: #c4b5fd;
+  --chip-meeting-bg: #0b3326;  --chip-meeting-fg: #34d399;
+  --chip-closed-bg: #3b1520;   --chip-closed-fg: #fb7185;
 
   /* Demo mode banner dark colors */
   --color-demo-border: #78350f;

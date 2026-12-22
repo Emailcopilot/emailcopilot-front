@@ -187,12 +187,22 @@ export const analyticsApi = {
 
 export const leadsApi = {
   getAll: (params?: {
+    /** One status or a comma-separated list (matches setter or copilot status). */
     status?: string;
+    /** true = only excluded leads, false = no excluded leads. */
+    excluded?: boolean;
     page?: number;
     limit?: number;
     copilotId?: number;
     search?: string;
   }) => api.get("/leads", { params }),
+
+  /** Setter status; null removes it so the copilot status shows again. Only for sent/replied leads. */
+  setStatus: (id: number, status: string | null, followUpDate?: string | null) =>
+    api.patch(`/leads/${id}/status`, {
+      status,
+      ...(followUpDate ? { followUpDate } : {}),
+    }),
 
   getById: (id: number) => api.get(`/leads/${id}`),
   // GET /leads/export?format=csv|pdf&from=YYYY-MM-DD&to=YYYY-MM-DD (dates optional)

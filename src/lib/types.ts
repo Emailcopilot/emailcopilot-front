@@ -55,6 +55,12 @@ export type Lead = {
   sentAt: string | null;
   templateId: number | null;
   suppressed: boolean;
+  /** The copilot's own status (new, sent, replied, skipped, bounced…). `status` shows the setter status instead when one is set. */
+  copilotStatus?: string | null;
+  /** Status picked by a setter (follow_up, meeting_booked, …), or null. */
+  setterStatus?: string | null;
+  /** Optional date for a follow-up, "YYYY-MM-DD". */
+  followUpDate?: string | null;
   /** Why the lead was skipped or failed, e.g. "Already contacted from an @achieve.nl account". */
   errorMessage?: string | null;
   /** Only on GET /leads/:id: the email a colleague already sent to this address. */
