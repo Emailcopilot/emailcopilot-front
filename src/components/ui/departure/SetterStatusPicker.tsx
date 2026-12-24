@@ -68,8 +68,10 @@ export function useSetterStatus(onUpdated: (id: number, patch: LeadPatch) => voi
           cancel: { label: t("No"), onClick: () => {} },
           duration: 8000,
           classNames: {
+            // Sonner's own button style beats btn-cta, so the gradients are forced here. Leave out
+            // background-position: forcing it too would freeze the btn-cta hover animation.
             actionButton:
-              "btn-cta !h-8 !rounded-lg !border !border-transparent !px-3 !text-[13px] !font-medium ![background:var(--btn-gradient)_0_0/200%_200%_no-repeat_border-box] !text-white",
+              "btn-cta !h-8 !rounded-lg !border !border-transparent !px-3 !text-[13px] !font-medium !text-white ![background-image:var(--btn-gradient)] ![background-size:200%_200%] ![background-origin:border-box] ![background-repeat:no-repeat] [&:hover]:![background-image:linear-gradient(86.91deg,var(--color-primary),var(--color-secondary),var(--color-light),var(--color-secondary),var(--color-primary))] [&:hover]:![background-size:300%_300%]",
             cancelButton:
               "!h-8 !bg-transparent !px-2 !text-[13px] !font-medium !text-fg-muted hover:!text-fg",
           },
