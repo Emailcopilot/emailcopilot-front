@@ -69,7 +69,7 @@ export function useSetterStatus(onUpdated: (id: number, patch: LeadPatch) => voi
           duration: 8000,
           classNames: {
             actionButton:
-              "btn-cta !h-8 !rounded-lg !border !border-transparent !px-3 !text-[13px] !font-medium ![background:var(--btn-gradient)] !text-white",
+              "btn-cta !h-8 !rounded-lg !border !border-transparent !px-3 !text-[13px] !font-medium ![background:var(--btn-gradient)_0_0/200%_200%_no-repeat_border-box] !text-white",
             cancelButton:
               "!h-8 !bg-transparent !px-2 !text-[13px] !font-medium !text-fg-muted hover:!text-fg",
           },
